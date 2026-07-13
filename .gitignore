@@ -10,3 +10,4 @@ coverage/
 
 # Local-only reader review staging
 imports/reader/inbox.json
+.env*
