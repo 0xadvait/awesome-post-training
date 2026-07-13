@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A dated, evidence-labeled map of 11 frontier labs and the post-training machinery behind their model lines.">
+  <title>Post-Training Ecosystem Map | July 2026</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to the market map</a>
+
+  <header class="masthead">
+    <a class="brand" href="../README.md" aria-label="Awesome LLM Post-Training home">
+      <span class="brand-mark" aria-hidden="true">A*</span>
+      <span>Awesome LLM Post-Training</span>
+    </a>
+    <div class="mast-meta" aria-label="Edition metadata">
+      <span>ATLAS 01</span><span>11 LABS</span><span>6 LANES</span>
+    </div>
+    <nav class="mast-nav" aria-label="Page sections">
+      <a href="#market-map">Market map</a><a href="#machinery">Machinery</a><a href="#methodology">Method</a><a href="data/labs.json">JSON</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Ink</span></button>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>Public field map</span> 2026-07-13 snapshot</p>
+        <h1 id="page-title">Who ships the frontier, and what trains it.</h1>
+        <p class="hero-deck">An evidence-labeled comparison of downloadable-weight and closed/API model lines, plus the post-training machinery visible through public recipes.</p>
+      </div>
+      <aside class="snapshot-note" aria-label="Scope note">
+        <p class="note-index">FIELD NOTE / 00</p>
+        <p>This is a dated July 13, 2026 snapshot, not a leaderboard. It compares availability and public recipe disclosure. It does not rank model quality, benchmark scores, or labs.</p>
+      </aside>
+    </section>
+
+    <section class="signal-strip" aria-label="Map summary">
+      <div><strong>05</strong><span>Chinese open-weight leaders</span></div>
+      <div><strong>06</strong><span>US/European labs</span></div>
+      <div><strong>08</strong><span>Labs with a documented downloadable line</span></div>
+      <div><strong>◆</strong><span>Reasoning or thinking mode</span></div>
+    </section>
+
+    <figure class="hero-board">
+      <a href="../figures/atlas/company-market-map-2026-07.svg" aria-label="Open the detailed ecosystem market map SVG">
+        <img src="../figures/atlas/company-market-map-2026-07.svg" alt="July 2026 market board comparing downloadable-weight and closed or API model lines across 11 frontier labs.">
+      </a>
+      <figcaption><span>FIG. A01</span><p>Five Chinese labs fill the open-weight band. Mistral remains an open Western frontier line, OpenAI maintains gpt-oss, and Meta's last documented downloadable line is shown separately from its current closed flagship.</p></figcaption>
+    </figure>
+
+    <section class="market-section" id="market-map" aria-labelledby="market-title">
+      <div class="section-intro">
+        <div><p class="section-number">01 / MARKET MAP</p><h2 id="market-title">Model lines by weight access</h2></div>
+        <p>Every current access claim is tied to a first-party source. Recipe scope distinguishes a direct disclosure from an earlier model lineage, so an old recipe cannot silently become a claim about a current model.</p>
+      </div>
+
+      <form class="map-controls" id="map-controls" role="search" aria-label="Filter ecosystem labs">
+        <div class="control search-control"><label for="lab-search">Search labs, models, or methods</label><input id="lab-search" name="query" type="search" autocomplete="off"></div>
+        <div class="control"><label for="region-filter">Region</label><select id="region-filter" name="region"><option value="all">All regions</option><option value="china">Chinese leaders</option><option value="us-europe">US / Europe</option></select></div>
+        <div class="control"><label for="access-filter">Access</label><select id="access-filter" name="access"><option value="all">All access models</option><option value="has-open">Has downloadable-weight line</option><option value="closed">Closed / API only</option><option value="mixed">Downloadable and closed lines</option></select></div>
+        <output id="visible-count" for="lab-search region-filter access-filter" aria-live="polite">11 labs visible</output>
+      </form>
+
+      <div class="market-frame" tabindex="0" aria-label="Scrollable market map table">
+        <table class="market-table">
+          <caption>Downloadable-weight and closed/API model lines as of July 13, 2026</caption>
+          <thead><tr><th scope="col">Lab</th><th scope="col">Downloadable-weight line</th><th scope="col">Closed / API line</th><th scope="col">Public post-training signal</th><th scope="col">Evidence and sources</th></tr></thead>
+      <tbody data-region-group="china">
+        <tr class="group-row">
+          <th colspan="5" scope="colgroup"><span>A</span> Chinese open-weight leaders</th>
+        </tr>
+        <tr class="lab-row" data-region="china" data-access="open" data-search="deepseek deepseek-v4-pro ◆ direct for deepseek v4: specialist sft and grpo-based rl, followed by unified-model consolidation through on-policy distillation. direct deepseek v4 open">
+          <th scope="row" data-label="Lab"><span class="lab-index">01</span><strong>DeepSeek</strong></th>
+          <td data-label="Open-weight"><span class="model-name">DeepSeek-V4-Pro <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-04-24">2026-04-24</time> · Preview; 1.6T total / 49B active; MIT</span></td>
+          <td data-label="Closed / API"><span class="availability-note">No separate closed-only line documented in reviewed first-party sources</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope direct">Direct · DeepSeek V4</span><span class="recipe-text">Direct for DeepSeek V4: specialist SFT and GRPO-based RL, followed by unified-model consolidation through on-policy distillation.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><a href="https://api-docs.deepseek.com/news/news260424/" target="_blank" rel="noopener">01 · DeepSeek V4 release</a><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro" target="_blank" rel="noopener">02 · DeepSeek-V4-Pro model card and weights</a></td>
+        </tr>
+        <tr class="lab-row" data-region="china" data-access="mixed" data-search="alibaba/qwen qwen3.6-35b-a3b ◆ qwen3.6-27b ◆ qwen3.7-max ◆ qwen3.7-plus qwen3/qwen3.5 lineage: long-cot sft, reasoning rl, thinking-mode fusion, general rl, and gspo. the qwen3.7-max/plus recipe is not disclosed. lineage qwen3 and qwen3.5 mixed">
+          <th scope="row" data-label="Lab"><span class="lab-index">02</span><strong>Alibaba/Qwen</strong></th>
+          <td data-label="Open-weight"><span class="model-name">Qwen3.6-35B-A3B <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-02-16">2026-02-16</time> · Open weights</span><span class="model-name secondary">Qwen3.6-27B <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-02-16">2026-02-16</time> · Open weights</span></td>
+          <td data-label="Closed / API"><span class="model-name">Qwen3.7-Max <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026">2026</time> · Current API-only line</span><span class="model-name secondary">Qwen3.7-Plus</span><span class="model-meta"><time datetime="2026">2026</time> · Current API-only line</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope lineage">Lineage · Qwen3 and Qwen3.5</span><span class="recipe-text">Qwen3/Qwen3.5 lineage: long-CoT SFT, reasoning RL, thinking-mode fusion, general RL, and GSPO. The Qwen3.7-Max/Plus recipe is not disclosed.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://github.com/QwenLM/Qwen3.6" target="_blank" rel="noopener">01 · Qwen3.6 open-model repository</a><a href="https://qwen.ai/apiplatform" target="_blank" rel="noopener">02 · Qwen API platform</a><a href="https://www.alibabacloud.com/help/en/model-studio/model-depreciation" target="_blank" rel="noopener">03 · Alibaba model lifecycle and replacement notice</a><a href="https://arxiv.org/abs/2505.09388" target="_blank" rel="noopener">04 · Qwen3 technical report</a><a href="https://arxiv.org/abs/2507.18071" target="_blank" rel="noopener">05 · GSPO technical report</a></td>
+        </tr>
+        <tr class="lab-row" data-region="china" data-access="open" data-search="moonshot/kimi kimi k2.6 ◆ kimi k2.7 code ◆ kimi k2/k2 thinking lineage: online mirror descent, verifiable rewards, a self-critique rubric reward, and native int4 post-training. the full k2.6/k2.7 recipe is not disclosed. lineage kimi k2 and k2 thinking open">
+          <th scope="row" data-label="Lab"><span class="lab-index">03</span><strong>Moonshot/Kimi</strong></th>
+          <td data-label="Open-weight"><span class="model-name">Kimi K2.6 <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-04-20">2026-04-20</time> · Open general-purpose model; 1T total / 32B active</span><span class="model-name secondary">Kimi K2.7 Code <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-06-12">2026-06-12</time> · Open coding specialist; always thinking</span></td>
+          <td data-label="Closed / API"><span class="availability-note">No separate closed-only line documented in reviewed first-party sources</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope lineage">Lineage · Kimi K2 and K2 Thinking</span><span class="recipe-text">Kimi K2/K2 Thinking lineage: online mirror descent, verifiable rewards, a self-critique rubric reward, and native INT4 post-training. The full K2.6/K2.7 recipe is not disclosed.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://www.kimi.com/ai-models/kimi-k2-6" target="_blank" rel="noopener">01 · Kimi K2.6 model page</a><a href="https://www.kimi.com/code/docs/en/kimi-code/whats-new.html" target="_blank" rel="noopener">02 · Kimi K2.7 Code release notes</a><a href="https://huggingface.co/moonshotai/Kimi-K2.7-Code" target="_blank" rel="noopener">03 · Kimi K2.7 Code model card and weights</a><a href="https://arxiv.org/abs/2507.20534" target="_blank" rel="noopener">04 · Kimi K2 technical report</a><a href="https://huggingface.co/moonshotai/Kimi-K2-Thinking" target="_blank" rel="noopener">05 · Kimi K2 Thinking model card</a></td>
+        </tr>
+        <tr class="lab-row" data-region="china" data-access="open" data-search="zhipu/glm glm-5.2 ◆ glm-5-series lineage: multi-task sft, specialized and general rl, grpo with icepop, and on-policy cross-stage distillation. glm-5.2 does not separately re-disclose every stage. lineage glm-5 series open">
+          <th scope="row" data-label="Lab"><span class="lab-index">04</span><strong>Zhipu/GLM</strong></th>
+          <td data-label="Open-weight"><span class="model-name">GLM-5.2 <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-06-16">2026-06-16</time> · MIT open weights</span></td>
+          <td data-label="Closed / API"><span class="availability-note">No separate closed-only line documented in reviewed first-party sources</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope lineage">Lineage · GLM-5 series</span><span class="recipe-text">GLM-5-series lineage: multi-task SFT, specialized and general RL, GRPO with IcePop, and on-policy cross-stage distillation. GLM-5.2 does not separately re-disclose every stage.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://huggingface.co/zai-org/GLM-5.2" target="_blank" rel="noopener">01 · GLM-5.2 model card and weights</a><a href="https://arxiv.org/abs/2602.15763" target="_blank" rel="noopener">02 · GLM-5 technical report</a></td>
+        </tr>
+        <tr class="lab-row" data-region="china" data-access="open" data-search="minimax minimax-m3 ◆ minimax-m2.7 ◆ minimax-m1 lineage: cispo. minimax-m2-series lineage: verifiable trajectories, artifact-aligned rewards, and forge agent-native rl. the minimax-m3 recipe is not disclosed. lineage minimax-m1 and minimax-m2 series open">
+          <th scope="row" data-label="Lab"><span class="lab-index">05</span><strong>MiniMax</strong></th>
+          <td data-label="Open-weight"><span class="model-name">MiniMax-M3 <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026">2026</time> · Open weights; current multimodal line</span><span class="model-name secondary">MiniMax-M2.7 <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-03-18">2026-03-18</time> · Open weights; latest M2-series checkpoint</span></td>
+          <td data-label="Closed / API"><span class="availability-note">No separate closed-only line documented in reviewed first-party sources</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope lineage">Lineage · MiniMax-M1 and MiniMax-M2 series</span><span class="recipe-text">MiniMax-M1 lineage: CISPO. MiniMax-M2-series lineage: verifiable trajectories, artifact-aligned rewards, and Forge agent-native RL. The MiniMax-M3 recipe is not disclosed.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://huggingface.co/MiniMaxAI/MiniMax-M3" target="_blank" rel="noopener">01 · MiniMax-M3 model card and weights</a><a href="https://huggingface.co/MiniMaxAI" target="_blank" rel="noopener">02 · MiniMax official model collection</a><a href="https://arxiv.org/abs/2506.13585" target="_blank" rel="noopener">03 · MiniMax-M1 and CISPO report</a><a href="https://arxiv.org/abs/2605.26494" target="_blank" rel="noopener">04 · MiniMax-M2-series report</a></td>
+        </tr>
+      </tbody>
+      <tbody data-region-group="us-europe">
+        <tr class="group-row">
+          <th colspan="5" scope="colgroup"><span>B</span> US and European labs</th>
+        </tr>
+        <tr class="lab-row" data-region="us-europe" data-access="open" data-search="mistral mistral medium 3.5 mistral large 3 ministral 3 ◆ ministral 3/magistral lineage: sft, online dpo, grpo, cascade distillation, verifier rewards, and rubric judges. the mistral medium 3.5 recipe is not disclosed. lineage ministral 3 and magistral open">
+          <th scope="row" data-label="Lab"><span class="lab-index">06</span><strong>Mistral</strong></th>
+          <td data-label="Open-weight"><span class="model-name">Mistral Medium 3.5</span><span class="model-meta"><time datetime="2026-04-28">2026-04-28</time> · Open weights; Modified MIT</span><span class="model-name secondary">Mistral Large 3</span><span class="model-meta"><time datetime="2025-12-02">2025-12-02</time> · Open weights; Apache 2.0</span><span class="model-name secondary">Ministral 3 <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-01-13">2026-01-13</time> · Open weights; Apache 2.0</span></td>
+          <td data-label="Closed / API"><span class="availability-note">No separate closed-only line documented in reviewed first-party sources</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope lineage">Lineage · Ministral 3 and Magistral</span><span class="recipe-text">Ministral 3/Magistral lineage: SFT, Online DPO, GRPO, cascade distillation, verifier rewards, and rubric judges. The Mistral Medium 3.5 recipe is not disclosed.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04" target="_blank" rel="noopener">01 · Mistral Medium 3.5 model card</a><a href="https://docs.mistral.ai/models/overview" target="_blank" rel="noopener">02 · Mistral current model overview</a><a href="https://arxiv.org/abs/2601.08584" target="_blank" rel="noopener">03 · Ministral 3 technical report</a><a href="https://arxiv.org/abs/2506.10910" target="_blank" rel="noopener">04 · Magistral technical report</a></td>
+        </tr>
+        <tr class="lab-row" data-region="us-europe" data-access="mixed" data-search="meta llama 4 scout llama 4 maverick muse spark 1.1 ◆ llama 4 historical lineage: lightweight sft, online rl, lightweight dpo, hard-prompt curriculum, and llama-as-judge. the muse spark 1.1 recipe is not disclosed. lineage llama 4 mixed">
+          <th scope="row" data-label="Lab"><span class="lab-index">07</span><strong>Meta</strong></th>
+          <td data-label="Open-weight"><span class="model-name">Llama 4 Scout</span><span class="model-meta"><time datetime="2025-04-05">2025-04-05</time> · Last documented downloadable line; not a current-frontier claim</span><span class="model-name secondary">Llama 4 Maverick</span><span class="model-meta"><time datetime="2025-04-05">2025-04-05</time> · Last documented downloadable line; not a current-frontier claim</span></td>
+          <td data-label="Closed / API"><span class="model-name">Muse Spark 1.1 <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-07-09">2026-07-09</time> · Current closed model; public Meta Model API preview</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope lineage">Lineage · Llama 4</span><span class="recipe-text">Llama 4 historical lineage: lightweight SFT, online RL, lightweight DPO, hard-prompt curriculum, and Llama-as-judge. The Muse Spark 1.1 recipe is not disclosed.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/" target="_blank" rel="noopener">01 · Muse Spark 1.1 first-party release</a><a href="https://ai.meta.com/blog/llama-4-multimodal-intelligence/" target="_blank" rel="noopener">02 · Llama 4 models and post-training</a></td>
+        </tr>
+        <tr class="lab-row" data-region="us-europe" data-access="mixed" data-search="openai gpt-oss-120b ◆ gpt-oss-20b ◆ gpt-5.6 sol ◆ gpt-5.6 terra ◆ gpt-5.6 luna ◆ direct for gpt-oss: sft, high-compute reasoning rl, deliberative alignment, and mxfp4 quantization. the gpt-5.6 algorithm is not disclosed. direct gpt-oss-120b and gpt-oss-20b mixed">
+          <th scope="row" data-label="Lab"><span class="lab-index">08</span><strong>OpenAI</strong></th>
+          <td data-label="Open-weight"><span class="model-name">gpt-oss-120b <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2025-08-05">2025-08-05</time> · Apache 2.0; MXFP4</span><span class="model-name secondary">gpt-oss-20b <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2025-08-05">2025-08-05</time> · Apache 2.0; MXFP4</span></td>
+          <td data-label="Closed / API"><span class="model-name">GPT-5.6 Sol <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-07-09">2026-07-09</time> · Closed/API line</span><span class="model-name secondary">GPT-5.6 Terra <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-07-09">2026-07-09</time> · Closed/API line</span><span class="model-name secondary">GPT-5.6 Luna <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-07-09">2026-07-09</time> · Closed/API line</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope direct">Direct · gpt-oss-120b and gpt-oss-20b</span><span class="recipe-text">Direct for gpt-oss: SFT, high-compute reasoning RL, deliberative alignment, and MXFP4 quantization. The GPT-5.6 algorithm is not disclosed.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://openai.com/index/introducing-gpt-oss/" target="_blank" rel="noopener">01 · gpt-oss release and recipe</a><a href="https://arxiv.org/abs/2508.10925" target="_blank" rel="noopener">02 · gpt-oss technical report</a><a href="https://openai.com/index/gpt-5-6/" target="_blank" rel="noopener">03 · GPT-5.6 announcement</a></td>
+        </tr>
+        <tr class="lab-row" data-region="us-europe" data-access="closed" data-search="anthropic claude fable 5 ◆ claude mythos 5 claude opus 4.8 ◆ historical constitutional ai/rlaif lineage: supervised self-critique and revision, preference modeling from ai feedback, and rl. the claude 5 base recipe is not disclosed. lineage constitutional ai/rlaif closed">
+          <th scope="row" data-label="Lab"><span class="lab-index">09</span><strong>Anthropic</strong></th>
+          <td data-label="Open-weight"><span class="availability-note alert">No open-weight Claude located in reviewed first-party sources</span></td>
+          <td data-label="Closed / API"><span class="model-name">Claude Fable 5 <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-06-09">2026-06-09</time> · General-use/API model</span><span class="model-name secondary">Claude Mythos 5</span><span class="model-meta"><time datetime="2026-06-09">2026-06-09</time> · Restricted trusted access; same underlying model as Fable 5</span><span class="model-name secondary">Claude Opus 4.8 <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-05-28">2026-05-28</time> · Closed/API line</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope lineage">Lineage · Constitutional AI/RLAIF</span><span class="recipe-text">Historical Constitutional AI/RLAIF lineage: supervised self-critique and revision, preference modeling from AI feedback, and RL. The Claude 5 base recipe is not disclosed.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://www.anthropic.com/news/claude-fable-5-mythos-5" target="_blank" rel="noopener">01 · Claude Fable 5 and Mythos 5 release</a><a href="https://www.anthropic.com/news/redeploying-fable-5" target="_blank" rel="noopener">02 · Fable 5 redeployment and access update</a><a href="https://www.anthropic.com/news/claude-opus-4-8" target="_blank" rel="noopener">03 · Claude Opus 4.8 release</a><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">04 · Constitutional AI and RLAIF paper</a></td>
+        </tr>
+        <tr class="lab-row" data-region="us-europe" data-access="closed" data-search="google deepmind gemini 3.5 flash ◆ gemini 3.1 pro ◆ gemini 2.5 lineage: sft, reward modeling, increased rl compute, verifiable rewards, and model-based generative rewards. the gemini 3.x algorithm is not disclosed. lineage gemini 2.5 closed">
+          <th scope="row" data-label="Lab"><span class="lab-index">10</span><strong>Google DeepMind</strong></th>
+          <td data-label="Open-weight"><span class="availability-note alert">No open-weight Gemini located in reviewed first-party sources</span></td>
+          <td data-label="Closed / API"><span class="model-name">Gemini 3.5 Flash <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026">2026</time> · Stable; closed/API line</span><span class="model-name secondary">Gemini 3.1 Pro <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-02-19">2026-02-19</time> · Preview; closed/API line</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope lineage">Lineage · Gemini 2.5</span><span class="recipe-text">Gemini 2.5 lineage: SFT, reward modeling, increased RL compute, verifiable rewards, and model-based generative rewards. The Gemini 3.x algorithm is not disclosed.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash" target="_blank" rel="noopener">01 · Gemini 3.5 Flash model page</a><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/" target="_blank" rel="noopener">02 · Gemini 3.1 Pro announcement</a><a href="https://arxiv.org/abs/2507.06261" target="_blank" rel="noopener">03 · Gemini 2.5 technical report</a></td>
+        </tr>
+        <tr class="lab-row" data-region="us-europe" data-access="closed" data-search="spacexai / xai grok 4.5 ◆ direct for grok 4.5: rl over hundreds of thousands of tasks, automated and model-based grading, and highly asynchronous many-hour agentic rollouts. the algorithm name is not disclosed. direct grok 4.5 closed">
+          <th scope="row" data-label="Lab"><span class="lab-index">11</span><strong>SpaceXAI / xAI</strong></th>
+          <td data-label="Open-weight"><span class="availability-note alert">No open Grok 4.5 weights offered in reviewed first-party sources</span></td>
+          <td data-label="Closed / API"><span class="model-name">Grok 4.5 <span class="diamond" aria-hidden="true">◆</span><span class="sr-only"> reasoning or thinking mode</span></span><span class="model-meta"><time datetime="2026-07-08">2026-07-08</time> · Closed/API line; first-party release</span></td>
+          <td data-label="Post-training signal"><span class="recipe-scope direct">Direct · Grok 4.5</span><span class="recipe-text">Direct for Grok 4.5: RL over hundreds of thousands of tasks, automated and model-based grading, and highly asynchronous many-hour agentic rollouts. The algorithm name is not disclosed.</span></td>
+          <td data-label="Evidence"><span class="status primary">Primary</span><span class="status undisclosed">Not Disclosed</span><a href="https://x.ai/news/grok-4-5" target="_blank" rel="noopener">01 · Grok 4.5 first-party release</a><a href="https://x.ai/news/grok-4" target="_blank" rel="noopener">02 · Grok 4 lineage</a></td>
+        </tr>
+      </tbody>
+        </table>
+      </div>
+      <p class="map-legend"><span><b class="diamond" aria-hidden="true">◆</b> Reasoning or thinking mode</span><span><b class="status primary">Primary</b> Lab source</span><span><b class="recipe-scope direct">Direct</b> Recipe applies to named model</span><span><b class="recipe-scope lineage">Lineage</b> Earlier or related model</span><span><b class="status undisclosed">Not disclosed</b> Current recipe absent</span></p>
+    </section>
+
+    <section class="machinery-section" id="machinery" aria-labelledby="machinery-title">
+      <div class="section-intro inverse"><div><p class="section-number">02 / EDITORIAL TAXONOMY</p><h2 id="machinery-title">The post-training machinery</h2></div><p>Six connected lanes describe public recipes without pretending every lab exposes the same level of detail.</p></div>
+      <ol class="lane-list">
+      <li id="data-trajectories">
+        <div class="lane-heading"><span>01</span><h3>Data / trajectories</h3></div>
+        <p>Build demonstrations, specialist curricula, and current-policy rollouts before optimization.</p>
+        <ul aria-label="Data / trajectories techniques"><li>Long-CoT SFT</li><li>specialist SFT</li><li>multi-task SFT</li><li>rejection-sampling SFT</li><li>on-policy rollouts</li></ul>
+      </li>
+      <li id="rewards-verifiers">
+        <div class="lane-heading"><span>02</span><h3>Rewards / verifiers</h3></div>
+        <p>Use executable checks where outcomes are verifiable and rubric or generative judges elsewhere.</p>
+        <ul aria-label="Rewards / verifiers techniques"><li>rule-based verifiers</li><li>outcome rewards</li><li>process rewards</li><li>rubric rewards</li><li>generative rewards</li><li>pairwise reward models</li></ul>
+      </li>
+      <li id="policy-optimization">
+        <div class="lane-heading"><span>03</span><h3>Policy optimization</h3></div>
+        <p>Optimize current-policy trajectories with lab-specific variants and stability controls.</p>
+        <ul aria-label="Policy optimization techniques"><li>GRPO</li><li>GSPO</li><li>CISPO</li><li>IcePop</li><li>Online DPO</li><li>online mirror descent</li></ul>
+      </li>
+      <li id="consolidation">
+        <div class="lane-heading"><span>04</span><h3>Consolidation</h3></div>
+        <p>Merge specialist capabilities into a unified model while limiting capability loss.</p>
+        <ul aria-label="Consolidation techniques"><li>on-policy distillation</li><li>cross-stage distillation</li><li>cascade distillation</li><li>specialist distillation</li><li>codistillation</li></ul>
+      </li>
+      <li id="agents-environments">
+        <div class="lane-heading"><span>05</span><h3>Agents / environments</h3></div>
+        <p>Train tool use and long-horizon behavior against interactive tasks and domain judges.</p>
+        <ul aria-label="Agents / environments techniques"><li>agentic RL</li><li>tool-use RL</li><li>verifiable environments</li><li>per-domain judge models</li><li>self-critique rubric critic</li></ul>
+      </li>
+      <li id="systems-infrastructure">
+        <div class="lane-heading"><span>06</span><h3>Systems / infrastructure</h3></div>
+        <p>Make rollout, Mixture-of-Experts training, and deployment practical at frontier scale.</p>
+        <ul aria-label="Systems / infrastructure techniques"><li>INT4 QAT</li><li>MXFP4 quantization</li><li>MoE stabilization</li><li>rollout infrastructure</li><li>Forge training system</li></ul>
+      </li>
+      </ol>
+    </section>
+
+    <section class="methodology" id="methodology" aria-labelledby="methodology-title">
+      <div class="section-intro"><div><p class="section-number">03 / HOW TO READ</p><h2 id="methodology-title">Evidence before inference</h2></div><p>The map records availability and disclosure, not capability rank.</p></div>
+      <div class="method-grid">
+        <article><span class="status primary">Primary</span><h3>The lab said it</h3><p>A technical report, model card, repository, or lab announcement supports the claim. Primary does not mean independently replicated.</p></article>
+        <article><span class="recipe-scope lineage">Lineage</span><h3>The recipe belongs to an earlier model</h3><p>Lineage evidence is useful context, but it is not presented as a direct disclosure for the current flagship.</p></article>
+        <article><span class="status undisclosed">Not disclosed</span><h3>The method cell stays honest</h3><p>A lab may name SFT, RL, rewards, or objectives while withholding the current algorithm. The map does not fill that gap by inference.</p></article>
+      </div>
+      <aside class="scope-rule"><p class="note-index">BOUNDARY / 03</p><p>The July 13 evidence snapshot extends Chapter 13 with newer first-party pages. Benchmarks, rankings, rumors, and unsourced method attributions remain outside this map.</p></aside>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Awesome LLM Post-Training</strong> · Ecosystem Atlas 01</p>
+    <p>Source and publication snapshot: July 13, 2026</p>
+    <nav aria-label="Footer links"><a href="../README.md">Repository</a><a href="data/labs.json">Data</a><a href="../figures/atlas/company-market-map-2026-07.long.md">Long description</a></nav>
+  </footer>
+</body>
+</html>

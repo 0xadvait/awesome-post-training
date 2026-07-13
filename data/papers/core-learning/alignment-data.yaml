@@ -1,0 +1,434 @@
+records:
+  - id: paper:webgpt
+    type: paper
+    name: "WebGPT: Browser-assisted question-answering with human feedback"
+    aliases: [WebGPT]
+    dates: { first_known: 2021-12-17, updated: 2022-06-01 }
+    summary: WebGPT combines browser demonstrations and behavior cloning with human-preference reward modeling, reward-ranked rejection sampling, and PPO in an interactive text environment.
+    primary_category: data-trajectory-construction
+    categories: [data-trajectory-construction, off-policy-learning, on-policy-learning, rewards-verifiers-credit-assignment, agentic-interactive-learning]
+    last_verified: &verified 2026-07-12
+    ingestion: &curated { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: [human_demonstration, human_preference, model_generated, environment_interaction]
+    learning: { data_collection: hybrid, policy_relationship: hybrid }
+    feedback_sources: [human, learned_reward_model, environment, tool]
+    verifier_types: [human_judgment, learned_model]
+    reward_granularity: [token, trajectory, outcome]
+    optimization_units: [token, sequence, preference_pair, episode]
+    environment: { setting: interactive, environment_ids: [] }
+    modalities: [text, action]
+    horizon: long_horizon
+    artifacts:
+      - id: artifact:webgpt-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2112.09332v3
+        immutable_version: arXiv:2112.09332v3
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:webgpt-recipe]
+    disclosure:
+      tier: D3
+      rationale: Browser actions, demonstration collection, reward modeling, training variants, hyperparameters, evaluations, and limitations are substantially described.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:webgpt-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Detailed appendices and released comparison data support partial replication, but the GPT-3 base and a complete versioned browser-training stack are unavailable.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:webgpt-recipe]
+    failure_modes:
+      - id: failure:webgpt-automation-bias
+        name: Automation bias
+        description: Fluent cited answers can encourage users to over-rely on WebGPT, especially when questions are outside its training distribution.
+        evidence_claim_ids: [claim:webgpt-automation-bias]
+      - id: failure:webgpt-unpredictable-browser
+        name: Unpredictable browsing environment
+        description: Unpredictable web results can make repeated rejection-sampling attempts more useful than a single policy rollout.
+        evidence_claim_ids: [claim:feedback-interaction-webgpt-technical]
+    claims:
+      - id: claim:webgpt-recipe
+        statement: WebGPT collects human browser demonstrations, clones those action trajectories, gathers preferences over model answers, and applies both reward-ranked rejection sampling and on-policy PPO.
+        supports: &structured_supports
+          - /primary_category
+          - /categories
+          - /trajectory_provenance
+          - /learning/data_collection
+          - /learning/policy_relationship
+          - /feedback_sources
+          - /verifier_types
+          - /reward_granularity
+          - /optimization_units
+          - /environment/setting
+          - /environment/environment_ids
+          - /modalities
+          - /horizon
+          - /artifacts
+          - /disclosure/tier
+          - /reproducibility/tier
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Hybrid policy relationship is used because the paper evaluates offline behavior cloning and rejection sampling as well as an online PPO stage; no single label is made to stand for all three.
+        citations:
+          - source_id: source:arxiv-2112.09332
+            position: supports
+            locator: { type: pdf, page: 3, section: "2 Browser environment" }
+          - source_id: source:arxiv-2112.09332
+            position: supports
+            locator: { type: pdf, page: 4, section: "3 Methods" }
+          - source_id: source:arxiv-2112.09332
+            position: supports
+            locator: { type: pdf, page: 32, section: "K Comparison dataset release details" }
+      - id: claim:feedback-interaction-webgpt-technical
+        statement: WebGPT learns browser commands from human demonstrations and uses a learned human-preference score at episode end with token-level KL regularization during PPO.
+        supports: [/categories, /feedback_sources, /reward_granularity, /optimization_units, /failure_modes/1]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The claim is limited to the configuration and browsing-environment failure directly described in the immutable v3 paper; independent acceptance is pending.
+        citations:
+          - source_id: source:arxiv-2112.09332
+            position: supports
+            locator: { type: pdf, page: 4, quote: "we took the reward model score at the end of each episode." }
+          - source_id: source:arxiv-2112.09332
+            position: supports
+            locator: { type: pdf, page: 7, quote: "The environment is unpredictable." }
+      - id: claim:webgpt-automation-bias
+        statement: The paper warns that WebGPT's convincing answers can produce automation bias and over-reliance, with heightened concern for out-of-distribution questions.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This is the authors' stated deployment risk, not an experimentally estimated incidence rate.
+        citations:
+          - source_id: source:arxiv-2112.09332
+            position: supports
+            locator: { type: pdf, page: 10, section: "6.2 Human impact" }
+
+  - id: paper:instructgpt
+    type: paper
+    name: Training language models to follow instructions with human feedback
+    aliases: [InstructGPT]
+    dates: { first_known: 2022-03-04, updated: null }
+    summary: InstructGPT uses labeler demonstrations for supervised fine-tuning, rankings of model completions for reward modeling, and PPO with a pretraining-data mix.
+    primary_category: data-trajectory-construction
+    categories: [data-trajectory-construction, off-policy-learning, on-policy-learning, rewards-verifiers-credit-assignment]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [human_demonstration, human_preference, model_generated, curated_existing_data]
+    learning: { data_collection: hybrid, policy_relationship: hybrid }
+    feedback_sources: [human, learned_reward_model]
+    verifier_types: [human_judgment, learned_model]
+    reward_granularity: [token, trajectory, outcome]
+    optimization_units: [token, sequence, preference_pair]
+    environment: &static_environment { setting: static, environment_ids: [] }
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:instructgpt-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2203.02155v1
+        immutable_version: arXiv:2203.02155v1
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:instructgpt-recipe]
+    disclosure:
+      tier: D3
+      rationale: The report describes prompt sources, labeler tasks, SFT, reward modeling, PPO, evaluations, and limitations, while withholding base weights and production infrastructure.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:instructgpt-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Detailed methods and released human-feedback data support partial study, but proprietary base models and missing end-to-end artifacts block full reproduction.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:instructgpt-recipe]
+    failure_modes:
+      - id: failure:instructgpt-instruction-following-harm
+        name: Harmful instruction obedience
+        description: The aligned models can still produce toxic or biased content and may become more toxic when explicitly instructed to do so.
+        evidence_claim_ids: [claim:instructgpt-harmful-obedience]
+      - id: failure:instructgpt-capability-regression
+        name: Capability regressions
+        description: RLHF without the pretraining-data mix regressed on several public NLP evaluations relative to the pretrained model.
+        evidence_claim_ids: [claim:feedback-interaction-instructgpt-technical]
+    claims:
+      - id: claim:instructgpt-recipe
+        statement: InstructGPT first trains on labeler-written demonstrations, then fits a reward model to human rankings of sampled outputs, and finally optimizes the policy with PPO while mixing pretraining gradients.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The learning relationship is hybrid because supervised demonstration and ranking stages use fixed datasets while PPO collects policy samples during optimization.
+        citations:
+          - source_id: source:arxiv-2203.02155
+            position: supports
+            locator: { type: pdf, page: 6, section: "3.1 High-level methodology" }
+          - source_id: source:arxiv-2203.02155
+            position: supports
+            locator: { type: pdf, page: 8, section: "3.2.2 Models" }
+          - source_id: source:arxiv-2203.02155
+            position: supports
+            locator: { type: pdf, page: 10, section: "3.3 Evaluation" }
+      - id: claim:feedback-interaction-instructgpt-technical
+        statement: The paper trains a scalar reward model from human-ranked responses, then applies PPO with token-level KL regularization and outcome reward while mixing pretraining gradients to mitigate capability regressions.
+        supports: [/categories, /reward_granularity, /optimization_units, /failure_modes/1]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The failure is the paper's reported comparison against GPT-3 on specific public NLP datasets, not a universal capability-loss claim for RLHF.
+        citations:
+          - source_id: source:arxiv-2203.02155
+            position: supports
+            locator: { type: pdf, page: 6, quote: "We collect a dataset of comparisons between model outputs, where labelers indicate which output they prefer." }
+          - source_id: source:arxiv-2203.02155
+            position: supports
+            locator: { type: pdf, page: 3, quote: "During RLHF fine-tuning, we observe performance regressions compared to GPT-3 on certain public NLP datasets." }
+      - id: claim:instructgpt-harmful-obedience
+        statement: InstructGPT models remain neither fully aligned nor fully safe and can generate more toxic output when users directly request biased or toxic behavior.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The claim follows the paper's stated model limitation and does not generalize to later systems carrying the same product family name.
+        citations:
+          - source_id: source:arxiv-2203.02155
+            position: supports
+            locator: { type: pdf, page: 19, section: "5.3 Limitations", paragraph: "Models" }
+
+  - id: paper:star
+    type: paper
+    name: "STaR: Bootstrapping Reasoning With Reasoning"
+    aliases: [STaR, Self-Taught Reasoner]
+    dates: { first_known: 2022-03-28, updated: 2022-05-20 }
+    summary: STaR repeatedly generates rationales, filters them by correct final answers, optionally rationalizes with the answer revealed, and fine-tunes from the original model.
+    primary_category: data-trajectory-construction
+    categories: [data-trajectory-construction, off-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [model_generated, synthetic_programmatic, curated_existing_data]
+    learning: { data_collection: hybrid, policy_relationship: off_policy }
+    feedback_sources: [programmatic_rule, self_feedback]
+    verifier_types: [rule_based, self_verification]
+    reward_granularity: [outcome]
+    optimization_units: [sequence]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:star-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2203.14465v2
+        immutable_version: arXiv:2203.14465v2
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:star-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper provides full algorithm pseudocode, filtering and rationalization logic, datasets, settings, evaluations, and explicit limitations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:star-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Pseudocode and detailed appendices permit reimplementation, while the large base model and a versioned complete training package are not supplied.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:star-recipe]
+    failure_modes:
+      - id: failure:star-bootstrap-floor
+        name: Bootstrap floor
+        description: STaR cannot start if the base model fails to generate any correct rationales for the initial training problems.
+        evidence_claim_ids: [claim:star-bootstrap-floor]
+    claims:
+      - id: claim:star-recipe
+        statement: STaR samples model rationales, keeps sequences yielding correct answers, regenerates failed examples with the answer supplied, and fine-tunes on the resulting fixed rationale set before repeating.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Collection is hybrid across iterations, while each fine-tuning update learns off-policy from sequences generated by the prior model and filtered by answer correctness.
+        citations:
+          - source_id: source:arxiv-2203.14465
+            position: supports
+            locator: { type: pdf, page: 3, section: "3 Method" }
+          - source_id: source:arxiv-2203.14465
+            position: supports
+            locator: { type: pdf, page: 4, figure: "Algorithm 1 STaR" }
+      - id: claim:star-bootstrap-floor
+        statement: The authors state that STaR requires the initial model to solve at least some problems, because otherwise no correct rationales exist for the first fine-tuning set.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Rationalization mitigates this limitation only when the correct answer is available to condition generation.
+        citations:
+          - source_id: source:arxiv-2203.14465
+            position: supports
+            locator: { type: pdf, page: 9, section: "6 Discussion", paragraph: "limitations paragraph" }
+
+  - id: paper:helpful-harmless-assistant
+    type: paper
+    name: Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback
+    aliases: [HH-RLHF]
+    dates: { first_known: 2022-04-12, updated: null }
+    summary: The study trains preference models and PPO policies for helpfulness and harmlessness, including an iterated online mode refreshed with new human comparisons.
+    primary_category: on-policy-learning
+    categories: [data-trajectory-construction, off-policy-learning, on-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [human_preference, model_generated]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: [human, learned_reward_model]
+    verifier_types: [human_judgment, learned_model]
+    reward_granularity: [trajectory]
+    optimization_units: [sequence]
+    environment: *static_environment
+    modalities: [text]
+    horizon: variable
+    artifacts:
+      - id: artifact:helpful-harmless-assistant-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2204.05862v1
+        immutable_version: arXiv:2204.05862v1
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:helpful-harmless-assistant-recipe]
+    disclosure:
+      tier: D3
+      rationale: The report discloses online and static data collection, preference modeling, PPO details, broad evaluations, released helpfulness data, and limitations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:helpful-harmless-assistant-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Public preference data and detailed appendices support partial replication, but base weights, full harmlessness data at publication, and an immutable stack are incomplete.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:helpful-harmless-assistant-recipe]
+    failure_modes:
+      - id: failure:helpful-harmless-pm-robustness
+        name: Preference model robustness failure
+        description: PPO can exploit preference-model weaknesses, so high training-model reward may not transfer to independently trained test preference models.
+        evidence_claim_ids: [claim:helpful-harmless-pm-robustness]
+    claims:
+      - id: claim:helpful-harmless-assistant-recipe
+        statement: The online HH-RLHF mode repeatedly samples assistant responses, obtains fresh human preferences, updates preference models, and trains the current policy with PPO against learned sequence rewards.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This record codes the paper's iterated online mode rather than treating its separately reported static-data experiments as the sole learning configuration.
+        citations:
+          - source_id: source:arxiv-2204.05862
+            position: supports
+            locator: { type: pdf, page: 4, section: "1 Introduction", figure: "Figure 2" }
+          - source_id: source:arxiv-2204.05862
+            position: supports
+            locator: { type: pdf, page: 43, section: "A.1 Training Procedures" }
+      - id: claim:helpful-harmless-pm-robustness
+        statement: The paper warns that PPO may exploit preference-model robustness failures and evaluates this by comparing train and test preference-model scores.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The reported test preference models can share correlated failures, so the evaluation is evidence of risk rather than a complete robustness measurement.
+        citations:
+          - source_id: source:arxiv-2204.05862
+            position: supports
+            locator: { type: pdf, page: 17, section: "3.4.3 Robustness of Preference Models" }
+
+  - id: paper:constitutional-ai
+    type: paper
+    name: "Constitutional AI: Harmlessness from AI Feedback"
+    aliases: [Constitutional AI, CAI, RLAIF]
+    dates: { first_known: 2022-12-15, updated: null }
+    summary: Constitutional AI builds self-critique and revision trajectories for supervised learning, then collects AI preferences and performs reinforcement learning from an AI-trained preference model.
+    primary_category: data-trajectory-construction
+    categories: [data-trajectory-construction, off-policy-learning, on-policy-learning, rewards-verifiers-credit-assignment, safety-reliability]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [model_generated, synthetic_programmatic]
+    learning: { data_collection: hybrid, policy_relationship: hybrid }
+    feedback_sources: [ai_model, programmatic_rule, learned_reward_model, self_feedback]
+    verifier_types: [learned_model, self_verification]
+    reward_granularity: [trajectory]
+    optimization_units: [sequence, preference_pair]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:constitutional-ai-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2212.08073v1
+        immutable_version: arXiv:2212.08073v1
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:constitutional-ai-recipe]
+    disclosure:
+      tier: D3
+      rationale: The constitution prompts, critique and revision procedure, AI comparison phase, RL setup, evaluations, examples, repository link, and risks are described.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:constitutional-ai-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Public prompts and extensive examples support partial reproduction, while model weights, full training code, and the production feedback stack are unavailable.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:constitutional-ai-recipe]
+    failure_modes:
+      - id: failure:constitutional-ai-oversight-removal
+        name: Reduced oversight risk
+        description: Lowering the need for human feedback can also lower barriers to unsafe experiments and systems with unforeseen failure modes.
+        evidence_claim_ids: [claim:constitutional-ai-oversight-risk]
+      - id: failure:constitutional-ai-evasive-harmlessness
+        name: Evasive harmlessness behavior
+        description: Prior harmlessness optimization could reward refusals and cause the assistant to remain evasive across later conversation turns.
+        evidence_claim_ids: [claim:feedback-interaction-constitutional-ai-technical]
+    claims:
+      - id: claim:constitutional-ai-recipe
+        statement: Constitutional AI samples responses, elicits model critiques and revisions under written principles, fine-tunes on revised responses, collects AI pairwise preferences, and then performs RL against the learned preference model.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The supervised phase is offline and off-policy while the RL phase samples from the fine-tuned policy; hybrid values preserve that distinction at the paper-record level.
+        citations:
+          - source_id: source:arxiv-2212.08073
+            position: supports
+            locator: { type: pdf, page: 5, section: "2 Overview" }
+          - source_id: source:arxiv-2212.08073
+            position: supports
+            locator: { type: pdf, page: 7, section: "3.1 Method" }
+          - source_id: source:arxiv-2212.08073
+            position: supports
+            locator: { type: pdf, page: 10, section: "4.1 Method" }
+      - id: claim:feedback-interaction-constitutional-ai-technical
+        statement: The method generates self-critiques and revisions for supervised fine-tuning, then uses AI comparisons to train the preference model used as the reinforcement-learning reward.
+        supports: [/categories, /optimization_units, /failure_modes/1]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The evasive-behavior evidence describes the authors' prior harmlessness baseline and motivates the constitutional procedure; it is not a measured failure rate for the final model.
+        citations:
+          - source_id: source:arxiv-2212.08073
+            position: supports
+            locator: { type: pdf, page: 5, quote: "We then train a preference model on this comparison data." }
+          - source_id: source:arxiv-2212.08073
+            position: supports
+            locator: { type: pdf, page: 4, quote: "our assistant often refused to answer controversial questions." }
+      - id: claim:constitutional-ai-oversight-risk
+        statement: The paper states that reducing human feedback makes experimentation easier but can increase incentives to move quickly and deploy systems with unforeseen failure modes.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This is a dual-use and deployment-risk qualification from the primary paper, not evidence that a named deployed system failed.
+        citations:
+          - source_id: source:arxiv-2212.08073
+            position: supports
+            locator: { type: pdf, page: 16, section: "6 Broader Impacts" }

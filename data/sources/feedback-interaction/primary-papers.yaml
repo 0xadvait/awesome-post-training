@@ -1,0 +1,171 @@
+sources:
+  - id: source:feedback-interaction-training-verifiers
+    type: source
+    name: "Training Verifiers to Solve Math Word Problems"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-training-verifiers]
+    dates: { published: 2021-11-18, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for Training Verifiers to Solve Math Word Problems."
+    url: https://arxiv.org/pdf/2110.14168v2
+    identifiers: { arxiv: "2110.14168", version: v2, sha256: a52417d8fcd006de882e3b404850e2cc4246815828897c18c6ce6c7a448985a4 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-lets-verify
+    type: source
+    name: "Let's Verify Step by Step"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-lets-verify]
+    dates: { published: 2023-05-31, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for Let's Verify Step by Step."
+    url: https://arxiv.org/pdf/2305.20050v1
+    identifiers: { arxiv: "2305.20050", version: v1, sha256: fbd170e2042c32950c3fe97d3a558d89e8a8dffaadc942e774ccb4b751abc123 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-math-shepherd
+    type: source
+    name: "MATH-SHEPHERD: Verify and Reinforce LLMs Step-by-step without Human Annotations"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-math-shepherd]
+    dates: { published: 2023-12-14, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for MATH-SHEPHERD: Verify and Reinforce LLMs Step-by-step without Human Annotations."
+    url: https://arxiv.org/pdf/2312.08935v2
+    identifiers: { arxiv: "2312.08935", version: v2, sha256: 765f99a837ef93efbc2d039327e07ab6160189ebda27280a50427676fd23993b }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-deepseek-r1
+    type: source
+    name: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-deepseek-r1]
+    dates: { published: 2025-01-22, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning."
+    url: https://arxiv.org/pdf/2501.12948v1
+    identifiers: { arxiv: "2501.12948", version: v1, sha256: 52d8ca3ac93e88cef9944e1fd03b0e04aec5954495a8250fb2fadf8fa20a4dad }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-toolformer
+    type: source
+    name: "Toolformer: Language Models Can Teach Themselves to Use Tools"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-toolformer]
+    dates: { published: 2023-02-09, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for Toolformer: Language Models Can Teach Themselves to Use Tools."
+    url: https://arxiv.org/pdf/2302.04761v1
+    identifiers: { arxiv: "2302.04761", version: v1, sha256: 6d7483d94653008e40c2058a1c22441c92e3713dae278b6361e8efc447c99522 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-toolllm
+    type: source
+    name: "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-toolllm]
+    dates: { published: 2023-07-31, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs."
+    url: https://arxiv.org/pdf/2307.16789v2
+    identifiers: { arxiv: "2307.16789", version: v2, sha256: 295299721d67b250661fb6598bee86a2e9fe766241fdc08dd7cf389e984b4d1a }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-agenttuning
+    type: source
+    name: "AgentTuning: Enabling Generalized Agent Abilities for LLMs"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-agenttuning]
+    dates: { published: 2023-10-22, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for AgentTuning: Enabling Generalized Agent Abilities for LLMs."
+    url: https://arxiv.org/pdf/2310.12823v2
+    identifiers: { arxiv: "2310.12823", version: v2, sha256: cfa44212334a351d0f5e71ea191ccace19539326886dfb3e4e52d2e58e22cd90 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-ragen
+    type: source
+    name: "RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-ragen]
+    dates: { published: 2025-04-24, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning."
+    url: https://arxiv.org/pdf/2504.20073v1
+    identifiers: { arxiv: "2504.20073", version: v1, sha256: 59e04391b9062444b81f31853e750f85dd235b5db50d560f9c63869089e1da55 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-swe-rl
+    type: source
+    name: "SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-swe-rl]
+    dates: { published: 2025-02-25, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution."
+    url: https://arxiv.org/pdf/2502.18449v1
+    identifiers: { arxiv: "2502.18449", version: v1, sha256: 0511a301e3fe070196bc02b37e1df7fa40a2898e621fd31fce9b230dc97ce93e }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-maporl
+    type: source
+    name: "MAPoRL: Multi-Agent Post-Co-Training for Collaborative Large Language Models with Reinforcement Learning"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-maporl]
+    dates: { published: 2025-02-25, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for MAPoRL: Multi-Agent Post-Co-Training for Collaborative Large Language Models with Reinforcement Learning."
+    url: https://arxiv.org/pdf/2502.18439v1
+    identifiers: { arxiv: "2502.18439", version: v1, sha256: 7da1fc4f9307c7ca2141c01ded97a24db251983e4fca8c46d70c76ef14a13aa2 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-llava
+    type: source
+    name: "Visual Instruction Tuning"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-llava]
+    dates: { published: 2023-12-11, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for Visual Instruction Tuning."
+    url: https://arxiv.org/pdf/2304.08485v2
+    identifiers: { arxiv: "2304.08485", version: v2, sha256: dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-rlhf-v
+    type: source
+    name: "RLHF-V: Towards Trustworthy MLLMs via Behavior Alignment from Fine-grained Correctional Human Feedback"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-rlhf-v]
+    dates: { published: 2023-12-01, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for RLHF-V: Towards Trustworthy MLLMs via Behavior Alignment from Fine-grained Correctional Human Feedback."
+    url: https://arxiv.org/pdf/2312.00849v1
+    identifiers: { arxiv: "2312.00849", version: v1, sha256: 73c40bc9265a9a08ad9f326c40703a5d8943d531f6e211a01250e94f280a3863 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-rlaif-v
+    type: source
+    name: "RLAIF-V: Aligning MLLMs through Open-Source AI Feedback for Super GPT-4V Trustworthiness"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-rlaif-v]
+    dates: { published: 2024-05-27, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for RLAIF-V: Aligning MLLMs through Open-Source AI Feedback for Super GPT-4V Trustworthiness."
+    url: https://arxiv.org/pdf/2405.17220v1
+    identifiers: { arxiv: "2405.17220", version: v1, sha256: c9caa5fae980118176a7b3f06a55751110da6de5ed79bcb89784930e759f8ba3 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-octo
+    type: source
+    name: "Octo: An Open-Source Generalist Robot Policy"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-octo]
+    dates: { published: 2024-05-26, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for Octo: An Open-Source Generalist Robot Policy."
+    url: https://arxiv.org/pdf/2405.12213v2
+    identifiers: { arxiv: "2405.12213", version: v2, sha256: 73bff297cfafe523319162124e6b7f96919c0930e0a380f307255c4c7464ac93 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-vision-r1
+    type: source
+    name: "Vision-R1: Incentivizing Reasoning Capability in Multimodal Large Language Models"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-vision-r1]
+    dates: { published: 2025-03-10, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for Vision-R1: Incentivizing Reasoning Capability in Multimodal Large Language Models."
+    url: https://arxiv.org/pdf/2503.06749v1
+    identifiers: { arxiv: "2503.06749", version: v1, sha256: 74d0debbf5d1f86b48f90d585a11c2c4dd7106eeda6170ffd49cd48d4cfa2157 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-openvla
+    type: source
+    name: "OpenVLA: An Open-Source Vision-Language-Action Model"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-openvla]
+    dates: { published: 2024-06-13, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for OpenVLA: An Open-Source Vision-Language-Action Model."
+    url: https://arxiv.org/pdf/2406.09246v1
+    identifiers: { arxiv: "2406.09246", version: v1, sha256: 9d44351d8ca2aafc11b28949c99d9a99bd1403598fcf9cca042bbfda2dceb706 }
+    last_verified: 2026-07-12
+  - id: source:feedback-interaction-rt-2
+    type: source
+    name: "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control"
+    source_kind: paper
+    primary_for: [paper:feedback-interaction-rt-2]
+    dates: { published: 2023-07-28, updated: null }
+    summary: "Immutable arXiv paper version inspected as the subject-primary evidence for RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control."
+    url: https://arxiv.org/pdf/2307.15818v1
+    identifiers: { arxiv: "2307.15818", version: v1, sha256: 0a62dc36bbbfdea232ad45a0ab75c82e9cf535b55333ff22c02d5da1897ccac3 }
+    last_verified: 2026-07-12

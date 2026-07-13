@@ -1,0 +1,145 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - v2026.07.0
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing tag to publish
+        required: true
+        default: v2026.07.0
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: release-2026.07.0
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: release
+    env:
+      GH_REPO: 0xadvait/awesome-post-training
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+      RELEASE_VERSION: 2026.07.0
+      PRODUCTION_READER_URL: ${{ vars.PRODUCTION_READER_URL }}
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+
+      - name: Require exact release tag and reader URL
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" != "tag" || "$GITHUB_REF_NAME" != "$RELEASE_TAG" || "$RELEASE_TAG" != "v$RELEASE_VERSION" ]]; then
+            echo "Release must run from tag v$RELEASE_VERSION" >&2
+            exit 1
+          fi
+          if [[ -z "$PRODUCTION_READER_URL" ]]; then
+            echo "PRODUCTION_READER_URL repository variable is required" >&2
+            exit 1
+          fi
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$GITHUB_SHA"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Clean install
+        run: npm ci
+
+      - name: Install figure and LaTeX tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes imagemagick latexmk librsvg2-bin qpdf texlive-fonts-recommended texlive-latex-extra texlive-latex-recommended
+
+      - name: Run validation gates
+        run: |
+          npm test
+          npm run validate
+          node scripts/review/validate-decisions.mjs
+          node scripts/release/check-content.mjs
+
+      - name: Compile survey LaTeX
+        shell: bash
+        run: |
+          mapfile -d '' tex_files < <(find survey -type f -name '*.tex' -print0 2>/dev/null || true)
+          for file in "${tex_files[@]}"; do
+            if grep -q '\\documentclass' "$file"; then
+              latexmk -cd -pdf -halt-on-error -interaction=nonstopmode "$file"
+            fi
+          done
+
+      - name: Rebuild canonical exports and figures
+        run: |
+          node scripts/generate.mjs
+          node scripts/render-figures.mjs
+          find figures/dist -maxdepth 1 -name '*.svg' -print0 | sort -z | xargs -0 node scripts/visual-audit-figures.mjs
+
+      - name: Download latest successful weekly network audit
+        shell: bash
+        run: |
+          run_id=$(gh run list --repo "$GH_REPO" --workflow weekly-audit.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [[ -z "$run_id" ]]; then
+            echo "No successful weekly audit run is available" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/audit"
+          gh run download "$run_id" --repo "$GH_REPO" --name weekly-network-audit --dir "$RUNNER_TEMP/audit"
+          test -f "$RUNNER_TEMP/audit/network-audit.json"
+
+      - name: Assemble and verify release
+        shell: bash
+        run: |
+          as_of=$(date -u +%F)
+          bundle="$RUNNER_TEMP/awesome-post-training-$RELEASE_VERSION"
+          node scripts/release/assemble.mjs \
+            --output "$bundle" \
+            --audit "$RUNNER_TEMP/audit/network-audit.json" \
+            --reader-url "$PRODUCTION_READER_URL" \
+            --as-of "$as_of" \
+            --version "$RELEASE_VERSION"
+          node scripts/release/verify.mjs --bundle "$bundle" --as-of "$as_of" --version "$RELEASE_VERSION"
+
+      - name: Create reproducible archive and checksum
+        shell: bash
+        run: |
+          archive="awesome-post-training-$RELEASE_VERSION.tar.gz"
+          snapshot_date=$(node -e 'const fs = require("node:fs"); console.log(JSON.parse(fs.readFileSync("generated/data/repository.json")).snapshot_date)')
+          epoch=$(date -u -d "$snapshot_date" +%s)
+          cd "$RUNNER_TEMP"
+          tar --sort=name --mtime="@$epoch" --owner=0 --group=0 --numeric-owner -cf - "awesome-post-training-$RELEASE_VERSION" | gzip -n > "$archive"
+          sha256sum "$archive" > "$archive.sha256"
+          sha256sum --check "$archive.sha256"
+
+      - name: Upload verified release artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: awesome-post-training-2026.07.0
+          path: |
+            ${{ runner.temp }}/awesome-post-training-2026.07.0.tar.gz
+            ${{ runner.temp }}/awesome-post-training-2026.07.0.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub release
+        shell: bash
+        run: |
+          gh release create "$RELEASE_TAG" \
+            "$RUNNER_TEMP/awesome-post-training-$RELEASE_VERSION.tar.gz" \
+            "$RUNNER_TEMP/awesome-post-training-$RELEASE_VERSION.tar.gz.sha256" \
+            --repo "$GH_REPO" \
+            --title "Awesome LLM Post-Training $RELEASE_VERSION" \
+            --notes-file CHANGELOG.md \
+            --verify-tag

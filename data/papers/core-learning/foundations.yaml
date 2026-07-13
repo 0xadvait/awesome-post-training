@@ -1,0 +1,374 @@
+records:
+  - id: paper:dagger
+    type: paper
+    name: A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning
+    aliases: [DAgger]
+    dates: { first_known: 2010-11-02, updated: 2011-03-16 }
+    summary: DAgger iteratively samples trajectories under a learner and expert mixture, labels visited states with expert actions, aggregates those data, and retrains a policy.
+    primary_category: data-trajectory-construction
+    categories: [data-trajectory-construction, on-policy-learning]
+    last_verified: &verified 2026-07-12
+    ingestion: &curated { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: [human_demonstration, synthetic_programmatic, environment_interaction]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: [human, programmatic_rule]
+    verifier_types: [none]
+    reward_granularity: [not_applicable]
+    optimization_units: [trajectory]
+    environment: { setting: simulated, environment_ids: [] }
+    modalities: [image, action]
+    horizon: multi_step
+    artifacts:
+      - id: artifact:dagger-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/1011.0686v3
+        immutable_version: arXiv:1011.0686v3
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:dagger-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper specifies collection, aggregation, optimization, theory, and evaluations, but no versioned executable implementation is supplied.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:dagger-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Algorithm 3.1 and experiment descriptions support reimplementation, while versioned code and complete configurations are absent.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:dagger-recipe]
+    failure_modes:
+      - id: failure:dagger-expert-query-dependency
+        name: Expert query dependency
+        description: Dataset aggregation requires expert actions on learner-visited states and can need expert control for unsafe early policies.
+        evidence_claim_ids: [claim:dagger-expert-dependency]
+    claims:
+      - id: claim:dagger-recipe
+        statement: DAgger collects multi-step trajectories under the current learner and expert mixture, obtains expert actions for visited states, aggregates datasets, and trains the next policy on all collected trajectories.
+        supports: &structured_supports
+          - /primary_category
+          - /categories
+          - /trajectory_provenance
+          - /learning/data_collection
+          - /learning/policy_relationship
+          - /feedback_sources
+          - /verifier_types
+          - /reward_granularity
+          - /optimization_units
+          - /environment/setting
+          - /environment/environment_ids
+          - /modalities
+          - /horizon
+          - /artifacts
+          - /disclosure/tier
+          - /reproducibility/tier
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The on-policy label describes learner-induced state collection, independently of the expert source used to label those states; the modality values reflect the reported game evaluations.
+        citations:
+          - source_id: source:arxiv-1011.0686
+            position: supports
+            locator: { type: pdf, page: 4, section: "3 DATASET AGGREGATION", figure: "Algorithm 3.1" }
+          - source_id: source:arxiv-1011.0686
+            position: supports
+            locator: { type: pdf, page: 8, section: "5.3 Handwriting Recognition" }
+      - id: claim:dagger-expert-dependency
+        statement: DAgger relies on expert labels for states visited by the learner, and its optional mixture uses expert control because early policies may make many mistakes.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This is a procedure-specific dependency stated in the paper, not a general claim that every expert must be human.
+        citations:
+          - source_id: source:arxiv-1011.0686
+            position: supports
+            locator: { type: pdf, page: 4, paragraph: "paragraphs following Algorithm 3.1" }
+
+  - id: paper:sequence-level-kd
+    type: paper
+    name: Sequence-Level Knowledge Distillation
+    aliases: [Seq-KD]
+    dates: { first_known: 2016-06-25, updated: 2016-09-22 }
+    summary: Sequence-level knowledge distillation trains a student on fixed teacher beam-search outputs, optionally interpolated toward reference sequences, using an offline sequence objective.
+    primary_category: data-trajectory-construction
+    categories: [data-trajectory-construction, off-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [model_generated, curated_existing_data]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: [ai_model]
+    verifier_types: [none]
+    reward_granularity: [not_applicable]
+    optimization_units: [sequence]
+    environment: &static_environment { setting: static, environment_ids: [] }
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:sequence-level-kd-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/1606.07947v4
+        immutable_version: arXiv:1606.07947v4
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:sequence-level-kd-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper gives objectives, data generation, model configurations, evaluations, and public code links, with some execution details external and unversioned.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:sequence-level-kd-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Detailed objectives and experimental settings support replication, but the cited code is not bound here to an immutable revision and full artifacts are incomplete.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:sequence-level-kd-recipe]
+    failure_modes:
+      - id: failure:sequence-level-kd-likelihood-divergence
+        name: Likelihood metric divergence
+        description: A distilled student can improve task BLEU while assigning substantially worse perplexity than a baseline model.
+        evidence_claim_ids: [claim:sequence-level-kd-divergence]
+    claims:
+      - id: claim:sequence-level-kd-recipe
+        statement: Seq-KD generates a fixed training target for each input with teacher beam search and then trains a student offline on those teacher-generated sequences.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Off-policy refers to updating the student from sequences generated by the separate fixed teacher, while data collection remains offline after generation.
+        citations:
+          - source_id: source:arxiv-1606.07947
+            position: supports
+            locator: { type: pdf, page: 3, section: "3 Knowledge Distillation for NMT", figure: "Figure 1" }
+          - source_id: source:arxiv-1606.07947
+            position: supports
+            locator: { type: pdf, page: 6, section: "5 Results and Discussion" }
+      - id: claim:sequence-level-kd-divergence
+        statement: The reported Seq-KD model has perplexity 22.7 versus 8.2 for the baseline even though its greedy and beam-search BLEU scores are higher.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This failure mode is limited to the reported English to German comparison and concerns metric divergence, not lower task BLEU.
+        citations:
+          - source_id: source:arxiv-1606.07947
+            position: supports
+            locator: { type: pdf, page: 8, section: "5.1 Decoding Speed", paragraph: "paragraph immediately before Section 5.1" }
+
+  - id: paper:ppo
+    type: paper
+    name: Proximal Policy Optimization Algorithms
+    aliases: [PPO, PPO-Clip]
+    dates: { first_known: 2017-07-20, updated: 2017-08-28 }
+    summary: PPO alternates current-policy environment sampling with multiple minibatch epochs on a clipped importance-ratio surrogate objective.
+    primary_category: on-policy-learning
+    categories: [on-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [environment_interaction]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: [environment]
+    verifier_types: [environment_signal]
+    reward_granularity: [step]
+    optimization_units: [trajectory]
+    environment: { setting: simulated, environment_ids: [] }
+    modalities: [action]
+    horizon: multi_step
+    artifacts:
+      - id: artifact:ppo-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/1707.06347v2
+        immutable_version: arXiv:1707.06347v2
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:ppo-recipe]
+    disclosure:
+      tier: D3
+      rationale: Objectives, algorithms, simulated environments, hyperparameter ranges, and evaluations are disclosed, while the linked implementation is not version-pinned here.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:ppo-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Pseudocode and implementation details enable a serious partial reproduction, but this record does not verify complete versioned code and environments.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:ppo-recipe]
+    failure_modes:
+      - id: failure:ppo-clipping-saturation
+        name: Clipping saturation
+        description: The clipped surrogate removes positive optimization incentive once a probability ratio passes its clipping interval.
+        evidence_claim_ids: [claim:ppo-clipping-saturation]
+    claims:
+      - id: claim:ppo-recipe
+        statement: PPO samples trajectories through environment interaction with the current policy and performs multiple minibatch updates using a clipped policy-ratio surrogate and step-level advantages.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The paper is foundational reinforcement learning rather than LLM-specific post-training; it is included because later LLM RLHF directly adopts this on-policy optimizer.
+        citations:
+          - source_id: source:arxiv-1707.06347
+            position: supports
+            locator: { type: pdf, page: 3, section: "3 Clipped Surrogate Objective", equation: "Equation 7" }
+          - source_id: source:arxiv-1707.06347
+            position: supports
+            locator: { type: pdf, page: 6, section: "6 Experiments" }
+      - id: claim:ppo-clipping-saturation
+        statement: PPO-Clip explicitly removes the incentive to move a probability ratio outside the interval from one minus epsilon to one plus epsilon when that movement improves the objective.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This records the objective's stated saturation behavior and does not imply that clipping always harms final performance.
+        citations:
+          - source_id: source:arxiv-1707.06347
+            position: supports
+            locator: { type: pdf, page: 3, section: "3 Clipped Surrogate Objective", figure: "Figure 1" }
+
+  - id: paper:lm-human-preferences
+    type: paper
+    name: Fine-Tuning Language Models from Human Preferences
+    aliases: [LMHP]
+    dates: { first_known: 2019-09-18, updated: 2020-01-08 }
+    summary: This early language-model RLHF pipeline collects comparisons over model samples, trains a reward model, and performs PPO while periodically refreshing preference data.
+    primary_category: on-policy-learning
+    categories: [data-trajectory-construction, off-policy-learning, on-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [human_preference, model_generated, curated_existing_data]
+    learning: { data_collection: hybrid, policy_relationship: on_policy }
+    feedback_sources: [human, learned_reward_model]
+    verifier_types: [human_judgment, learned_model]
+    reward_granularity: [trajectory]
+    optimization_units: [sequence]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:lm-human-preferences-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/1909.08593v2
+        immutable_version: arXiv:1909.08593v2
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:lm-human-preferences-recipe]
+    disclosure:
+      tier: D3
+      rationale: Data collection, reward modeling, PPO, experiments, implementation problems, and a code link are disclosed, with model artifacts and complete configurations absent.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:lm-human-preferences-recipe]
+    reproducibility:
+      tier: R2
+      rationale: The paper and linked unversioned code provide substantial detail, but base models, full data, and an immutable end-to-end environment are unavailable.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:lm-human-preferences-recipe]
+    failure_modes:
+      - id: failure:lm-human-preferences-reward-shift
+        name: Reward model distribution shift
+        description: A reward model trained on earlier-policy samples can become inaccurate as PPO moves the policy distribution.
+        evidence_claim_ids: [claim:lm-human-preferences-reward-shift]
+    claims:
+      - id: claim:lm-human-preferences-recipe
+        statement: The pipeline gathers human comparisons over model-generated text, fits a sequence reward model, and updates the language policy with PPO while refreshing reward data as the policy changes.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Data collection is hybrid because curated task inputs and periodically refreshed model samples coexist; the PPO policy update itself is coded independently as on-policy.
+        citations:
+          - source_id: source:arxiv-1909.08593
+            position: supports
+            locator: { type: pdf, page: 2, section: "2 Methods", figure: "Figure 1" }
+          - source_id: source:arxiv-1909.08593
+            position: supports
+            locator: { type: pdf, page: 3, section: "2 Methods", equation: "policy objective" }
+          - source_id: source:arxiv-1909.08593
+            position: supports
+            locator: { type: pdf, page: 5, section: "3 Experiments", paragraph: "code release footnote" }
+      - id: claim:lm-human-preferences-reward-shift
+        statement: The paper states that a reward model trained on the initial policy suffers distributional shift as the optimized policy changes, motivating new samples and reward-model retraining.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The claim is restricted to the failure mechanism and mitigation described by the paper, not a measured universal failure rate.
+        citations:
+          - source_id: source:arxiv-1909.08593
+            position: supports
+            locator: { type: pdf, page: 4, section: "2 Methods", paragraph: "online data collection paragraph" }
+
+  - id: paper:summarize-human-feedback
+    type: paper
+    name: Learning to summarize from human feedback
+    aliases: [Summarize from Feedback]
+    dates: { first_known: 2020-09-02, updated: 2022-02-15 }
+    summary: The work trains a reward model on offline human comparisons of generated summaries and then optimizes a summarization policy with PPO and a KL penalty.
+    primary_category: on-policy-learning
+    categories: [data-trajectory-construction, off-policy-learning, on-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [human_preference, model_generated, curated_existing_data]
+    learning: { data_collection: hybrid, policy_relationship: on_policy }
+    feedback_sources: [human, learned_reward_model]
+    verifier_types: [human_judgment, learned_model]
+    reward_granularity: [trajectory]
+    optimization_units: [sequence]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:summarize-human-feedback-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2009.01325v3
+        immutable_version: arXiv:2009.01325v3
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:summarize-human-feedback-recipe]
+    disclosure:
+      tier: D3
+      rationale: The report covers data filtering, labeler process, reward objective, PPO setup, evaluations, compute cost, and observed reward overoptimization.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:summarize-human-feedback-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Extensive appendices and a public data statement support partial replication, while base weights and a fully versioned execution path are missing.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:summarize-human-feedback-recipe]
+    failure_modes:
+      - id: failure:summarize-human-feedback-reward-overoptimization
+        name: Reward overoptimization
+        description: Stronger optimization of the learned reward eventually lowers actual human preference and can become anti-correlated with it.
+        evidence_claim_ids: [claim:summarize-human-feedback-overoptimization]
+    claims:
+      - id: claim:summarize-human-feedback-recipe
+        statement: The system alternates offline comparison batches and cumulative reward-model training, then uses the learned whole-summary reward and a KL penalty to update a token-generating policy with PPO.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Human comparisons are collected offline in batches, while PPO draws policy trajectories during optimization; the axes therefore separate hybrid collection from an on-policy update relationship.
+        citations:
+          - source_id: source:arxiv-2009.01325
+            position: supports
+            locator: { type: pdf, page: 5, section: "3.3 Collecting human feedback" }
+          - source_id: source:arxiv-2009.01325
+            position: supports
+            locator: { type: pdf, page: 6, section: "3.4 Models", equation: "full reward R" }
+      - id: claim:summarize-human-feedback-overoptimization
+        statement: Light reward-model optimization improves summaries, but further optimization makes actual human preference decline and eventually become anti-correlated with predicted reward.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This observation uses an earlier reward model and the reported optimization-strength sweep, as the paper explicitly notes.
+        citations:
+          - source_id: source:arxiv-2009.01325
+            position: supports
+            locator: { type: pdf, page: 8, section: "4.3 Understanding the reward model", figure: "Figure 5" }

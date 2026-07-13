@@ -63,7 +63,7 @@ test("SOURCE_DATE_EPOCH controls the reproducible build timestamp", async () => 
   const fallback = renderArtifacts({ ...inputs });
 
   assert.match(explicit.get("docs/generated/method-landscape.md"), /Build time: 1970-01-01T00:00:00Z\./);
-  assert.match(fallback.get("docs/generated/method-landscape.md"), /Build time: 2026-07-12T00:00:00Z\./);
+  assert.match(fallback.get("docs/generated/method-landscape.md"), new RegExp(`Build time: ${inputs.project.snapshot_date}T00:00:00Z\\.`));
   assert.throws(() => renderArtifacts({ ...inputs, sourceDateEpoch: "today" }), /nonnegative integer/);
 });
 

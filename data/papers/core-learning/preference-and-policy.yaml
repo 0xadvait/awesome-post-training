@@ -1,0 +1,395 @@
+records:
+  - id: paper:lima
+    type: paper
+    name: "LIMA: Less Is More for Alignment"
+    aliases: [LIMA]
+    dates: { first_known: 2023-05-18, updated: null }
+    summary: LIMA studies supervised alignment by fine-tuning a pretrained language model on one thousand manually curated prompt-response demonstrations without preference optimization or RL.
+    primary_category: data-trajectory-construction
+    categories: [data-trajectory-construction, off-policy-learning]
+    last_verified: &verified 2026-07-12
+    ingestion: &curated { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: [human_demonstration, curated_existing_data]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: [human]
+    verifier_types: [human_judgment]
+    reward_granularity: [not_applicable]
+    optimization_units: [sequence]
+    environment: &static_environment { setting: static, environment_ids: [] }
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:lima-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2305.11206v1
+        immutable_version: arXiv:2305.11206v1
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:lima-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper details data sources and curation, supervised training, human evaluation, ablations, and limitations, with some model and execution artifacts unavailable.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:lima-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Training and data composition are substantially described, but the original 65B base, exact curated corpus, and complete versioned execution path are restricted.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:lima-recipe]
+    failure_modes:
+      - id: failure:lima-curation-and-robustness
+        name: Curation cost and weak robustness
+        description: Constructing high-quality demonstrations requires substantial mental effort, and unlucky decoding or adversarial prompts can yield weak responses.
+        evidence_claim_ids: [claim:lima-limitations]
+    claims:
+      - id: claim:lima-recipe
+        statement: LIMA performs offline supervised fine-tuning on one thousand carefully curated human-written or selected prompt-response pairs, without reinforcement learning or preference modeling.
+        supports: &structured_supports
+          - /primary_category
+          - /categories
+          - /trajectory_provenance
+          - /learning/data_collection
+          - /learning/policy_relationship
+          - /feedback_sources
+          - /verifier_types
+          - /reward_granularity
+          - /optimization_units
+          - /environment/setting
+          - /environment/environment_ids
+          - /modalities
+          - /horizon
+          - /artifacts
+          - /disclosure/tier
+          - /reproducibility/tier
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Off-policy denotes supervised updates from a fixed demonstration dataset; human judgment is used to curate and evaluate rather than as an online reward.
+        citations:
+          - source_id: source:arxiv-2305.11206
+            position: supports
+            locator: { type: pdf, page: 2, section: "2 Training Data" }
+          - source_id: source:arxiv-2305.11206
+            position: supports
+            locator: { type: pdf, page: 3, section: "2 Training Data", table: "Table 1" }
+      - id: claim:lima-limitations
+        statement: The paper identifies the effort of constructing examples as difficult to scale and reports that unlucky samples or adversarial prompts can produce weak responses.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: These are limitations of the reported LIMA model and curated-data approach, not claims about all supervised fine-tuning.
+        citations:
+          - source_id: source:arxiv-2305.11206
+            position: supports
+            locator: { type: pdf, page: 10, section: "7 Discussion" }
+
+  - id: paper:dpo
+    type: paper
+    name: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+    aliases: [DPO, Direct Preference Optimization]
+    dates: { first_known: 2023-05-29, updated: 2024-07-29 }
+    summary: DPO optimizes a language policy directly from fixed chosen-rejected response pairs with a reference-policy log-ratio classification loss and no online sampling during fine-tuning.
+    primary_category: off-policy-learning
+    categories: [off-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [human_preference, model_generated]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: [human]
+    verifier_types: [human_judgment]
+    reward_granularity: [outcome]
+    optimization_units: [preference_pair]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:dpo-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2305.18290v3
+        immutable_version: arXiv:2305.18290v3
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:dpo-recipe]
+    disclosure:
+      tier: D3
+      rationale: The derivation, pairwise objective, datasets, baselines, hyperparameters, evaluations, and open questions are substantially documented.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:dpo-recipe]
+    reproducibility:
+      tier: R2
+      rationale: The closed-form loss and experiment appendices support reimplementation, while full model, data, and immutable code artifacts are not complete in this record.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:dpo-recipe]
+    failure_modes:
+      - id: failure:dpo-uncertain-ood-generalization
+        name: Unresolved out-of-distribution generalization
+        description: The original study does not establish whether DPO generalizes out of distribution as reliably as explicit reward optimization.
+        evidence_claim_ids: [claim:dpo-ood-limitation]
+    claims:
+      - id: claim:dpo-recipe
+        statement: DPO learns offline from fixed preference pairs by increasing a chosen response's reference-relative log probability over a rejected response through a binary classification objective.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The implicit reward is coded at the response outcome and the optimization unit is the preference pair; no rollouts are sampled from the updating policy during fine-tuning.
+        citations:
+          - source_id: source:arxiv-2305.18290
+            position: supports
+            locator: { type: pdf, page: 5, section: "5 Direct Preference Optimization", equation: "Equation 7" }
+          - source_id: source:arxiv-2305.18290
+            position: supports
+            locator: { type: pdf, page: 7, section: "6 Experiments" }
+      - id: claim:dpo-ood-limitation
+        statement: The paper calls comprehensive out-of-distribution comparison with explicit reward-function learning an unresolved question.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Initial results are described as similar to PPO, so the limitation is missing comprehensive evidence rather than a demonstrated DPO failure.
+        citations:
+          - source_id: source:arxiv-2305.18290
+            position: supports
+            locator: { type: pdf, page: 10, section: "7 Discussion", paragraph: "Limitations and Future Work" }
+    related_records: [paper:ppo]
+
+  - id: paper:kto
+    type: paper
+    name: "KTO: Model Alignment as Prospect Theoretic Optimization"
+    aliases: [KTO, Kahneman-Tversky Optimization]
+    dates: { first_known: 2024-02-02, updated: 2024-11-19 }
+    summary: KTO aligns a language model offline from individually labeled desirable and undesirable responses using a reference-relative utility objective rather than paired preferences.
+    primary_category: off-policy-learning
+    categories: [off-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [human_preference, model_generated]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: [human, ai_model]
+    verifier_types: [human_judgment, learned_model]
+    reward_granularity: [outcome]
+    optimization_units: [sequence]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:kto-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2402.01306v4
+        immutable_version: arXiv:2402.01306v4
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:kto-recipe]
+    disclosure:
+      tier: D3
+      rationale: The value objective, estimators, dataset transformations, hyperparameters, broad evaluations, code statement, and limitations are disclosed.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:kto-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Detailed objectives and configurations plus public code and models support replication, but immutable versions and a complete end-to-end artifact set are not verified here.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:kto-recipe]
+    failure_modes:
+      - id: failure:kto-underfitting-and-value-mismatch
+        name: Underfitting and value mismatch
+        description: KTO can underfit clean transitive preference data, and its monetary-gamble value function may not match how people judge text.
+        evidence_claim_ids: [claim:kto-limitations]
+    claims:
+      - id: claim:kto-recipe
+        statement: KTO trains offline on binary desirable or undesirable labels, comparing each response's policy-reference log ratio with a KL-derived reference point and applying asymmetric utility weights.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Feedback sources cover both human-labeled and synthetic datasets evaluated in the paper; the learning axis remains offline and off-policy for the KTO update itself.
+        citations:
+          - source_id: source:arxiv-2402.01306
+            position: supports
+            locator: { type: pdf, page: 4, section: "3 Human-Aware Losses" }
+          - source_id: source:arxiv-2402.01306
+            position: supports
+            locator: { type: pdf, page: 6, section: "4 Kahneman-Tversky Optimization", equation: "Equation 7" }
+      - id: claim:kto-limitations
+        statement: The authors identify a risk of KTO underfitting clean preference data and state that the adopted monetary-gamble value function is almost certainly different from human judgments of text.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The underfitting risk depends on noise and intransitivity, while the value-function mismatch is presented as a future research question.
+        citations:
+          - source_id: source:arxiv-2402.01306
+            position: supports
+            locator: { type: pdf, page: 10, section: "4.5 KTO vs. DPO - when to use which?" }
+          - source_id: source:arxiv-2402.01306
+            position: supports
+            locator: { type: pdf, page: 10, section: "5 Future Work" }
+    related_records: [paper:dpo]
+
+  - id: paper:deepseekmath
+    type: paper
+    name: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+    aliases: [DeepSeekMath, GRPO]
+    dates: { first_known: 2024-02-05, updated: 2024-04-27 }
+    summary: DeepSeekMath introduces GRPO, which samples groups of current-policy solutions, normalizes group-relative rewards, and studies both outcome- and process-supervised mathematical RL without a separate critic.
+    primary_category: on-policy-learning
+    categories: [data-trajectory-construction, on-policy-learning, rewards-verifiers-credit-assignment]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [model_generated, curated_existing_data]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: [programmatic_rule, learned_reward_model]
+    verifier_types: [rule_based, learned_model]
+    reward_granularity: [step, outcome]
+    optimization_units: [group, sequence]
+    environment: *static_environment
+    modalities: [text]
+    horizon: multi_step
+    artifacts:
+      - id: artifact:deepseekmath-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2402.03300v3
+        immutable_version: arXiv:2402.03300v3
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:deepseekmath-grpo-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper gives corpus construction, SFT and RL stages, GRPO derivation, training parameters, evaluations, repository link, and limitations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:deepseekmath-grpo-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Detailed algorithms and public project links support a substantial reproduction attempt, but immutable code, full corpora, and all configurations are incomplete here.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:deepseekmath-grpo-recipe]
+    failure_modes:
+      - id: failure:deepseekmath-noisy-reward-trust
+        name: Noisy reward trust
+        description: GRPO-style updates trust reward signs even though complex-task labels and reward signals can be incorrect.
+        evidence_claim_ids: [claim:deepseekmath-noisy-reward]
+    claims:
+      - id: claim:deepseekmath-grpo-recipe
+        statement: GRPO samples a group of answers from the current policy for each prompt, scores outcomes with correctness or learned rewards, normalizes advantages within the group, and applies a clipped policy update without a critic model.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This record codes the GRPO stage rather than the paper's earlier continual pretraining and supervised fine-tuning stages; those fixed corpora are retained only as trajectory context.
+        citations:
+          - source_id: source:arxiv-2402.03300
+            position: supports
+            locator: { type: pdf, page: 11, section: "4.1 Group Relative Policy Optimization" }
+          - source_id: source:arxiv-2402.03300
+            position: supports
+            locator: { type: pdf, page: 14, figure: "Algorithm 1 Iterative Group Relative Policy Optimization" }
+          - source_id: source:arxiv-2402.03300
+            position: supports
+            locator: { type: pdf, page: 15, section: "4.1 Group Relative Policy Optimization" }
+      - id: claim:feedback-interaction-deepseekmath-technical
+        statement: GRPO samples groups from the current policy, normalizes their rewards, and supports both outcome rewards at completion and process rewards at reasoning-step boundaries.
+        supports: [/categories, /feedback_sources, /verifier_types, /reward_granularity, /optimization_units, /horizon]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The process-supervision passage reports an explored configuration in the immutable v3 paper; it does not imply that every DeepSeekMath checkpoint used a process reward model.
+        citations:
+          - source_id: source:arxiv-2402.03300
+            position: supports
+            locator: { type: pdf, page: 14, quote: "Outcome supervision provides the normalized reward at the end of each output." }
+          - source_id: source:arxiv-2402.03300
+            position: supports
+            locator: { type: pdf, page: 14, quote: "Following Wang et al. (2023b), we also explore process supervision, which provides a reward at the end of each reasoning step." }
+      - id: claim:deepseekmath-noisy-reward
+        statement: The paper notes that optimization fully trusts reward signals even though complex-task annotations can be wrong, motivating algorithms robust to noisy rewards.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This is the authors' general limitation of the analyzed learning paradigm, illustrated with PRM800K annotation noise rather than a measured GRPO error rate.
+        citations:
+          - source_id: source:arxiv-2402.03300
+            position: supports
+            locator: { type: pdf, page: 22, section: "5.2.3 Potential Future Directions", paragraph: "Algorithms" }
+    related_records: [paper:ppo]
+
+  - id: paper:rloo
+    type: paper
+    name: "Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs"
+    aliases: [RLOO, REINFORCE Leave-One-Out]
+    dates: { first_known: 2024-02-22, updated: 2024-02-26 }
+    summary: The work formulates each completion as one action and evaluates REINFORCE variants, including a leave-one-out baseline built from multiple current-policy samples per prompt.
+    primary_category: on-policy-learning
+    categories: [on-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [model_generated, human_preference]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: [learned_reward_model]
+    verifier_types: [learned_model]
+    reward_granularity: [trajectory]
+    optimization_units: [group]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:rloo-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2402.14740v2
+        immutable_version: arXiv:2402.14740v2
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:rloo-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper derives REINFORCE and RLOO, reports datasets and reward models, gives training settings and comparisons, and explicitly scopes limitations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:rloo-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Objectives, configurations, and experiment details are substantial, but complete immutable code, models, and evaluation artifacts are not verified.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:rloo-recipe]
+    failure_modes:
+      - id: failure:rloo-unmeasured-reward-overoptimization
+        name: Unmeasured reward overoptimization
+        description: The study does not evaluate divergence between optimized proxy reward and the underlying human preference objective.
+        evidence_claim_ids: [claim:rloo-reward-overoptimization-gap]
+    claims:
+      - id: claim:rloo-recipe
+        statement: RLOO draws multiple complete responses from the current policy, scores each with a learned sequence reward, subtracts the mean reward of the other responses as a baseline, and performs a REINFORCE update.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The fixed preference data train the reward model, while policy optimization uses online current-policy samples; the coded learning axes describe the RLOO policy update.
+        citations:
+          - source_id: source:arxiv-2402.14740
+            position: supports
+            locator: { type: pdf, page: 6, section: "2.2 Variance Reduction with Baselines", equation: "RLOO estimator" }
+          - source_id: source:arxiv-2402.14740
+            position: supports
+            locator: { type: pdf, page: 9, section: "4 Experimental Setup" }
+      - id: claim:rloo-reward-overoptimization-gap
+        statement: The authors explicitly do not study reward-model overoptimization, where the proxy reward trajectory diverges from the gold objective.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This is a disclosed evaluation gap, not evidence that the reported RLOO runs overoptimized their reward model.
+        citations:
+          - source_id: source:arxiv-2402.14740
+            position: supports
+            locator: { type: pdf, page: 15, section: "7 Limitations" }
+    related_records: [paper:ppo]

@@ -1,0 +1,201 @@
+sources:
+  - id: source:arxiv-1011.0686
+    type: &source_type source
+    name: A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning
+    source_kind: &paper_kind paper
+    primary_for: [paper:dagger]
+    dates: { published: 2010-11-02, updated: 2011-03-16 }
+    summary: Version 3 of the primary DAgger paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/1011.0686v3
+    identifiers: { arxiv: "1011.0686", version: v3, sha256: 12b032cfd451b8ace4b18145dbe24382d2cbe2eda6b562331bc86799bbaafd5e }
+    last_verified: &verified 2026-07-12
+  - id: source:arxiv-1606.07947
+    type: *source_type
+    name: Sequence-Level Knowledge Distillation
+    source_kind: *paper_kind
+    primary_for: [paper:sequence-level-kd]
+    dates: { published: 2016-06-25, updated: 2016-09-22 }
+    summary: Version 4 of the primary sequence-level knowledge distillation paper, checked against the local PDF.
+    url: https://arxiv.org/pdf/1606.07947v4
+    identifiers: { arxiv: "1606.07947", version: v4, sha256: 6167bfeb30f4da8046efe5372cfbb28fca123f9656f6461378fbe52f082f9b6f }
+    last_verified: *verified
+  - id: source:arxiv-1707.06347
+    type: *source_type
+    name: Proximal Policy Optimization Algorithms
+    source_kind: *paper_kind
+    primary_for: [paper:ppo]
+    dates: { published: 2017-07-20, updated: 2017-08-28 }
+    summary: Version 2 of the primary PPO paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/1707.06347v2
+    identifiers: { arxiv: "1707.06347", version: v2, sha256: e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b }
+    last_verified: *verified
+  - id: source:arxiv-1909.08593
+    type: *source_type
+    name: Fine-Tuning Language Models from Human Preferences
+    source_kind: *paper_kind
+    primary_for: [paper:lm-human-preferences]
+    dates: { published: 2019-09-18, updated: 2020-01-08 }
+    summary: Version 2 of the primary language-model preference fine-tuning paper, checked against the local PDF.
+    url: https://arxiv.org/pdf/1909.08593v2
+    identifiers: { arxiv: "1909.08593", version: v2, sha256: f3004c3128281cb373f71e0f22aef81cdc295cef9b07450d1fa07cdc79abe5b2 }
+    last_verified: *verified
+  - id: source:arxiv-2009.01325
+    type: *source_type
+    name: Learning to summarize from human feedback
+    source_kind: *paper_kind
+    primary_for: [paper:summarize-human-feedback]
+    dates: { published: 2020-09-02, updated: 2022-02-15 }
+    summary: Version 3 of the primary human-feedback summarization paper, checked against the local PDF.
+    url: https://arxiv.org/pdf/2009.01325v3
+    identifiers: { arxiv: "2009.01325", version: v3, sha256: 6bb15be37338385cae1d910bcb46bb2cc99e599918a0625c9c1d0a57f90e5224 }
+    last_verified: *verified
+  - id: source:arxiv-2112.09332
+    type: *source_type
+    name: "WebGPT: Browser-assisted question-answering with human feedback"
+    source_kind: *paper_kind
+    primary_for: [paper:webgpt]
+    dates: { published: 2021-12-17, updated: 2022-06-01 }
+    summary: Version 3 of the primary WebGPT paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2112.09332v3
+    identifiers: { arxiv: "2112.09332", version: v3, sha256: acad8d9fd55a30b94de9dfdae413e10b21e07bde54d767b2405b31341739cedb }
+    last_verified: *verified
+  - id: source:arxiv-2203.02155
+    type: *source_type
+    name: Training language models to follow instructions with human feedback
+    source_kind: *paper_kind
+    primary_for: [paper:instructgpt]
+    dates: { published: 2022-03-04, updated: null }
+    summary: Version 1 of the primary InstructGPT paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2203.02155v1
+    identifiers: { arxiv: "2203.02155", version: v1, sha256: c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98 }
+    last_verified: *verified
+  - id: source:arxiv-2203.14465
+    type: *source_type
+    name: "STaR: Bootstrapping Reasoning With Reasoning"
+    source_kind: *paper_kind
+    primary_for: [paper:star]
+    dates: { published: 2022-03-28, updated: 2022-05-20 }
+    summary: Version 2 of the primary STaR paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2203.14465v2
+    identifiers: { arxiv: "2203.14465", version: v2, sha256: d22a472fce2631755849988a78d78ad6d80999166eb4bac4f5315c97dfdf6d9a }
+    last_verified: *verified
+  - id: source:arxiv-2204.05862
+    type: *source_type
+    name: Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback
+    source_kind: *paper_kind
+    primary_for: [paper:helpful-harmless-assistant]
+    dates: { published: 2022-04-12, updated: null }
+    summary: Version 1 of the primary helpful and harmless assistant paper, checked against the local PDF.
+    url: https://arxiv.org/pdf/2204.05862v1
+    identifiers: { arxiv: "2204.05862", version: v1, sha256: 26e390d4f76938d2e2591225603637c643cc108e94afb756c65f5d2e0fc9037b }
+    last_verified: *verified
+  - id: source:arxiv-2212.08073
+    type: *source_type
+    name: "Constitutional AI: Harmlessness from AI Feedback"
+    source_kind: *paper_kind
+    primary_for: [paper:constitutional-ai]
+    dates: { published: 2022-12-15, updated: null }
+    summary: Version 1 of the primary Constitutional AI paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2212.08073v1
+    identifiers: { arxiv: "2212.08073", version: v1, sha256: 9a456a07ad346e3372f9867d346f69f5b0f68b4c65f060aca0b8a13fa9d98e83 }
+    last_verified: *verified
+  - id: source:arxiv-2305.11206
+    type: *source_type
+    name: "LIMA: Less Is More for Alignment"
+    source_kind: *paper_kind
+    primary_for: [paper:lima]
+    dates: { published: 2023-05-18, updated: null }
+    summary: Version 1 of the primary LIMA paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2305.11206v1
+    identifiers: { arxiv: "2305.11206", version: v1, sha256: 759ddebaa24a03ee772a70d3a0ecc546f53310f209de0f8f6052a3dddb289144 }
+    last_verified: *verified
+  - id: source:arxiv-2305.18290
+    type: *source_type
+    name: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+    source_kind: *paper_kind
+    primary_for: [paper:dpo]
+    dates: { published: 2023-05-29, updated: 2024-07-29 }
+    summary: Version 3 of the primary Direct Preference Optimization paper, checked against the local PDF.
+    url: https://arxiv.org/pdf/2305.18290v3
+    identifiers: { arxiv: "2305.18290", version: v3, sha256: 92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a }
+    last_verified: *verified
+  - id: source:arxiv-2402.01306
+    type: *source_type
+    name: "KTO: Model Alignment as Prospect Theoretic Optimization"
+    source_kind: *paper_kind
+    primary_for: [paper:kto]
+    dates: { published: 2024-02-02, updated: 2024-11-19 }
+    summary: Version 4 of the primary KTO paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2402.01306v4
+    identifiers: { arxiv: "2402.01306", version: v4, sha256: be3d623796a42fa60f24da23251aa6722bf2e2aae32aada8c7cbe2ac5458bfcb }
+    last_verified: *verified
+  - id: source:arxiv-2402.03300
+    type: *source_type
+    name: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+    source_kind: *paper_kind
+    primary_for: [paper:deepseekmath]
+    dates: { published: 2024-02-05, updated: 2024-04-27 }
+    summary: Version 3 of the primary DeepSeekMath and GRPO paper, checked against the local PDF.
+    url: https://arxiv.org/pdf/2402.03300v3
+    identifiers: { arxiv: "2402.03300", version: v3, sha256: 6cc20b3c5b8d25b8b53868fc4ec1792c144f07d67bdf7395138efd4422197e7b }
+    last_verified: *verified
+  - id: source:arxiv-2402.14740
+    type: *source_type
+    name: "Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs"
+    source_kind: *paper_kind
+    primary_for: [paper:rloo]
+    dates: { published: 2024-02-22, updated: 2024-02-26 }
+    summary: Version 2 of the primary RLOO and REINFORCE-style RLHF paper, checked against the local PDF.
+    url: https://arxiv.org/pdf/2402.14740v2
+    identifiers: { arxiv: "2402.14740", version: v2, sha256: c997e5b1fe4e767385f6d4bcab2427ff1f65398572f79143feb899da1b6da398 }
+    last_verified: *verified
+  - id: source:arxiv-2403.07691
+    type: *source_type
+    name: "ORPO: Monolithic Preference Optimization without Reference Model"
+    source_kind: *paper_kind
+    primary_for: [paper:orpo]
+    dates: { published: 2024-03-12, updated: 2024-03-14 }
+    summary: Version 2 of the primary ORPO paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2403.07691v2
+    identifiers: { arxiv: "2403.07691", version: v2, sha256: b7bea325e50e4f6c4efa45d76b6823b72f4c391e9808f5c581729408bb6e91f3 }
+    last_verified: *verified
+  - id: source:arxiv-2404.10719
+    type: *source_type
+    name: "Is DPO Superior to PPO for LLM Alignment? A Comprehensive Study"
+    source_kind: *paper_kind
+    primary_for: [paper:dpo-vs-ppo]
+    dates: { published: 2024-04-16, updated: 2024-10-10 }
+    summary: Version 3 of the primary DPO and PPO comparative study, checked against the local PDF.
+    url: https://arxiv.org/pdf/2404.10719v3
+    identifiers: { arxiv: "2404.10719", version: v3, sha256: a524d61ffa384ec9e78b06c0c65000c6c37c25f07aa1beacb2ba83eeb6685576 }
+    last_verified: *verified
+  - id: source:arxiv-2405.14734
+    type: *source_type
+    name: "SimPO: Simple Preference Optimization with a Reference-Free Reward"
+    source_kind: *paper_kind
+    primary_for: [paper:simpo]
+    dates: { published: 2024-05-23, updated: 2024-11-01 }
+    summary: Version 3 of the primary SimPO paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2405.14734v3
+    identifiers: { arxiv: "2405.14734", version: v3, sha256: d14add6e630c8f7c1e3969e1cc5d8f463642d5d972fe96e5dd977fc06ca0e7c6 }
+    last_verified: *verified
+  - id: source:arxiv-2501.03262
+    type: *source_type
+    name: "REINFORCE++: Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization"
+    source_kind: *paper_kind
+    primary_for: [paper:reinforce-plus-plus]
+    dates: { published: 2025-01-04, updated: 2025-11-10 }
+    summary: Version 9 of the primary REINFORCE++ paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2501.03262v9
+    identifiers: { arxiv: "2501.03262", version: v9, sha256: b868a07e9d068dd4bc13eca28e7ce4afc380e26380b05c741d5dd2cc6821a59f }
+    last_verified: *verified
+  - id: source:arxiv-2503.14476
+    type: *source_type
+    name: "DAPO: An Open-Source LLM Reinforcement Learning System at Scale"
+    source_kind: *paper_kind
+    primary_for: [paper:dapo]
+    dates: { published: 2025-03-18, updated: 2025-05-20 }
+    summary: Version 2 of the primary DAPO paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2503.14476v2
+    identifiers: { arxiv: "2503.14476", version: v2, sha256: f01e4fd347530cadd68e5c36b1998532a6d1adb272c817e73b927453c26e9d79 }
+    last_verified: *verified

@@ -1,0 +1,170 @@
+schema_version: 1.0.0
+lane: core-learning
+snapshot_date: 2026-07-12
+status: awaiting_independent_review
+minimum_verified_works: 20
+minimum_primary_category_counts:
+  data-trajectory-construction: 5
+  off-policy-learning: 5
+  on-policy-learning: 5
+works:
+  - record_id: paper:dagger
+    source_id: source:arxiv-1011.0686
+    arxiv_version: 1011.0686v3
+    local_pdf_sha256: 12b032cfd451b8ace4b18145dbe24382d2cbe2eda6b562331bc86799bbaafd5e
+    recipe_claim_id: claim:dagger-recipe
+    recipe_locator: { type: pdf, page: 4, section: "3 DATASET AGGREGATION", figure: "Algorithm 3.1" }
+    failure_claim_id: claim:dagger-expert-dependency
+    failure_locator: { type: pdf, page: 4, paragraph: "paragraphs following Algorithm 3.1" }
+  - record_id: paper:sequence-level-kd
+    source_id: source:arxiv-1606.07947
+    arxiv_version: 1606.07947v4
+    local_pdf_sha256: 6167bfeb30f4da8046efe5372cfbb28fca123f9656f6461378fbe52f082f9b6f
+    recipe_claim_id: claim:sequence-level-kd-recipe
+    recipe_locator: { type: pdf, page: 3, section: "3 Knowledge Distillation for NMT", figure: "Figure 1" }
+    failure_claim_id: claim:sequence-level-kd-divergence
+    failure_locator: { type: pdf, page: 8, section: "5.1 Decoding Speed", paragraph: "paragraph immediately before Section 5.1" }
+  - record_id: paper:ppo
+    source_id: source:arxiv-1707.06347
+    arxiv_version: 1707.06347v2
+    local_pdf_sha256: e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b
+    recipe_claim_id: claim:ppo-recipe
+    recipe_locator: { type: pdf, page: 3, section: "3 Clipped Surrogate Objective", equation: "Equation 7" }
+    failure_claim_id: claim:ppo-clipping-saturation
+    failure_locator: { type: pdf, page: 3, section: "3 Clipped Surrogate Objective", figure: "Figure 1" }
+  - record_id: paper:lm-human-preferences
+    source_id: source:arxiv-1909.08593
+    arxiv_version: 1909.08593v2
+    local_pdf_sha256: f3004c3128281cb373f71e0f22aef81cdc295cef9b07450d1fa07cdc79abe5b2
+    recipe_claim_id: claim:lm-human-preferences-recipe
+    recipe_locator: { type: pdf, page: 2, section: "2 Methods", figure: "Figure 1" }
+    failure_claim_id: claim:lm-human-preferences-reward-shift
+    failure_locator: { type: pdf, page: 4, section: "2 Methods", paragraph: "online data collection paragraph" }
+  - record_id: paper:summarize-human-feedback
+    source_id: source:arxiv-2009.01325
+    arxiv_version: 2009.01325v3
+    local_pdf_sha256: 6bb15be37338385cae1d910bcb46bb2cc99e599918a0625c9c1d0a57f90e5224
+    recipe_claim_id: claim:summarize-human-feedback-recipe
+    recipe_locator: { type: pdf, page: 6, section: "3.4 Models", equation: "full reward R" }
+    failure_claim_id: claim:summarize-human-feedback-overoptimization
+    failure_locator: { type: pdf, page: 8, section: "4.3 Understanding the reward model", figure: "Figure 5" }
+  - record_id: paper:webgpt
+    source_id: source:arxiv-2112.09332
+    arxiv_version: 2112.09332v3
+    local_pdf_sha256: acad8d9fd55a30b94de9dfdae413e10b21e07bde54d767b2405b31341739cedb
+    recipe_claim_id: claim:webgpt-recipe
+    recipe_locator: { type: pdf, page: 4, section: "3 Methods" }
+    failure_claim_id: claim:webgpt-automation-bias
+    failure_locator: { type: pdf, page: 10, section: "6.2 Human impact" }
+  - record_id: paper:instructgpt
+    source_id: source:arxiv-2203.02155
+    arxiv_version: 2203.02155v1
+    local_pdf_sha256: c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98
+    recipe_claim_id: claim:instructgpt-recipe
+    recipe_locator: { type: pdf, page: 6, section: "3.1 High-level methodology" }
+    failure_claim_id: claim:instructgpt-harmful-obedience
+    failure_locator: { type: pdf, page: 19, section: "5.3 Limitations", paragraph: "Models" }
+  - record_id: paper:star
+    source_id: source:arxiv-2203.14465
+    arxiv_version: 2203.14465v2
+    local_pdf_sha256: d22a472fce2631755849988a78d78ad6d80999166eb4bac4f5315c97dfdf6d9a
+    recipe_claim_id: claim:star-recipe
+    recipe_locator: { type: pdf, page: 4, figure: "Algorithm 1 STaR" }
+    failure_claim_id: claim:star-bootstrap-floor
+    failure_locator: { type: pdf, page: 9, section: "6 Discussion", paragraph: "limitations paragraph" }
+  - record_id: paper:helpful-harmless-assistant
+    source_id: source:arxiv-2204.05862
+    arxiv_version: 2204.05862v1
+    local_pdf_sha256: 26e390d4f76938d2e2591225603637c643cc108e94afb756c65f5d2e0fc9037b
+    recipe_claim_id: claim:helpful-harmless-assistant-recipe
+    recipe_locator: { type: pdf, page: 4, section: "1 Introduction", figure: "Figure 2" }
+    failure_claim_id: claim:helpful-harmless-pm-robustness
+    failure_locator: { type: pdf, page: 17, section: "3.4.3 Robustness of Preference Models" }
+  - record_id: paper:constitutional-ai
+    source_id: source:arxiv-2212.08073
+    arxiv_version: 2212.08073v1
+    local_pdf_sha256: 9a456a07ad346e3372f9867d346f69f5b0f68b4c65f060aca0b8a13fa9d98e83
+    recipe_claim_id: claim:constitutional-ai-recipe
+    recipe_locator: { type: pdf, page: 7, section: "3.1 Method" }
+    failure_claim_id: claim:constitutional-ai-oversight-risk
+    failure_locator: { type: pdf, page: 16, section: "6 Broader Impacts" }
+  - record_id: paper:lima
+    source_id: source:arxiv-2305.11206
+    arxiv_version: 2305.11206v1
+    local_pdf_sha256: 759ddebaa24a03ee772a70d3a0ecc546f53310f209de0f8f6052a3dddb289144
+    recipe_claim_id: claim:lima-recipe
+    recipe_locator: { type: pdf, page: 2, section: "2 Training Data" }
+    failure_claim_id: claim:lima-limitations
+    failure_locator: { type: pdf, page: 10, section: "7 Discussion" }
+  - record_id: paper:dpo
+    source_id: source:arxiv-2305.18290
+    arxiv_version: 2305.18290v3
+    local_pdf_sha256: 92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a
+    recipe_claim_id: claim:dpo-recipe
+    recipe_locator: { type: pdf, page: 5, section: "5 Direct Preference Optimization", equation: "Equation 7" }
+    failure_claim_id: claim:dpo-ood-limitation
+    failure_locator: { type: pdf, page: 10, section: "7 Discussion", paragraph: "Limitations and Future Work" }
+  - record_id: paper:kto
+    source_id: source:arxiv-2402.01306
+    arxiv_version: 2402.01306v4
+    local_pdf_sha256: be3d623796a42fa60f24da23251aa6722bf2e2aae32aada8c7cbe2ac5458bfcb
+    recipe_claim_id: claim:kto-recipe
+    recipe_locator: { type: pdf, page: 6, section: "4 Kahneman-Tversky Optimization", equation: "Equation 7" }
+    failure_claim_id: claim:kto-limitations
+    failure_locator: { type: pdf, page: 10, section: "4.5 KTO vs. DPO - when to use which?" }
+  - record_id: paper:deepseekmath
+    source_id: source:arxiv-2402.03300
+    arxiv_version: 2402.03300v3
+    local_pdf_sha256: 6cc20b3c5b8d25b8b53868fc4ec1792c144f07d67bdf7395138efd4422197e7b
+    recipe_claim_id: claim:deepseekmath-grpo-recipe
+    recipe_locator: { type: pdf, page: 14, figure: "Algorithm 1 Iterative Group Relative Policy Optimization" }
+    failure_claim_id: claim:deepseekmath-noisy-reward
+    failure_locator: { type: pdf, page: 22, section: "5.2.3 Potential Future Directions", paragraph: "Algorithms" }
+  - record_id: paper:rloo
+    source_id: source:arxiv-2402.14740
+    arxiv_version: 2402.14740v2
+    local_pdf_sha256: c997e5b1fe4e767385f6d4bcab2427ff1f65398572f79143feb899da1b6da398
+    recipe_claim_id: claim:rloo-recipe
+    recipe_locator: { type: pdf, page: 6, section: "2.2 Variance Reduction with Baselines", equation: "RLOO estimator" }
+    failure_claim_id: claim:rloo-reward-overoptimization-gap
+    failure_locator: { type: pdf, page: 15, section: "7 Limitations" }
+  - record_id: paper:orpo
+    source_id: source:arxiv-2403.07691
+    arxiv_version: 2403.07691v2
+    local_pdf_sha256: b7bea325e50e4f6c4efa45d76b6823b72f4c391e9808f5c581729408bb6e91f3
+    recipe_claim_id: claim:orpo-recipe
+    recipe_locator: { type: pdf, page: 4, section: "4 Odds Ratio Preference Optimization", equation: "Equation 4" }
+    failure_claim_id: claim:orpo-limitations
+    failure_locator: { type: pdf, page: 10, section: "Limitations" }
+  - record_id: paper:dpo-vs-ppo
+    source_id: source:arxiv-2404.10719
+    arxiv_version: 2404.10719v3
+    local_pdf_sha256: a524d61ffa384ec9e78b06c0c65000c6c37c25f07aa1beacb2ba83eeb6685576
+    recipe_claim_id: claim:dpo-vs-ppo-recipe
+    recipe_locator: { type: pdf, page: 3, section: "3 Preliminary", equation: "Equations 3 and 4" }
+    failure_claim_id: claim:dpo-vs-ppo-distribution-failure
+    failure_locator: { type: pdf, page: 4, section: "4 Understanding the Limitation of DPO" }
+  - record_id: paper:simpo
+    source_id: source:arxiv-2405.14734
+    arxiv_version: 2405.14734v3
+    local_pdf_sha256: d14add6e630c8f7c1e3969e1cc5d8f463642d5d972fe96e5dd977fc06ca0e7c6
+    recipe_claim_id: claim:simpo-recipe
+    recipe_locator: { type: pdf, page: 3, section: "3 SimPO", equation: "Equation 6" }
+    failure_claim_id: claim:simpo-length-dependence
+    failure_locator: { type: pdf, page: 7, section: "4.2 Length Normalization Prevents Length Exploitation", figure: "Figure 2" }
+  - record_id: paper:reinforce-plus-plus
+    source_id: source:arxiv-2501.03262
+    arxiv_version: 2501.03262v9
+    local_pdf_sha256: b868a07e9d068dd4bc13eca28e7ce4afc380e26380b05c741d5dd2cc6821a59f
+    recipe_claim_id: claim:reinforce-plus-plus-recipe
+    recipe_locator: { type: pdf, page: 4, figure: "Algorithm 1 REINFORCE++ when k = 1", equation: "Equation 8" }
+    failure_claim_id: claim:reinforce-plus-plus-selection
+    failure_locator: { type: pdf, page: 7, section: "5.1 General Principle" }
+  - record_id: paper:dapo
+    source_id: source:arxiv-2503.14476
+    arxiv_version: 2503.14476v2
+    local_pdf_sha256: f01e4fd347530cadd68e5c36b1998532a6d1adb272c817e73b927453c26e9d79
+    recipe_claim_id: claim:dapo-recipe
+    recipe_locator: { type: pdf, page: 4, section: "3 DAPO", equation: "Equations 8 and 9" }
+    failure_claim_id: claim:dapo-truncation-noise
+    failure_locator: { type: pdf, page: 7, section: "3.4 Overlong Reward Shaping", figure: "Figure 5" }

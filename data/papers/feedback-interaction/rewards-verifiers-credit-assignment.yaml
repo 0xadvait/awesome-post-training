@@ -1,0 +1,272 @@
+records:
+  - id: paper:feedback-interaction-training-verifiers
+    type: paper
+    name: "Training Verifiers to Solve Math Word Problems"
+    aliases: []
+    dates: { first_known: 2021-10-27, updated: null }
+    summary: "Outcome-supervised verifier training for ranking sampled GSM8K solutions, including token-level value prediction from final-answer correctness."
+    primary_category: rewards-verifiers-credit-assignment
+    categories: ["rewards-verifiers-credit-assignment", "off-policy-learning", "test-time-scaling-adaptive-computation"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["human_demonstration", "model_generated", "synthetic_programmatic"]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: ["programmatic_rule"]
+    verifier_types: ["learned_model", "rule_based"]
+    reward_granularity: ["token", "outcome"]
+    optimization_units: ["token", "sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text"]
+    horizon: multi_step
+    artifacts:
+      - id: artifact:feedback-interaction-training-verifiers-data-1
+        kind: data
+        availability: announced
+        url: https://github.com/openai/grade-school-math
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-training-verifiers-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes feedback, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-training-verifiers-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-training-verifiers-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-training-verifiers
+        name: "False-positive verification"
+        description: "Final-answer labels treat some flawed reasoning paths as correct when they happen to reach the expected answer."
+        evidence_claim_ids: [claim:feedback-interaction-training-verifiers-technical]
+    claims:
+      - id: claim:feedback-interaction-training-verifiers-technical
+        statement: "The verifier learns from model-generated solutions labeled by final-answer correctness and can emit token-level value predictions for ranking complete solutions."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-training-verifiers
+            position: supports
+            locator: { type: pdf, page: 7, quote: "Training solutions are labeled as correct or incorrect based solely on whether they reach the correct final answer." }
+          - source_id: source:feedback-interaction-training-verifiers
+            position: supports
+            locator: { type: pdf, page: 7, quote: "some solutions will reach the correct final answer using flawed reasoning, leading to false positives." }
+      - id: claim:feedback-interaction-training-verifiers-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-training-verifiers
+            position: supports
+            locator: { type: pdf, page: 7, quote: "Training solutions are labeled as correct or incorrect based solely on whether they reach the correct final answer." }
+  - id: paper:feedback-interaction-lets-verify
+    type: paper
+    name: "Let's Verify Step by Step"
+    aliases: []
+    dates: { first_known: 2023-05-31, updated: null }
+    summary: "Direct comparison of human process supervision and automatically checkable outcome supervision for mathematical reward models."
+    primary_category: rewards-verifiers-credit-assignment
+    categories: ["rewards-verifiers-credit-assignment", "off-policy-learning", "safety-reliability"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["human_preference", "model_generated", "synthetic_programmatic"]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: ["human", "programmatic_rule"]
+    verifier_types: ["human_judgment", "learned_model", "rule_based"]
+    reward_granularity: ["step", "outcome", "hybrid"]
+    optimization_units: ["step", "sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text"]
+    horizon: multi_step
+    artifacts:
+      - id: artifact:feedback-interaction-lets-verify-data-1
+        kind: data
+        availability: announced
+        url: https://github.com/openai/prm800k
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-lets-verify-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes feedback, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-lets-verify-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-lets-verify-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-lets-verify
+        name: "Outcome credit ambiguity"
+        description: "Outcome supervision supplies weak location information and can positively label solutions whose final answer hides incorrect reasoning."
+        evidence_claim_ids: [claim:feedback-interaction-lets-verify-technical]
+    claims:
+      - id: claim:feedback-interaction-lets-verify-technical
+        statement: "The study trains process reward models from human labels on each reasoning step and outcome reward models from final-answer checks."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-lets-verify
+            position: supports
+            locator: { type: pdf, page: 3, quote: "we rely on human data-labelers to provide process supervision, specifically by labelling the correctness of each step." }
+          - source_id: source:feedback-interaction-lets-verify
+            position: supports
+            locator: { type: pdf, page: 10, quote: "A reward model trained with outcome supervision faces a difficult credit-assignment task." }
+      - id: claim:feedback-interaction-lets-verify-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-lets-verify
+            position: supports
+            locator: { type: pdf, page: 3, quote: "we rely on human data-labelers to provide process supervision, specifically by labelling the correctness of each step." }
+  - id: paper:feedback-interaction-math-shepherd
+    type: paper
+    name: "MATH-SHEPHERD: Verify and Reinforce LLMs Step-by-step without Human Annotations"
+    aliases: []
+    dates: { first_known: 2023-12-14, updated: null }
+    summary: "Automated process-label construction from continuation outcomes, used for step-level verification and step-by-step PPO on math reasoning."
+    primary_category: rewards-verifiers-credit-assignment
+    categories: ["rewards-verifiers-credit-assignment", "data-trajectory-construction", "on-policy-learning"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["model_generated", "synthetic_programmatic"]
+    learning: { data_collection: hybrid, policy_relationship: on_policy }
+    feedback_sources: ["ai_model", "programmatic_rule", "learned_reward_model"]
+    verifier_types: ["learned_model", "rule_based"]
+    reward_granularity: ["step"]
+    optimization_units: ["step", "sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text"]
+    horizon: multi_step
+    artifacts: []
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes feedback, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-math-shepherd-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides substantial technical procedure, but no separately versioned implementation artifact was verified in this lane."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-math-shepherd-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-math-shepherd
+        name: "Noisy automatic labels"
+        description: "Completion-based process labels contain noise and hard estimation produced more false positives as the continuation count increased."
+        evidence_claim_ids: [claim:feedback-interaction-math-shepherd-technical]
+    claims:
+      - id: claim:feedback-interaction-math-shepherd-technical
+        statement: "MATH-SHEPHERD labels each intermediate step by sampling continuations and checking final answers, then supplies rewards at reasoning-step boundaries during PPO."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-math-shepherd
+            position: supports
+            locator: { type: pdf, page: 2, quote: "By leveraging the correctness of the answer, we can automatically gather step-wise supervision." }
+          - source_id: source:feedback-interaction-math-shepherd
+            position: supports
+            locator: { type: pdf, page: 8, quote: "larger values for N may lead to false positives." }
+      - id: claim:feedback-interaction-math-shepherd-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while no separately versioned implementation artifact was verified in this lane; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-math-shepherd
+            position: supports
+            locator: { type: pdf, page: 2, quote: "By leveraging the correctness of the answer, we can automatically gather step-wise supervision." }
+  - id: paper:feedback-interaction-deepseek-r1
+    type: paper
+    name: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+    aliases: []
+    dates: { first_known: 2025-01-22, updated: null }
+    summary: "Large-scale GRPO-based reasoning post-training using rule-based accuracy and formatting rewards, including executable checks for code."
+    primary_category: rewards-verifiers-credit-assignment
+    categories: ["rewards-verifiers-credit-assignment", "on-policy-learning", "safety-reliability"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["model_generated"]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: ["programmatic_rule", "tool"]
+    verifier_types: ["rule_based", "execution_based"]
+    reward_granularity: ["outcome"]
+    optimization_units: ["group", "sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text", "code"]
+    horizon: multi_step
+    artifacts:
+      - id: artifact:feedback-interaction-deepseek-r1-weights-1
+        kind: weights
+        availability: announced
+        url: https://github.com/deepseek-ai/DeepSeek-R1
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-deepseek-r1-assessment]
+    disclosure:
+      tier: D2
+      rationale: "The paper materially describes feedback, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-deepseek-r1-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-deepseek-r1-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-deepseek-r1
+        name: "Neural reward hacking"
+        description: "The authors avoided neural outcome and process reward models because large-scale RL exposed reward hacking and retraining costs."
+        evidence_claim_ids: [claim:feedback-interaction-deepseek-r1-technical]
+    claims:
+      - id: claim:feedback-interaction-deepseek-r1-technical
+        statement: "DeepSeek-R1-Zero uses rule-based accuracy and format rewards, including deterministic math checks and compiler-backed code feedback, instead of a neural reward model."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-deepseek-r1
+            position: supports
+            locator: { type: pdf, page: 6, quote: "we adopt a rule-based reward system that mainly consists of two types of rewards." }
+          - source_id: source:feedback-interaction-deepseek-r1
+            position: supports
+            locator: { type: pdf, page: 6, quote: "the neural reward model may suffer from reward hacking in the large-scale reinforcement learning process." }
+      - id: claim:feedback-interaction-deepseek-r1-assessment
+        statement: "Corpus assessment records D2 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-deepseek-r1
+            position: supports
+            locator: { type: pdf, page: 6, quote: "we adopt a rule-based reward system that mainly consists of two types of rewards." }

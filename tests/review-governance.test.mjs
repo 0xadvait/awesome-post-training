@@ -217,7 +217,8 @@ test("accept decisions cannot reference a missing canonical record", async () =>
 });
 
 test("repository review directory and current empty canonical corpus validate through the CLI contract", async () => {
+  const project = await yaml("data/project.yaml");
   const validation = await validateReviewGovernance({ root });
   assert.deepEqual(validation.errors, []);
-  assert.equal(validation.asOf, "2026-07-12");
+  assert.equal(validation.asOf, project.snapshot_date);
 });

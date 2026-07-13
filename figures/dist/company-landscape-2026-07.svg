@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="company-landscape-2026-07-title company-landscape-2026-07-description" data-figure-id="company-landscape-2026-07" data-snapshot-date="2026-07-12" data-figure-status="data" data-max-readme-width="960">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="company-landscape-2026-07-title company-landscape-2026-07-description" data-figure-id="company-landscape-2026-07" data-snapshot-date="2026-07-13" data-figure-status="data" data-max-readme-width="960">
   <title id="company-landscape-2026-07-title">Organization evidence landscape, July 2026</title>
   <desc id="company-landscape-2026-07-description">A dated evidence map of organizations with accepted canonical post-training records. In the current zero-state corpus, no accepted organization records are available, so the figure contains an explicit empty-state panel and no company claims.</desc>
   <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z"/></marker></defs>
@@ -7,7 +7,7 @@
     .canvas{fill:#f7f5ef}.title{font:700 30px system-ui,sans-serif;fill:#17202a}.subtitle{font:500 15px system-ui,sans-serif;fill:#56616d}.semantic-box rect{fill:#fff;stroke:#304a60;stroke-width:2}.box-label text{font:650 17px system-ui,sans-serif;fill:#17202a}.audit-connector{stroke:#65798b;stroke-width:3;fill:none}marker path{fill:#65798b}.edge-label rect{fill:#f7f5ef}.edge-label text{font:600 12px system-ui,sans-serif;fill:#435363}.status-note{font:500 14px system-ui,sans-serif;fill:#65717d}
   </style>
   <rect class="canvas audit-background" width="960" height="600"/>
-  <g class="audit-text figure-heading" data-audit-id="figure-heading"><text class="title" x="40" y="54">Organization evidence landscape, July 2026</text><text class="subtitle" x="40" y="82">Canonical evidence map | snapshot 2026-07-12</text></g>
+  <g class="audit-text figure-heading" data-audit-id="figure-heading"><text class="title" x="40" y="54">Organization evidence landscape, July 2026</text><text class="subtitle" x="40" y="82">Canonical evidence map | snapshot 2026-07-13</text></g>
 
   <g class="semantic-box" data-semantic-id="zero-state" data-status="data" data-source-claims="" role="group" aria-label="No accepted organization records. in the canonical snapshot"><rect x="180" y="210" width="600" height="150" rx="18"/><g class="audit-text box-label" data-audit-id="box-label-zero-state"><text x="480" y="280" text-anchor="middle">No accepted organization records</text><text x="480" y="302" text-anchor="middle">in the canonical snapshot</text></g></g>
   <text class="status-note" x="480" y="405" text-anchor="middle">No inferred or placeholder organization claims are shown.</text>

@@ -1,6 +1,6 @@
 # Organization and model census
 
-Generated from accepted canonical shards at snapshot 2026-07-12. Build time: 2026-07-12T00:00:00Z.
+Generated from accepted canonical shards at snapshot 2026-07-13. Build time: 2026-07-13T00:00:00Z.
 
 ## Organizations
 

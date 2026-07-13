@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "0xadvait/awesome-post-training",
+  "checked_at": "2026-07-12",
+  "reader_url": "https://reader.posttraining.dev/",
+  "status": "pass",
+  "summary": {
+    "targets": 1,
+    "ok": 1,
+    "errors": 0,
+    "warnings": 0
+  },
+  "checks": [
+    {
+      "id": "production-reader",
+      "type": "reader",
+      "url": "https://reader.posttraining.dev/",
+      "status": "ok",
+      "http_status": 200,
+      "method": "HEAD",
+      "message": "reachable"
+    }
+  ],
+  "freshness_warnings": [],
+  "prerequisite_warnings": []
+}

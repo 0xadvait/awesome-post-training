@@ -1,0 +1,491 @@
+records:
+  - id: paper:systems-awq
+    type: paper
+    name: "AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration"
+    aliases: ["AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"]
+    dates: { first_known: 2023-06-01, updated: null }
+    summary: "Activation-aware weight-only quantization that protects salient channels through per-channel scaling instead of mixed precision, paired with the TinyChat on-device runtime."
+    primary_category: systems-infrastructure
+    categories: ["systems-infrastructure"]
+    last_verified: 2026-07-13
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["not_applicable"]
+    learning: { data_collection: not_applicable, policy_relationship: not_applicable }
+    feedback_sources: ["not_applicable"]
+    verifier_types: ["not_applicable"]
+    reward_granularity: ["not_applicable"]
+    optimization_units: ["parameter"]
+    environment: { setting: not_applicable, environment_ids: [] }
+    modalities: ["text"]
+    horizon: not_applicable
+    artifacts:
+      - id: artifact:systems-awq-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/mit-han-lab/llm-awq
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-13
+        supporting_claim_ids: [claim:systems-awq-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes system design, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-awq-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-awq-assessment]
+    failure_modes:
+      - id: failure:systems-awq
+        name: "Mixed-precision hardware inefficiency"
+        description: "Keeping the salient weights in FP16 improves quantized quality but yields a mixed-precision format that is not hardware-efficient, motivating scaling-based protection instead."
+        evidence_claim_ids: [claim:systems-awq-technical]
+    claims:
+      - id: claim:systems-awq-technical
+        statement: "AWQ identifies salient weight channels from activation statistics and protects them with equivalent per-channel scaling, avoiding the hardware-inefficient mixed-precision alternative for low-bit weights."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; learning-signal dimensions are recorded as not applicable for this post-training compression method; independent acceptance is pending."
+        citations:
+          - source_id: source:systems-awq
+            position: supports
+            locator: { type: pdf, page: 1, quote: "Protecting only 1% salient weights can greatly reduce quantization error. To identify salient weight channels, we should refer to the activation distribution, not weights." }
+          - source_id: source:systems-awq
+            position: supports
+            locator: { type: pdf, page: 3, quote: "Keeping the salient weights in FP16 can significantly improve the quantized performance (PPL from 43.2 (left) to 13.0 (middle)), but the mixed-precision format is not hardware-efficient." }
+      - id: claim:systems-awq-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:systems-awq
+            position: supports
+            locator: { type: pdf, page: 1, quote: "Protecting only 1% salient weights can greatly reduce quantization error. To identify salient weight channels, we should refer to the activation distribution, not weights." }
+  - id: paper:systems-deepspeed-chat
+    type: paper
+    name: "DeepSpeed-Chat: Easy, Fast and Affordable RLHF Training of ChatGPT-like Models at All Scales"
+    aliases: []
+    dates: { first_known: 2023-08-02, updated: null }
+    summary: "InstructGPT-style three-step RLHF training system whose Hybrid Engine switches the actor between tensor-parallel generation and ZeRO-sharded training modes."
+    primary_category: systems-infrastructure
+    categories: ["systems-infrastructure", "on-policy-learning"]
+    last_verified: 2026-07-13
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["human_demonstration", "human_preference", "model_generated"]
+    learning: { data_collection: hybrid, policy_relationship: hybrid }
+    feedback_sources: ["human", "learned_reward_model"]
+    verifier_types: ["learned_model"]
+    reward_granularity: ["outcome"]
+    optimization_units: ["token", "sequence", "preference_pair"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text"]
+    horizon: single_step
+    artifacts:
+      - id: artifact:systems-deepspeed-chat-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/microsoft/DeepSpeedExamples
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-13
+        supporting_claim_ids: [claim:systems-deepspeed-chat-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes system design, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-deepspeed-chat-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-deepspeed-chat-assessment]
+    failure_modes:
+      - id: failure:systems-deepspeed-chat
+        name: "Generation-phase dominance"
+        description: "The experience-generation phase dominates stage-3 RLHF cost and slows the whole pipeline when it is not accelerated, while stage-3 features such as EMA collection add memory and training costs."
+        evidence_claim_ids: [claim:systems-deepspeed-chat-technical]
+    claims:
+      - id: claim:systems-deepspeed-chat-technical
+        statement: "DeepSpeed-Chat implements the three-step InstructGPT-style pipeline of SFT, reward modeling, and PPO, and its Hybrid Engine repartitions the actor between tensor-parallel generation and ZeRO-sharded training."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:systems-deepspeed-chat
+            position: supports
+            locator: { type: pdf, page: 7, quote: "Hybrid Engine can seamlessly change model partitioning across training and inference to support tensor-parallelism based inferencing and ZeRO-based sharding mechanism for training." }
+          - source_id: source:systems-deepspeed-chat
+            position: supports
+            locator: { type: pdf, page: 7, quote: "the predominant generation phase, which if not accelerated properly, will significantly slow down the entire stage 3." }
+      - id: claim:systems-deepspeed-chat-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:systems-deepspeed-chat
+            position: supports
+            locator: { type: pdf, page: 7, quote: "Hybrid Engine can seamlessly change model partitioning across training and inference to support tensor-parallelism based inferencing and ZeRO-based sharding mechanism for training." }
+  - id: paper:systems-vllm
+    type: paper
+    name: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+    aliases: ["vLLM", "PagedAttention"]
+    dates: { first_known: 2023-09-12, updated: null }
+    summary: "PagedAttention block-based KV cache management in the vLLM serving engine, delivering near-zero cache waste and prefix sharing for high-throughput LLM generation."
+    primary_category: systems-infrastructure
+    categories: ["systems-infrastructure"]
+    last_verified: 2026-07-13
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["not_applicable"]
+    learning: { data_collection: not_applicable, policy_relationship: not_applicable }
+    feedback_sources: ["not_applicable"]
+    verifier_types: ["not_applicable"]
+    reward_granularity: ["not_applicable"]
+    optimization_units: ["not_applicable"]
+    environment: { setting: not_applicable, environment_ids: [] }
+    modalities: ["text"]
+    horizon: not_applicable
+    artifacts:
+      - id: artifact:systems-vllm-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/vllm-project/vllm
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-13
+        supporting_claim_ids: [claim:systems-vllm-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes system design, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-vllm-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-vllm-assessment]
+    failure_modes:
+      - id: failure:systems-vllm
+        name: "Paging indirection overhead"
+        description: "Block-based KV management adds memory indirection and non-contiguous access costs that can degrade performance on workloads whose bottleneck is not memory capacity."
+        evidence_claim_ids: [claim:systems-vllm-technical]
+    claims:
+      - id: claim:systems-vllm-technical
+        statement: "vLLM stores each request's KV cache in fixed-size blocks that need not be contiguous, enabling paged management and sharing, while the added memory indirection can degrade compute-bound workloads."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; learning-signal dimensions are recorded as not applicable for this inference-serving system; independent acceptance is pending."
+        citations:
+          - source_id: source:systems-vllm
+            position: supports
+            locator: { type: pdf, page: 2, quote: "PagedAttention divides the request’s KV cache into blocks, each of which can contain the attention keys and values of a fixed number of tokens." }
+          - source_id: source:systems-vllm
+            position: supports
+            locator: { type: pdf, page: 13, quote: "introducing the vLLM’s techniques may rather degrade the performance due to the extra overhead of memory indirection and non-contiguous block memory." }
+      - id: claim:systems-vllm-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:systems-vllm
+            position: supports
+            locator: { type: pdf, page: 2, quote: "PagedAttention divides the request’s KV cache into blocks, each of which can contain the attention keys and values of a fixed number of tokens." }
+  - id: paper:systems-sglang
+    type: paper
+    name: "SGLang: Efficient Execution of Structured Language Model Programs"
+    aliases: ["Efficiently Programming Large Language Models using SGLang"]
+    dates: { first_known: 2023-12-12, updated: null }
+    summary: "Structured language-model program runtime with RadixAttention radix-tree KV cache reuse, cache-aware scheduling, and compressed finite state machines for constrained decoding."
+    primary_category: systems-infrastructure
+    categories: ["systems-infrastructure"]
+    last_verified: 2026-07-13
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["not_applicable"]
+    learning: { data_collection: not_applicable, policy_relationship: not_applicable }
+    feedback_sources: ["not_applicable"]
+    verifier_types: ["not_applicable"]
+    reward_granularity: ["not_applicable"]
+    optimization_units: ["not_applicable"]
+    environment: { setting: not_applicable, environment_ids: [] }
+    modalities: ["text"]
+    horizon: not_applicable
+    artifacts:
+      - id: artifact:systems-sglang-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/sgl-project/sglang
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-13
+        supporting_claim_ids: [claim:systems-sglang-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes system design, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-sglang-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-sglang-assessment]
+    failure_modes:
+      - id: failure:systems-sglang
+        name: "Cache-aware scheduling starvation"
+        description: "Greedy cache-aware scheduling that maximizes prefix reuse can starve requests with little shared prefix, and the authors defer integration with fair scheduling to future work."
+        evidence_claim_ids: [claim:systems-sglang-technical]
+    claims:
+      - id: claim:systems-sglang-technical
+        statement: "The SGLang runtime retains prompt and generation KV cache in a radix tree for automatic reuse with LRU eviction, and its greedy cache-aware scheduling can starve requests with little shared prefix."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; learning-signal dimensions are recorded as not applicable for this inference-serving system; independent acceptance is pending."
+        citations:
+          - source_id: source:systems-sglang
+            position: supports
+            locator: { type: pdf, page: 4, quote: "our system retains the cache for prompts and generation results in a radix tree, enabling efficient prefix search, reuse, insertion, and eviction." }
+          - source_id: source:systems-sglang
+            position: supports
+            locator: { type: pdf, page: 6, quote: "While greedy cache-aware scheduling can achieve high throughput, it can lead to starvation." }
+      - id: claim:systems-sglang-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:systems-sglang
+            position: supports
+            locator: { type: pdf, page: 4, quote: "our system retains the cache for prompts and generation results in a radix tree, enabling efficient prefix search, reuse, insertion, and eviction." }
+  - id: paper:systems-openrlhf
+    type: paper
+    name: "OpenRLHF: An Easy-to-use, Scalable and High-performance RLHF Framework"
+    aliases: []
+    dates: { first_known: 2024-05-20, updated: null }
+    summary: "Ray-scheduled open-source RLHF and RLVR training framework pairing vLLM rollout engines with DeepSpeed ZeRO training engines across disaggregated GPU roles."
+    primary_category: systems-infrastructure
+    categories: ["systems-infrastructure", "on-policy-learning"]
+    last_verified: 2026-07-13
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["model_generated"]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: ["learned_reward_model", "programmatic_rule"]
+    verifier_types: ["learned_model", "rule_based"]
+    reward_granularity: ["outcome"]
+    optimization_units: ["sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text"]
+    horizon: variable
+    artifacts:
+      - id: artifact:systems-openrlhf-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/OpenRLHF/OpenRLHF
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-13
+        supporting_claim_ids: [claim:systems-openrlhf-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes system design, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-openrlhf-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-openrlhf-assessment]
+    failure_modes:
+      - id: failure:systems-openrlhf
+        name: "Upstream dependency fragility"
+        description: "The modular design depends on external systems such as Ray, vLLM, and DeepSpeed, and updates in those upstream systems can require maintenance work or introduce compatibility issues."
+        evidence_claim_ids: [claim:systems-openrlhf-technical]
+    claims:
+      - id: claim:systems-openrlhf-technical
+        statement: "OpenRLHF schedules disaggregated rollout and training engines with Ray, combining vLLM generation and DeepSpeed ZeRO training for RLHF and RLVR workloads while depending on those upstream systems."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:systems-openrlhf
+            position: supports
+            locator: { type: pdf, page: 2, quote: "we present OpenRLHF, a simple, high-performance, fully open-source framework supporting both RLHF and RLVR, built upon Ray [13], vLLM, DeepSpeed [7], and HuggingFace Transformers [14]." }
+          - source_id: source:systems-openrlhf
+            position: supports
+            locator: { type: pdf, page: 7, quote: "OpenRLHF’s modular design introduces dependencies on external systems such as Ray, vLLM, and DeepSpeed, where updates in these upstream systems may require maintenance work or introduce compatibility issues." }
+      - id: claim:systems-openrlhf-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:systems-openrlhf
+            position: supports
+            locator: { type: pdf, page: 2, quote: "we present OpenRLHF, a simple, high-performance, fully open-source framework supporting both RLHF and RLVR, built upon Ray [13], vLLM, DeepSpeed [7], and HuggingFace Transformers [14]." }
+  - id: paper:systems-hybridflow
+    type: paper
+    name: "HybridFlow: A Flexible and Efficient RLHF Framework"
+    aliases: ["verl"]
+    dates: { first_known: 2024-09-28, updated: null }
+    summary: "Hybrid single-controller and multi-controller RLHF training framework with hierarchical APIs, 3D-HybridEngine actor resharding, and automatic device mapping."
+    primary_category: systems-infrastructure
+    categories: ["systems-infrastructure", "on-policy-learning"]
+    last_verified: 2026-07-13
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["model_generated"]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: ["learned_reward_model"]
+    verifier_types: ["learned_model"]
+    reward_granularity: ["outcome"]
+    optimization_units: ["sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text"]
+    horizon: single_step
+    artifacts:
+      - id: artifact:systems-hybridflow-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/volcengine/verl
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-13
+        supporting_claim_ids: [claim:systems-hybridflow-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes system design, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-hybridflow-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-hybridflow-assessment]
+    failure_modes:
+      - id: failure:systems-hybridflow
+        name: "Actor resharding redundancy"
+        description: "Running actor training and generation as separate model copies or with vanilla parallel grouping incurs redundant memory usage, frequent weight synchronization, and transition overhead between stages."
+        evidence_claim_ids: [claim:systems-hybridflow-technical]
+    claims:
+      - id: claim:systems-hybridflow-technical
+        statement: "HybridFlow coordinates the RLHF dataflow through a single-controller layer over multi-controller intra-node workers, and its 3D-HybridEngine reshards the actor between training and generation to remove copy redundancy."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:systems-hybridflow
+            position: supports
+            locator: { type: pdf, page: 1, quote: "We propose HybridFlow, which combines single-controller and multi-controller paradigms in a hybrid manner to enable flexible representation and efficient execution of the RLHF dataflow." }
+          - source_id: source:systems-hybridflow
+            position: supports
+            locator: { type: pdf, page: 5, quote: "OpenRLHF uses different copies of the actor model on different devices for training and generation, incurring redundant memory usage and frequent weight synchronization among devices." }
+      - id: claim:systems-hybridflow-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:systems-hybridflow
+            position: supports
+            locator: { type: pdf, page: 1, quote: "We propose HybridFlow, which combines single-controller and multi-controller paradigms in a hybrid manner to enable flexible representation and efficient execution of the RLHF dataflow." }
+  - id: paper:systems-areal
+    type: paper
+    name: "AReaL: A Large-Scale Asynchronous Reinforcement Learning System for Language Reasoning"
+    aliases: []
+    dates: { first_known: 2025-05-30, updated: null }
+    summary: "Fully asynchronous reasoning RL system decoupling interruptible rollout workers from PPO trainers, with staleness control and a decoupled objective for stale data."
+    primary_category: systems-infrastructure
+    categories: ["systems-infrastructure", "off-policy-learning"]
+    last_verified: 2026-07-13
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["model_generated"]
+    learning: { data_collection: online, policy_relationship: off_policy }
+    feedback_sources: ["programmatic_rule", "tool"]
+    verifier_types: ["rule_based", "execution_based"]
+    reward_granularity: ["outcome"]
+    optimization_units: ["token", "sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text", "code"]
+    horizon: multi_step
+    artifacts:
+      - id: artifact:systems-areal-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/inclusionAI/AReaL
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-13
+        supporting_claim_ids: [claim:systems-areal-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes system design, optimization, and evaluation, but the lane does not treat every rubric domain as comprehensive."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-areal-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 1 paper-announced artifact reference recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-13
+      supporting_claim_ids: [claim:systems-areal-assessment]
+    failure_modes:
+      - id: failure:systems-areal
+        name: "Stale-data degradation"
+        description: "Asynchronous batches mix outputs from multiple prior policy versions, and even slight staleness significantly degrades final performance under naive PPO without staleness control."
+        evidence_claim_ids: [claim:systems-areal-technical]
+    claims:
+      - id: claim:systems-areal-technical
+        statement: "AReaL decouples continuous interruptible rollout generation from PPO trainer workers that consume rule-checked math and unit-test code rewards, bounding the data staleness that otherwise degrades training."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:systems-areal
+            position: supports
+            locator: { type: pdf, page: 1, quote: "We present AReaL, a fully asynchronous RL system that completely decouples generation from training. Rollout workers in AReaL continuously generate new outputs without waiting, while training workers update the model whenever a batch of data is collected." }
+          - source_id: source:systems-areal
+            position: supports
+            locator: { type: pdf, page: 9, quote: "Even slight staleness can significantly degrade final performance due to the improper clipping center and policy changes during interruptible generation." }
+      - id: claim:systems-areal-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-13
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 1 paper-announced artifact reference recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:systems-areal
+            position: supports
+            locator: { type: pdf, page: 1, quote: "We present AReaL, a fully asynchronous RL system that completely decouples generation from training. Rollout workers in AReaL continuously generate new outputs without waiting, while training workers update the model whenever a batch of data is collected." }

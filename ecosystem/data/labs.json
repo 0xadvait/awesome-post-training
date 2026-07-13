@@ -1,0 +1,589 @@
+{
+  "snapshot": {
+    "source_as_of": "2026-07-13",
+    "published": "2026-07-13",
+    "scope": "Dated editorial snapshot, not a leaderboard",
+    "source_chapter": "Chapter 13, Figures 13.1 and 13.2"
+  },
+  "legend": {
+    "reasoning_marker": "◆",
+    "primary": "A lab technical report, model card, repository, or announcement supports the claim.",
+    "reported": "A secondary source supports the claim and the row labels it as reported.",
+    "not_disclosed": "The lab names objectives, reward sources, or pipeline shape but does not publish the current RL algorithm or recipe."
+  },
+  "labs": [
+    {
+      "id": "deepseek",
+      "lab": "DeepSeek",
+      "region": "Chinese open-weight leaders",
+      "region_key": "china",
+      "access": "open",
+      "open_weight": [
+        {
+          "name": "DeepSeek-V4-Pro",
+          "date": "2026-04-24",
+          "note": "Preview; 1.6T total / 49B active; MIT",
+          "reasoning": true
+        }
+      ],
+      "closed_api": [],
+      "closed_note": "No separate closed-only line documented in reviewed first-party sources",
+      "recipe_scope": "direct",
+      "recipe_model": "DeepSeek V4",
+      "machinery": "Direct for DeepSeek V4: specialist SFT and GRPO-based RL, followed by unified-model consolidation through on-policy distillation.",
+      "evidence": ["primary"],
+      "sources": [
+        {
+          "label": "DeepSeek V4 release",
+          "url": "https://api-docs.deepseek.com/news/news260424/",
+          "status": "primary"
+        },
+        {
+          "label": "DeepSeek-V4-Pro model card and weights",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "qwen",
+      "lab": "Alibaba/Qwen",
+      "region": "Chinese open-weight leaders",
+      "region_key": "china",
+      "access": "mixed",
+      "open_weight": [
+        {
+          "name": "Qwen3.6-35B-A3B",
+          "date": "2026-02-16",
+          "note": "Open weights",
+          "reasoning": true
+        },
+        {
+          "name": "Qwen3.6-27B",
+          "date": "2026-02-16",
+          "note": "Open weights",
+          "reasoning": true
+        }
+      ],
+      "closed_api": [
+        {
+          "name": "Qwen3.7-Max",
+          "date": "2026",
+          "note": "Current API-only line",
+          "reasoning": true
+        },
+        {
+          "name": "Qwen3.7-Plus",
+          "date": "2026",
+          "note": "Current API-only line",
+          "reasoning": false
+        }
+      ],
+      "recipe_scope": "lineage",
+      "recipe_model": "Qwen3 and Qwen3.5",
+      "machinery": "Qwen3/Qwen3.5 lineage: long-CoT SFT, reasoning RL, thinking-mode fusion, general RL, and GSPO. The Qwen3.7-Max/Plus recipe is not disclosed.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "Qwen3.6 open-model repository",
+          "url": "https://github.com/QwenLM/Qwen3.6",
+          "status": "primary"
+        },
+        {
+          "label": "Qwen API platform",
+          "url": "https://qwen.ai/apiplatform",
+          "status": "primary"
+        },
+        {
+          "label": "Alibaba model lifecycle and replacement notice",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+          "status": "primary"
+        },
+        {
+          "label": "Qwen3 technical report",
+          "url": "https://arxiv.org/abs/2505.09388",
+          "status": "primary"
+        },
+        {
+          "label": "GSPO technical report",
+          "url": "https://arxiv.org/abs/2507.18071",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "kimi",
+      "lab": "Moonshot/Kimi",
+      "region": "Chinese open-weight leaders",
+      "region_key": "china",
+      "access": "open",
+      "open_weight": [
+        {
+          "name": "Kimi K2.6",
+          "date": "2026-04-20",
+          "note": "Open general-purpose model; 1T total / 32B active",
+          "reasoning": true
+        },
+        {
+          "name": "Kimi K2.7 Code",
+          "date": "2026-06-12",
+          "note": "Open coding specialist; always thinking",
+          "reasoning": true
+        }
+      ],
+      "closed_api": [],
+      "closed_note": "No separate closed-only line documented in reviewed first-party sources",
+      "recipe_scope": "lineage",
+      "recipe_model": "Kimi K2 and K2 Thinking",
+      "machinery": "Kimi K2/K2 Thinking lineage: online mirror descent, verifiable rewards, a self-critique rubric reward, and native INT4 post-training. The full K2.6/K2.7 recipe is not disclosed.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "Kimi K2.6 model page",
+          "url": "https://www.kimi.com/ai-models/kimi-k2-6",
+          "status": "primary"
+        },
+        {
+          "label": "Kimi K2.7 Code release notes",
+          "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+          "status": "primary"
+        },
+        {
+          "label": "Kimi K2.7 Code model card and weights",
+          "url": "https://huggingface.co/moonshotai/Kimi-K2.7-Code",
+          "status": "primary"
+        },
+        {
+          "label": "Kimi K2 technical report",
+          "url": "https://arxiv.org/abs/2507.20534",
+          "status": "primary"
+        },
+        {
+          "label": "Kimi K2 Thinking model card",
+          "url": "https://huggingface.co/moonshotai/Kimi-K2-Thinking",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "glm",
+      "lab": "Zhipu/GLM",
+      "region": "Chinese open-weight leaders",
+      "region_key": "china",
+      "access": "open",
+      "open_weight": [
+        {
+          "name": "GLM-5.2",
+          "date": "2026-06-16",
+          "note": "MIT open weights",
+          "reasoning": true
+        }
+      ],
+      "closed_api": [],
+      "closed_note": "No separate closed-only line documented in reviewed first-party sources",
+      "recipe_scope": "lineage",
+      "recipe_model": "GLM-5 series",
+      "machinery": "GLM-5-series lineage: multi-task SFT, specialized and general RL, GRPO with IcePop, and on-policy cross-stage distillation. GLM-5.2 does not separately re-disclose every stage.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "GLM-5.2 model card and weights",
+          "url": "https://huggingface.co/zai-org/GLM-5.2",
+          "status": "primary"
+        },
+        {
+          "label": "GLM-5 technical report",
+          "url": "https://arxiv.org/abs/2602.15763",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "minimax",
+      "lab": "MiniMax",
+      "region": "Chinese open-weight leaders",
+      "region_key": "china",
+      "access": "open",
+      "open_weight": [
+        {
+          "name": "MiniMax-M3",
+          "date": "2026",
+          "note": "Open weights; current multimodal line",
+          "reasoning": true
+        },
+        {
+          "name": "MiniMax-M2.7",
+          "date": "2026-03-18",
+          "note": "Open weights; latest M2-series checkpoint",
+          "reasoning": true
+        }
+      ],
+      "closed_api": [],
+      "closed_note": "No separate closed-only line documented in reviewed first-party sources",
+      "recipe_scope": "lineage",
+      "recipe_model": "MiniMax-M1 and MiniMax-M2 series",
+      "machinery": "MiniMax-M1 lineage: CISPO. MiniMax-M2-series lineage: verifiable trajectories, artifact-aligned rewards, and Forge agent-native RL. The MiniMax-M3 recipe is not disclosed.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "MiniMax-M3 model card and weights",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+          "status": "primary"
+        },
+        {
+          "label": "MiniMax official model collection",
+          "url": "https://huggingface.co/MiniMaxAI",
+          "status": "primary"
+        },
+        {
+          "label": "MiniMax-M1 and CISPO report",
+          "url": "https://arxiv.org/abs/2506.13585",
+          "status": "primary"
+        },
+        {
+          "label": "MiniMax-M2-series report",
+          "url": "https://arxiv.org/abs/2605.26494",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "mistral",
+      "lab": "Mistral",
+      "region": "US/European labs",
+      "region_key": "us-europe",
+      "access": "open",
+      "open_weight": [
+        {
+          "name": "Mistral Medium 3.5",
+          "date": "2026-04-28",
+          "note": "Open weights; Modified MIT",
+          "reasoning": false
+        },
+        {
+          "name": "Mistral Large 3",
+          "date": "2025-12-02",
+          "note": "Open weights; Apache 2.0",
+          "reasoning": false
+        },
+        {
+          "name": "Ministral 3",
+          "date": "2026-01-13",
+          "note": "Open weights; Apache 2.0",
+          "reasoning": true
+        }
+      ],
+      "closed_api": [],
+      "closed_note": "No separate closed-only line documented in reviewed first-party sources",
+      "recipe_scope": "lineage",
+      "recipe_model": "Ministral 3 and Magistral",
+      "machinery": "Ministral 3/Magistral lineage: SFT, Online DPO, GRPO, cascade distillation, verifier rewards, and rubric judges. The Mistral Medium 3.5 recipe is not disclosed.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "Mistral Medium 3.5 model card",
+          "url": "https://docs.mistral.ai/models/model-cards/mistral-medium-3-5-26-04",
+          "status": "primary"
+        },
+        {
+          "label": "Mistral current model overview",
+          "url": "https://docs.mistral.ai/models/overview",
+          "status": "primary"
+        },
+        {
+          "label": "Ministral 3 technical report",
+          "url": "https://arxiv.org/abs/2601.08584",
+          "status": "primary"
+        },
+        {
+          "label": "Magistral technical report",
+          "url": "https://arxiv.org/abs/2506.10910",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "lab": "Meta",
+      "region": "US/European labs",
+      "region_key": "us-europe",
+      "access": "mixed",
+      "open_weight": [
+        {
+          "name": "Llama 4 Scout",
+          "date": "2025-04-05",
+          "note": "Last documented downloadable line; not a current-frontier claim",
+          "reasoning": false
+        },
+        {
+          "name": "Llama 4 Maverick",
+          "date": "2025-04-05",
+          "note": "Last documented downloadable line; not a current-frontier claim",
+          "reasoning": false
+        }
+      ],
+      "closed_api": [
+        {
+          "name": "Muse Spark 1.1",
+          "date": "2026-07-09",
+          "note": "Current closed model; public Meta Model API preview",
+          "reasoning": true
+        }
+      ],
+      "recipe_scope": "lineage",
+      "recipe_model": "Llama 4",
+      "machinery": "Llama 4 historical lineage: lightweight SFT, online RL, lightweight DPO, hard-prompt curriculum, and Llama-as-judge. The Muse Spark 1.1 recipe is not disclosed.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "Muse Spark 1.1 first-party release",
+          "url": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/",
+          "status": "primary"
+        },
+        {
+          "label": "Llama 4 models and post-training",
+          "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "lab": "OpenAI",
+      "region": "US/European labs",
+      "region_key": "us-europe",
+      "access": "mixed",
+      "open_weight": [
+        {
+          "name": "gpt-oss-120b",
+          "date": "2025-08-05",
+          "note": "Apache 2.0; MXFP4",
+          "reasoning": true
+        },
+        {
+          "name": "gpt-oss-20b",
+          "date": "2025-08-05",
+          "note": "Apache 2.0; MXFP4",
+          "reasoning": true
+        }
+      ],
+      "closed_api": [
+        {
+          "name": "GPT-5.6 Sol",
+          "date": "2026-07-09",
+          "note": "Closed/API line",
+          "reasoning": true
+        },
+        {
+          "name": "GPT-5.6 Terra",
+          "date": "2026-07-09",
+          "note": "Closed/API line",
+          "reasoning": true
+        },
+        {
+          "name": "GPT-5.6 Luna",
+          "date": "2026-07-09",
+          "note": "Closed/API line",
+          "reasoning": true
+        }
+      ],
+      "recipe_scope": "direct",
+      "recipe_model": "gpt-oss-120b and gpt-oss-20b",
+      "machinery": "Direct for gpt-oss: SFT, high-compute reasoning RL, deliberative alignment, and MXFP4 quantization. The GPT-5.6 algorithm is not disclosed.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "gpt-oss release and recipe",
+          "url": "https://openai.com/index/introducing-gpt-oss/",
+          "status": "primary"
+        },
+        {
+          "label": "gpt-oss technical report",
+          "url": "https://arxiv.org/abs/2508.10925",
+          "status": "primary"
+        },
+        {
+          "label": "GPT-5.6 announcement",
+          "url": "https://openai.com/index/gpt-5-6/",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "lab": "Anthropic",
+      "region": "US/European labs",
+      "region_key": "us-europe",
+      "access": "closed",
+      "open_weight": [],
+      "open_note": "No open-weight Claude located in reviewed first-party sources",
+      "closed_api": [
+        {
+          "name": "Claude Fable 5",
+          "date": "2026-06-09",
+          "note": "General-use/API model",
+          "reasoning": true
+        },
+        {
+          "name": "Claude Mythos 5",
+          "date": "2026-06-09",
+          "note": "Restricted trusted access; same underlying model as Fable 5",
+          "reasoning": false
+        },
+        {
+          "name": "Claude Opus 4.8",
+          "date": "2026-05-28",
+          "note": "Closed/API line",
+          "reasoning": true
+        }
+      ],
+      "recipe_scope": "lineage",
+      "recipe_model": "Constitutional AI/RLAIF",
+      "machinery": "Historical Constitutional AI/RLAIF lineage: supervised self-critique and revision, preference modeling from AI feedback, and RL. The Claude 5 base recipe is not disclosed.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "Claude Fable 5 and Mythos 5 release",
+          "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+          "status": "primary"
+        },
+        {
+          "label": "Fable 5 redeployment and access update",
+          "url": "https://www.anthropic.com/news/redeploying-fable-5",
+          "status": "primary"
+        },
+        {
+          "label": "Claude Opus 4.8 release",
+          "url": "https://www.anthropic.com/news/claude-opus-4-8",
+          "status": "primary"
+        },
+        {
+          "label": "Constitutional AI and RLAIF paper",
+          "url": "https://arxiv.org/abs/2212.08073",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "google-deepmind",
+      "lab": "Google DeepMind",
+      "region": "US/European labs",
+      "region_key": "us-europe",
+      "access": "closed",
+      "open_weight": [],
+      "open_note": "No open-weight Gemini located in reviewed first-party sources",
+      "closed_api": [
+        {
+          "name": "Gemini 3.5 Flash",
+          "date": "2026",
+          "note": "Stable; closed/API line",
+          "reasoning": true
+        },
+        {
+          "name": "Gemini 3.1 Pro",
+          "date": "2026-02-19",
+          "note": "Preview; closed/API line",
+          "reasoning": true
+        }
+      ],
+      "recipe_scope": "lineage",
+      "recipe_model": "Gemini 2.5",
+      "machinery": "Gemini 2.5 lineage: SFT, reward modeling, increased RL compute, verifiable rewards, and model-based generative rewards. The Gemini 3.x algorithm is not disclosed.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "Gemini 3.5 Flash model page",
+          "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash",
+          "status": "primary"
+        },
+        {
+          "label": "Gemini 3.1 Pro announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
+          "status": "primary"
+        },
+        {
+          "label": "Gemini 2.5 technical report",
+          "url": "https://arxiv.org/abs/2507.06261",
+          "status": "primary"
+        }
+      ]
+    },
+    {
+      "id": "xai",
+      "lab": "SpaceXAI / xAI",
+      "region": "US/European labs",
+      "region_key": "us-europe",
+      "access": "closed",
+      "open_weight": [],
+      "open_note": "No open Grok 4.5 weights offered in reviewed first-party sources",
+      "closed_api": [
+        {
+          "name": "Grok 4.5",
+          "date": "2026-07-08",
+          "note": "Closed/API line; first-party release",
+          "reasoning": true
+        }
+      ],
+      "recipe_scope": "direct",
+      "recipe_model": "Grok 4.5",
+      "machinery": "Direct for Grok 4.5: RL over hundreds of thousands of tasks, automated and model-based grading, and highly asynchronous many-hour agentic rollouts. The algorithm name is not disclosed.",
+      "evidence": ["primary", "not_disclosed"],
+      "sources": [
+        {
+          "label": "Grok 4.5 first-party release",
+          "url": "https://x.ai/news/grok-4-5",
+          "status": "primary"
+        },
+        {
+          "label": "Grok 4 lineage",
+          "url": "https://x.ai/news/grok-4",
+          "status": "primary"
+        }
+      ]
+    }
+  ],
+  "method_lanes": [
+    {
+      "id": "data-trajectories",
+      "number": "01",
+      "name": "Data / trajectories",
+      "summary": "Build demonstrations, specialist curricula, and current-policy rollouts before optimization.",
+      "techniques": ["Long-CoT SFT", "specialist SFT", "multi-task SFT", "rejection-sampling SFT", "on-policy rollouts"]
+    },
+    {
+      "id": "rewards-verifiers",
+      "number": "02",
+      "name": "Rewards / verifiers",
+      "summary": "Use executable checks where outcomes are verifiable and rubric or generative judges elsewhere.",
+      "techniques": ["rule-based verifiers", "outcome rewards", "process rewards", "rubric rewards", "generative rewards", "pairwise reward models"]
+    },
+    {
+      "id": "policy-optimization",
+      "number": "03",
+      "name": "Policy optimization",
+      "summary": "Optimize current-policy trajectories with lab-specific variants and stability controls.",
+      "techniques": ["GRPO", "GSPO", "CISPO", "IcePop", "Online DPO", "online mirror descent"]
+    },
+    {
+      "id": "consolidation",
+      "number": "04",
+      "name": "Consolidation",
+      "summary": "Merge specialist capabilities into a unified model while limiting capability loss.",
+      "techniques": ["on-policy distillation", "cross-stage distillation", "cascade distillation", "specialist distillation", "codistillation"]
+    },
+    {
+      "id": "agents-environments",
+      "number": "05",
+      "name": "Agents / environments",
+      "summary": "Train tool use and long-horizon behavior against interactive tasks and domain judges.",
+      "techniques": ["agentic RL", "tool-use RL", "verifiable environments", "per-domain judge models", "self-critique rubric critic"]
+    },
+    {
+      "id": "systems-infrastructure",
+      "number": "06",
+      "name": "Systems / infrastructure",
+      "summary": "Make rollout, Mixture-of-Experts training, and deployment practical at frontier scale.",
+      "techniques": ["INT4 QAT", "MXFP4 quantization", "MoE stabilization", "rollout infrastructure", "Forge training system"]
+    }
+  ]
+}

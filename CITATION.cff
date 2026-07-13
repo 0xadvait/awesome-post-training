@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use this resource, please cite the repository and record your access date.
+title: Awesome LLM Post-Training
+type: software
+authors:
+  - family-names: 0xadvait
+repository-code: https://github.com/0xadvait/awesome-post-training
+license: CC-BY-4.0
+abstract: A source-backed Awesome list, visual guide, and ecosystem atlas for LLM post-training.

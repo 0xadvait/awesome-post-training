@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1333" viewBox="0 0 1440 1333" role="img" aria-labelledby="market-map-title market-map-desc">
+  <title id="market-map-title">The post-training frontier, July 13, 2026</title>
+  <desc id="market-map-desc">A detailed market board comparing downloadable-weight and closed or API model lines for 11 labs. Recipe disclosures are marked direct, lineage, or not disclosed. This is not a ranking.</desc>
+  <metadata>Awesome LLM Post-Training ecosystem snapshot. Source and publication date 2026-07-13. Not a leaderboard.</metadata>
+  <style>.display{font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:800}.sans{font-family:"Helvetica Neue",Arial,sans-serif}.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}.paper{fill:#F3EFE3}.muted{fill:#BDB6A5}.orange{fill:#EC4A1F}.rule{stroke:#444137;stroke-width:1;shape-rendering:crispEdges}.strong-rule{stroke:#F3EFE3;stroke-width:1;shape-rendering:crispEdges}text{text-rendering:geometricPrecision}</style>
+  <rect width="1440" height="1333" fill="#0D0D0B"/>
+  <rect data-role="outer-border" x="38" y="38" width="1364" height="1257" fill="none" class="strong-rule"/>
+  <text x="58" y="75" class="mono orange" font-size="16" font-weight="700" letter-spacing="2.5">AWESOME LLM POST-TRAINING / ECOSYSTEM ATLAS 01</text>
+  <text x="58" y="144" class="display paper" font-size="66" letter-spacing="-2.6">THE POST-TRAINING FRONTIER</text>
+  <text x="58" y="180" class="mono muted" font-size="17" letter-spacing="1.2">WEIGHT ACCESS + RECIPE SCOPE · SOURCE AND PUBLICATION SNAPSHOT JUL 13, 2026</text>
+  <rect x="1186" y="58" width="196" height="86" fill="#EC4A1F"/>
+  <text x="1284" y="91" class="mono" fill="#0D0D0B" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.8">DATED SNAPSHOT</text>
+  <text x="1284" y="123" class="display" fill="#0D0D0B" font-size="27" text-anchor="middle">NOT A RANKING</text>
+  <line x1="58" y1="205" x2="1382" y2="205" class="rule"/>
+  <text x="58" y="238" class="display paper" font-size="25">11 LABS</text>
+  <text x="226" y="238" class="display orange" font-size="25">8 DOWNLOADABLE LINES</text>
+  <text x="610" y="238" class="display paper" font-size="25">3 DIRECT RECIPES</text>
+  <text x="910" y="238" class="display orange" font-size="25">8 LINEAGE RECIPES</text>
+  <rect x="39" y="270" width="1362" height="50" fill="#F3EFE3"/>
+  <text x="58" y="301" class="mono" fill="#0D0D0B" font-size="15" font-weight="800">LAB / EVIDENCE</text>
+  <text x="280" y="301" class="mono" fill="#0D0D0B" font-size="15" font-weight="800">DOWNLOADABLE-WEIGHT LINE</text>
+  <text x="835" y="301" class="mono" fill="#0D0D0B" font-size="15" font-weight="800">CLOSED / API LINE</text>
+  <line x1="260" y1="270" x2="260" y2="1236" class="rule"/>
+  <line x1="815" y1="270" x2="815" y2="1236" class="rule"/>
+  <rect x="39" y="320" width="1362" height="40" fill="#EC4A1F"/>
+  <text x="58" y="346" class="mono" fill="#0D0D0B" font-size="14" font-weight="800" letter-spacing="1.5">A / CHINESE OPEN-WEIGHT LEADERS</text>
+  <g data-lab="deepseek">
+    <title>DeepSeek</title>
+    <desc>Downloadable-weight line: DeepSeek-V4-Pro, 2026-04-24, reasoning mode. Closed or API line: No separate closed-only line documented in reviewed first-party sources. Recipe scope: direct for DeepSeek V4.</desc>
+    <rect x="39" y="360" width="1362" height="76" fill="#151511"/>
+    <line x1="39" y1="436" x2="1401" y2="436" class="rule"/>
+    <text x="58" y="389" class="display paper" font-size="21">DEEPSEEK</text>
+    <text x="58" y="412" class="mono muted" font-size="11">01 · PRIMARY</text>
+<text x="280" y="389" class="display paper" font-size="17">DeepSeek-V4-Pro ◆</text>
+<text x="835" y="389" class="display paper" font-size="17">No separate closed-only line documented</text>
+  </g>
+  <g data-lab="qwen">
+    <title>Alibaba/Qwen</title>
+    <desc>Downloadable-weight line: Qwen3.6-35B-A3B, 2026-02-16, reasoning mode; Qwen3.6-27B, 2026-02-16, reasoning mode. Closed or API line: Qwen3.7-Max, 2026, reasoning mode; Qwen3.7-Plus, 2026. Recipe scope: lineage for Qwen3 and Qwen3.5.</desc>
+    <rect x="39" y="436" width="1362" height="76" fill="#0D0D0B"/>
+    <line x1="39" y1="512" x2="1401" y2="512" class="rule"/>
+    <text x="58" y="465" class="display paper" font-size="21">ALIBABA/QWEN</text>
+    <text x="58" y="488" class="mono muted" font-size="11">02 · PRIMARY · LINEAGE · ND</text>
+<text x="280" y="465" class="display paper" font-size="17">Qwen3.6-35B-A3B ◆ · Qwen3.6-27B ◆</text>
+<text x="835" y="465" class="display paper" font-size="17">Qwen3.7-Max ◆ · Qwen3.7-Plus</text>
+  </g>
+  <g data-lab="kimi">
+    <title>Moonshot/Kimi</title>
+    <desc>Downloadable-weight line: Kimi K2.6, 2026-04-20, reasoning mode; Kimi K2.7 Code, 2026-06-12, reasoning mode. Closed or API line: No separate closed-only line documented in reviewed first-party sources. Recipe scope: lineage for Kimi K2 and K2 Thinking.</desc>
+    <rect x="39" y="512" width="1362" height="76" fill="#151511"/>
+    <line x1="39" y1="588" x2="1401" y2="588" class="rule"/>
+    <text x="58" y="541" class="display paper" font-size="21">MOONSHOT/KIMI</text>
+    <text x="58" y="564" class="mono muted" font-size="11">03 · PRIMARY · LINEAGE · ND</text>
+<text x="280" y="541" class="display paper" font-size="17">Kimi K2.6 ◆ · Kimi K2.7 Code ◆</text>
+<text x="835" y="541" class="display paper" font-size="17">No separate closed-only line documented</text>
+  </g>
+  <g data-lab="glm">
+    <title>Zhipu/GLM</title>
+    <desc>Downloadable-weight line: GLM-5.2, 2026-06-16, reasoning mode. Closed or API line: No separate closed-only line documented in reviewed first-party sources. Recipe scope: lineage for GLM-5 series.</desc>
+    <rect x="39" y="588" width="1362" height="76" fill="#0D0D0B"/>
+    <line x1="39" y1="664" x2="1401" y2="664" class="rule"/>
+    <text x="58" y="617" class="display paper" font-size="21">ZHIPU/GLM</text>
+    <text x="58" y="640" class="mono muted" font-size="11">04 · PRIMARY · LINEAGE · ND</text>
+<text x="280" y="617" class="display paper" font-size="17">GLM-5.2 ◆</text>
+<text x="835" y="617" class="display paper" font-size="17">No separate closed-only line documented</text>
+  </g>
+  <g data-lab="minimax">
+    <title>MiniMax</title>
+    <desc>Downloadable-weight line: MiniMax-M3, 2026, reasoning mode; MiniMax-M2.7, 2026-03-18, reasoning mode. Closed or API line: No separate closed-only line documented in reviewed first-party sources. Recipe scope: lineage for MiniMax-M1 and MiniMax-M2 series.</desc>
+    <rect x="39" y="664" width="1362" height="76" fill="#151511"/>
+    <line x1="39" y1="740" x2="1401" y2="740" class="rule"/>
+    <text x="58" y="693" class="display paper" font-size="21">MINIMAX</text>
+    <text x="58" y="716" class="mono muted" font-size="11">05 · PRIMARY · LINEAGE · ND</text>
+<text x="280" y="693" class="display paper" font-size="17">MiniMax-M3 ◆ · MiniMax-M2.7 ◆</text>
+<text x="835" y="693" class="display paper" font-size="17">No separate closed-only line documented</text>
+  </g>
+  <rect x="39" y="740" width="1362" height="40" fill="#F3EFE3"/>
+  <text x="58" y="766" class="mono" fill="#0D0D0B" font-size="14" font-weight="800" letter-spacing="1.5">B / US AND EUROPEAN LABS</text>
+  <g data-lab="mistral">
+    <title>Mistral</title>
+    <desc>Downloadable-weight line: Mistral Medium 3.5, 2026-04-28; Mistral Large 3, 2025-12-02; Ministral 3, 2026-01-13, reasoning mode. Closed or API line: No separate closed-only line documented in reviewed first-party sources. Recipe scope: lineage for Ministral 3 and Magistral.</desc>
+    <rect x="39" y="780" width="1362" height="76" fill="#0D0D0B"/>
+    <line x1="39" y1="856" x2="1401" y2="856" class="rule"/>
+    <text x="58" y="809" class="display paper" font-size="21">MISTRAL</text>
+    <text x="58" y="832" class="mono muted" font-size="11">06 · PRIMARY · LINEAGE · ND</text>
+<text x="280" y="809" class="display paper" font-size="17">Mistral Medium 3.5 · Mistral Large 3 · Ministral 3 ◆</text>
+<text x="835" y="809" class="display paper" font-size="17">No separate closed-only line documented</text>
+  </g>
+  <g data-lab="meta">
+    <title>Meta</title>
+    <desc>Downloadable-weight line: Llama 4 Scout, 2025-04-05; Llama 4 Maverick, 2025-04-05. Closed or API line: Muse Spark 1.1, 2026-07-09, reasoning mode. Recipe scope: lineage for Llama 4.</desc>
+    <rect x="39" y="856" width="1362" height="76" fill="#151511"/>
+    <line x1="39" y1="932" x2="1401" y2="932" class="rule"/>
+    <text x="58" y="885" class="display paper" font-size="21">META</text>
+    <text x="58" y="908" class="mono muted" font-size="11">07 · PRIMARY · LINEAGE · ND</text>
+<text x="280" y="885" class="display paper" font-size="17">Llama 4 Scout · Llama 4 Maverick</text>
+<text x="835" y="885" class="display paper" font-size="17">Muse Spark 1.1 ◆</text>
+  </g>
+  <g data-lab="openai">
+    <title>OpenAI</title>
+    <desc>Downloadable-weight line: gpt-oss-120b, 2025-08-05, reasoning mode; gpt-oss-20b, 2025-08-05, reasoning mode. Closed or API line: GPT-5.6 Sol, 2026-07-09, reasoning mode; GPT-5.6 Terra, 2026-07-09, reasoning mode; GPT-5.6 Luna, 2026-07-09, reasoning mode. Recipe scope: direct for gpt-oss-120b and gpt-oss-20b.</desc>
+    <rect x="39" y="932" width="1362" height="76" fill="#0D0D0B"/>
+    <line x1="39" y1="1008" x2="1401" y2="1008" class="rule"/>
+    <text x="58" y="961" class="display paper" font-size="21">OPENAI</text>
+    <text x="58" y="984" class="mono muted" font-size="11">08 · PRIMARY · ND</text>
+<text x="280" y="961" class="display paper" font-size="17">gpt-oss-120b ◆ · gpt-oss-20b ◆</text>
+<text x="835" y="961" class="display paper" font-size="17">GPT-5.6 Sol ◆ · GPT-5.6 Terra ◆ · GPT-5.6 Luna ◆</text>
+  </g>
+  <g data-lab="anthropic">
+    <title>Anthropic</title>
+    <desc>Downloadable-weight line: No open-weight Claude located in reviewed first-party sources. Closed or API line: Claude Fable 5, 2026-06-09, reasoning mode; Claude Mythos 5, 2026-06-09; Claude Opus 4.8, 2026-05-28, reasoning mode. Recipe scope: lineage for Constitutional AI/RLAIF.</desc>
+    <rect x="39" y="1008" width="1362" height="76" fill="#151511"/>
+    <line x1="39" y1="1084" x2="1401" y2="1084" class="rule"/>
+    <text x="58" y="1037" class="display paper" font-size="21">ANTHROPIC</text>
+    <text x="58" y="1060" class="mono muted" font-size="11">09 · PRIMARY · LINEAGE · ND</text>
+<text x="280" y="1037" class="display paper" font-size="17">No open-weight Claude located</text>
+<text x="835" y="1037" class="display paper" font-size="17">Claude Fable 5 ◆ · Claude Mythos 5 · Claude Opus 4.8</text>
+<text x="835" y="1060" class="display paper" font-size="17">◆</text>
+  </g>
+  <g data-lab="google-deepmind">
+    <title>Google DeepMind</title>
+    <desc>Downloadable-weight line: No open-weight Gemini located in reviewed first-party sources. Closed or API line: Gemini 3.5 Flash, 2026, reasoning mode; Gemini 3.1 Pro, 2026-02-19, reasoning mode. Recipe scope: lineage for Gemini 2.5.</desc>
+    <rect x="39" y="1084" width="1362" height="76" fill="#0D0D0B"/>
+    <line x1="39" y1="1160" x2="1401" y2="1160" class="rule"/>
+    <text x="58" y="1113" class="display paper" font-size="21">GOOGLE DEEPMIND</text>
+    <text x="58" y="1136" class="mono muted" font-size="11">10 · PRIMARY · LINEAGE · ND</text>
+<text x="280" y="1113" class="display paper" font-size="17">No open-weight Gemini located</text>
+<text x="835" y="1113" class="display paper" font-size="17">Gemini 3.5 Flash ◆ · Gemini 3.1 Pro ◆</text>
+  </g>
+  <g data-lab="xai">
+    <title>SpaceXAI / xAI</title>
+    <desc>Downloadable-weight line: No open Grok 4.5 weights offered in reviewed first-party sources. Closed or API line: Grok 4.5, 2026-07-08, reasoning mode. Recipe scope: direct for Grok 4.5.</desc>
+    <rect x="39" y="1160" width="1362" height="76" fill="#151511"/>
+    <line x1="39" y1="1236" x2="1401" y2="1236" class="rule"/>
+    <text x="58" y="1189" class="display paper" font-size="21">SPACEXAI / XAI</text>
+    <text x="58" y="1212" class="mono muted" font-size="11">11 · PRIMARY · ND</text>
+<text x="280" y="1189" class="display paper" font-size="17">No Grok 4.5 weights offered</text>
+<text x="835" y="1189" class="display paper" font-size="17">Grok 4.5 ◆</text>
+  </g>
+  <line data-role="footer-rule" x1="58" y1="1260" x2="1382" y2="1260" class="rule"/>
+  <text data-role="footer" x="58" y="1291" class="mono paper" font-size="13"><tspan class="orange">◆</tspan> REASONING · DIRECT = NAMED MODEL · LINEAGE = EARLIER/RELATED MODEL · ND = CURRENT RECIPE NOT DISCLOSED</text>
+</svg>

@@ -241,6 +241,92 @@ test("claim supports use existing JSON Pointers and cover curated structured fie
   assertKeyword(validateMemory(coverageContext), "evidenceCoverage");
 });
 
+test("failure modes require evidence claims that support the matching failure index", async () => {
+  const context = await fixtureContext();
+  const method = context.document.records.find(({ type }) => type === "method");
+  method.failure_modes.push({
+    id: "failure:example-second-failure",
+    name: "Example second failure",
+    description: "A second failure used to ensure evidence cannot silently bind to the wrong array index.",
+    evidence_claim_ids: ["claim:method-conflict"]
+  });
+  assertKeyword(validateMemory(context), "failureModeSupport");
+});
+
+test("arXiv identities bind to one paper record while permitting distinct versions for that record", async () => {
+  const titleConflict = await fixtureContext();
+  const titlePaper = titleConflict.document.records.find(({ type }) => type === "paper");
+  const duplicateTitlePaper = clone(titlePaper);
+  duplicateTitlePaper.id = "paper:example-import-title-duplicate";
+  duplicateTitlePaper.claims[0].id = "claim:paper-imported-title-duplicate";
+  duplicateTitlePaper.disclosure.supporting_claim_ids = [duplicateTitlePaper.claims[0].id];
+  duplicateTitlePaper.reproducibility.supporting_claim_ids = [duplicateTitlePaper.claims[0].id];
+  titleConflict.document.records.push(duplicateTitlePaper);
+  assertKeyword(validateMemory(titleConflict), "scholarlyTitle");
+
+  const conflict = await fixtureContext();
+  const paper = conflict.document.records.find(({ type }) => type === "paper");
+  const duplicatePaper = clone(paper);
+  duplicatePaper.id = "paper:example-import-duplicate";
+  duplicatePaper.claims[0].id = "claim:paper-imported-duplicate";
+  duplicatePaper.claims[0].citations[0].source_id = "source:duplicate-paper";
+  duplicatePaper.disclosure.supporting_claim_ids = [duplicatePaper.claims[0].id];
+  duplicatePaper.reproducibility.supporting_claim_ids = [duplicatePaper.claims[0].id];
+  conflict.document.records.push(duplicatePaper);
+
+  const primary = conflict.document.sources.find(({ id }) => id === "source:primary-paper");
+  primary.identifiers = { arxiv: "arXiv:2401.00001v1" };
+  primary.url = "https://arxiv.org/pdf/2401.00001v1";
+  const duplicateSource = clone(primary);
+  duplicateSource.id = "source:duplicate-paper";
+  duplicateSource.identifiers = { arxiv: "2401.00001", version: "v1" };
+  duplicateSource.primary_for = [duplicatePaper.id];
+  conflict.document.sources.push(duplicateSource);
+  assertKeyword(validateMemory(conflict), "scholarlyIdentity");
+
+  const baseMismatch = await fixtureContext();
+  const mismatchedBaseSource = baseMismatch.document.sources.find(({ id }) => id === "source:primary-paper");
+  mismatchedBaseSource.identifiers = { arxiv: "2401.00001", version: "v1" };
+  mismatchedBaseSource.url = "https://arxiv.org/pdf/2401.00002v1";
+  assertKeyword(validateMemory(baseMismatch), "arxivIdentifierConsistency");
+
+  const versionMismatch = await fixtureContext();
+  const mismatchedVersionSource = versionMismatch.document.sources.find(({ id }) => id === "source:primary-paper");
+  mismatchedVersionSource.identifiers = { arxiv: "2401.00001v1", version: "v2" };
+  mismatchedVersionSource.url = "https://arxiv.org/pdf/2401.00001v3";
+  assertKeyword(validateMemory(versionMismatch), "arxivVersionConsistency");
+
+  const unversioned = await fixtureContext();
+  const unversionedSource = unversioned.document.sources.find(({ id }) => id === "source:primary-paper");
+  unversionedSource.identifiers = { arxiv: "2401.00001" };
+  unversionedSource.url = "https://arxiv.org/abs/2401.00001";
+  assertKeyword(validateMemory(unversioned), "arxivVersionRequired");
+
+  const unversionedUrl = await fixtureContext();
+  const unversionedUrlSource = unversionedUrl.document.sources.find(({ id }) => id === "source:primary-paper");
+  unversionedUrlSource.identifiers = { arxiv: "2401.00001", version: "v1" };
+  unversionedUrlSource.url = "https://arxiv.org/abs/2401.00001";
+  assertKeyword(validateMemory(unversionedUrl), "arxivUrlVersionRequired");
+
+  const versions = await fixtureContext();
+  const versionedPrimary = versions.document.sources.find(({ id }) => id === "source:primary-paper");
+  versionedPrimary.identifiers = { arxiv: "2401.00001", version: "v1" };
+  versionedPrimary.url = "https://arxiv.org/pdf/2401.00001v1";
+  const secondVersion = clone(versionedPrimary);
+  secondVersion.id = "source:primary-paper-v2";
+  secondVersion.identifiers.version = "v2";
+  secondVersion.url = "https://arxiv.org/pdf/2401.00001v2";
+  versions.document.sources.push(secondVersion);
+  let errors = validateMemory(versions);
+  assert.equal(errors.some(({ keyword }) => keyword === "scholarlyIdentity"), false);
+  assert.equal(errors.some(({ keyword }) => keyword === "sourceVersionIdentity"), false);
+
+  secondVersion.identifiers.version = "v1";
+  secondVersion.url = "https://arxiv.org/pdf/2401.00001v1";
+  errors = validateMemory(versions);
+  assertKeyword(errors, "sourceVersionIdentity");
+});
+
 test("imported candidates retain a bibliographic source and exact locator", async () => {
   const { document } = await fixtureContext();
   const imported = document.records.find(({ type }) => type === "paper");

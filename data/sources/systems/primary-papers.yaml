@@ -1,0 +1,71 @@
+sources:
+  - id: source:systems-awq
+    type: source
+    name: "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"
+    source_kind: paper
+    primary_for: [paper:systems-awq]
+    dates: { published: 2023-06-01, updated: 2026-04-25 }
+    summary: "Immutable arXiv version 6 inspected as the subject-primary evidence for the AWQ systems record; both quoted locators were rechecked against the versioned PDF."
+    url: https://arxiv.org/pdf/2306.00978v6
+    identifiers: { arxiv: "2306.00978", version: v6, sha256: 6e35c8fe7af1f18a5c48dd2524629d859a2013a91d4b3666b554705287a17764 }
+    last_verified: 2026-07-13
+  - id: source:systems-deepspeed-chat
+    type: source
+    name: "DeepSpeed-Chat: Easy, Fast and Affordable RLHF Training of ChatGPT-like Models at All Scales"
+    source_kind: paper
+    primary_for: [paper:systems-deepspeed-chat]
+    dates: { published: 2023-08-02, updated: null }
+    summary: "Immutable arXiv version 1 inspected as the subject-primary evidence for the DeepSpeed-Chat systems record; both quoted locators were rechecked against the versioned PDF."
+    url: https://arxiv.org/pdf/2308.01320v1
+    identifiers: { arxiv: "2308.01320", version: v1, sha256: 0eca0e0700490b4b8fcf72d7382a48634a27da27d751453d05ea03f773684f61 }
+    last_verified: 2026-07-13
+  - id: source:systems-vllm
+    type: source
+    name: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+    source_kind: paper
+    primary_for: [paper:systems-vllm]
+    dates: { published: 2023-09-12, updated: null }
+    summary: "Immutable arXiv version 1 inspected as the subject-primary evidence for the vLLM systems record; both quoted locators were rechecked against the versioned two-column PDF."
+    url: https://arxiv.org/pdf/2309.06180v1
+    identifiers: { arxiv: "2309.06180", version: v1, sha256: 55b3b324d779a67c59dac2519445e3b07c14e6ff5c656fadb47a3d7b5997469e }
+    last_verified: 2026-07-13
+  - id: source:systems-sglang
+    type: source
+    name: "SGLang: Efficient Execution of Structured Language Model Programs"
+    source_kind: paper
+    primary_for: [paper:systems-sglang]
+    dates: { published: 2023-12-12, updated: 2024-06-06 }
+    summary: "Immutable arXiv version 2 inspected as the subject-primary evidence for the SGLang systems record; both quoted locators were rechecked against the versioned PDF."
+    url: https://arxiv.org/pdf/2312.07104v2
+    identifiers: { arxiv: "2312.07104", version: v2, sha256: 161e0a0123a89cd8a57d68734ae704680b0e577fee41e1e7e1029c37a9d99b57 }
+    last_verified: 2026-07-13
+  - id: source:systems-openrlhf
+    type: source
+    name: "OpenRLHF: An Easy-to-use, Scalable and High-performance RLHF Framework"
+    source_kind: paper
+    primary_for: [paper:systems-openrlhf]
+    dates: { published: 2024-05-20, updated: 2025-10-09 }
+    summary: "Immutable arXiv version 6 inspected as the subject-primary evidence for the OpenRLHF systems record; both quoted locators were rechecked against the versioned PDF."
+    url: https://arxiv.org/pdf/2405.11143v6
+    identifiers: { arxiv: "2405.11143", version: v6, sha256: b9797d8cb971705064d2aec706671cf44457d90b860910b9aae4cf5839e8750c }
+    last_verified: 2026-07-13
+  - id: source:systems-hybridflow
+    type: source
+    name: "HybridFlow: A Flexible and Efficient RLHF Framework"
+    source_kind: paper
+    primary_for: [paper:systems-hybridflow]
+    dates: { published: 2024-09-28, updated: 2024-10-02 }
+    summary: "Immutable arXiv version 2 inspected as the subject-primary evidence for the HybridFlow systems record; both quoted locators were rechecked against the versioned PDF."
+    url: https://arxiv.org/pdf/2409.19256v2
+    identifiers: { arxiv: "2409.19256", version: v2, sha256: 4807a008bdea448c7a6aecc3b0aa65ffc45f1f4ca83c056bfe562b5e2397ce98 }
+    last_verified: 2026-07-13
+  - id: source:systems-areal
+    type: source
+    name: "AReaL: A Large-Scale Asynchronous Reinforcement Learning System for Language Reasoning"
+    source_kind: paper
+    primary_for: [paper:systems-areal]
+    dates: { published: 2025-05-30, updated: 2026-03-02 }
+    summary: "Immutable arXiv version 5 inspected as the subject-primary evidence for the AReaL systems record; both quoted locators were rechecked against the versioned PDF."
+    url: https://arxiv.org/pdf/2505.24298v5
+    identifiers: { arxiv: "2505.24298", version: v5, sha256: 5785033bdd229ee6ddf26d8fcd9f61671801f208272c921ba6884da87cc5b351 }
+    last_verified: 2026-07-13

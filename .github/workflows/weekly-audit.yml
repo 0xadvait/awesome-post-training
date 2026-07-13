@@ -1,0 +1,69 @@
+name: Weekly audit
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-release-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_REPO: 0xadvait/awesome-post-training
+      GH_TOKEN: ${{ github.token }}
+      PRODUCTION_READER_URL: ${{ vars.PRODUCTION_READER_URL }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Clean install
+        run: npm ci
+
+      - name: Rebuild canonical export
+        run: node scripts/generate.mjs
+
+      - name: Audit arXiv, DOI, official URLs, reader, and freshness
+        shell: bash
+        run: |
+          arguments=(
+            --output "$RUNNER_TEMP/network-audit.json"
+            --issue-body "$RUNNER_TEMP/network-audit-issue.md"
+          )
+          if [[ -n "$PRODUCTION_READER_URL" ]]; then
+            arguments+=(--reader-url "$PRODUCTION_READER_URL")
+          fi
+          node scripts/release/network-audit.mjs "${arguments[@]}"
+
+      - name: Upsert one consolidated audit issue
+        shell: bash
+        run: |
+          gh label create weekly-audit --repo "$GH_REPO" --color 5319e7 --description "Consolidated automated release audit" --force
+          issue_number=$(gh issue list --repo "$GH_REPO" --state open --label weekly-audit --limit 1 --json number --jq '.[0].number')
+          if [[ -n "$issue_number" ]]; then
+            gh issue edit "$issue_number" --repo "$GH_REPO" --title "Weekly release audit" --body-file "$RUNNER_TEMP/network-audit-issue.md"
+          else
+            gh issue create --repo "$GH_REPO" --title "Weekly release audit" --label weekly-audit --body-file "$RUNNER_TEMP/network-audit-issue.md"
+          fi
+
+      - name: Preserve machine-readable audit
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: weekly-network-audit
+          path: ${{ runner.temp }}/network-audit.json
+          if-no-files-found: error
+          retention-days: 14

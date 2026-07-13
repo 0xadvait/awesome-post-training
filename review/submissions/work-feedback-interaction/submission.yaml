@@ -1,0 +1,208 @@
+schema_version: 1.0.0
+submission_id: work-feedback-interaction
+status: awaiting_independent_review
+producer: awesome-post-training-maintainers
+prepared_at: 2026-07-12
+base_head: 8d726dd
+scope:
+  taxonomy_orders: [4, 5, 6]
+  minimum_primary_works: 20
+  submitted_primary_works: 21
+source_policy:
+  source_kind: paper
+  immutable_arxiv_versions_required: true
+  exact_pdf_page_and_quote_required: true
+publication:
+  claims_publishable: false
+  reason: Independent evidence and methods reviewers have not issued governance decisions.
+search:
+  searched_at: 2026-07-12
+  sources: [arXiv, official paper repositories, visual reader bibliography]
+  queries:
+    - family: concept
+      query: post-training process outcome supervision reward model verifier RLVR credit assignment
+    - family: concept
+      query: language agent fine-tuning multi-turn reinforcement learning tools environment multi-agent
+    - family: concept
+      query: multimodal preference optimization vision-language-action robot policy fine-tuning
+  duplicate_keys: [arxiv_base_identifier, normalized_title, immutable_source_url]
+shortfalls:
+  - No independent reviewer acceptance is represented in this producer-owned submission directory.
+  - Announced artifact links are not upgraded to available without immutable revision and license checks.
+works:
+  - record_id: paper:instructgpt
+    source_id: source:arxiv-2203.02155
+    candidate_record_id: paper:feedback-interaction-instructgpt
+    candidate_source_id: source:feedback-interaction-instructgpt
+    primary_category: rewards-verifiers-credit-assignment
+    version_reviewed: arXiv:2203.02155v1
+    disposition: merge
+    duplicate_result: same_work
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-training-verifiers
+    source_id: source:feedback-interaction-training-verifiers
+    primary_category: rewards-verifiers-credit-assignment
+    version_reviewed: arXiv:2110.14168v2
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:constitutional-ai
+    source_id: source:arxiv-2212.08073
+    candidate_record_id: paper:feedback-interaction-constitutional-ai
+    candidate_source_id: source:feedback-interaction-constitutional-ai
+    primary_category: rewards-verifiers-credit-assignment
+    version_reviewed: arXiv:2212.08073v1
+    disposition: merge
+    duplicate_result: same_work
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-lets-verify
+    source_id: source:feedback-interaction-lets-verify
+    primary_category: rewards-verifiers-credit-assignment
+    version_reviewed: arXiv:2305.20050v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-math-shepherd
+    source_id: source:feedback-interaction-math-shepherd
+    primary_category: rewards-verifiers-credit-assignment
+    version_reviewed: arXiv:2312.08935v2
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:deepseekmath
+    source_id: source:arxiv-2402.03300
+    candidate_record_id: paper:feedback-interaction-deepseekmath
+    candidate_source_id: source:feedback-interaction-deepseekmath
+    primary_category: rewards-verifiers-credit-assignment
+    version_reviewed: arXiv:2402.03300v3
+    disposition: merge
+    duplicate_result: same_work
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-deepseek-r1
+    source_id: source:feedback-interaction-deepseek-r1
+    primary_category: rewards-verifiers-credit-assignment
+    version_reviewed: arXiv:2501.12948v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:webgpt
+    source_id: source:arxiv-2112.09332
+    candidate_record_id: paper:feedback-interaction-webgpt
+    candidate_source_id: source:feedback-interaction-webgpt
+    primary_category: agentic-interactive-learning
+    version_reviewed: arXiv:2112.09332v3
+    disposition: merge
+    duplicate_result: same_work
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-toolformer
+    source_id: source:feedback-interaction-toolformer
+    primary_category: agentic-interactive-learning
+    version_reviewed: arXiv:2302.04761v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-toolllm
+    source_id: source:feedback-interaction-toolllm
+    primary_category: agentic-interactive-learning
+    version_reviewed: arXiv:2307.16789v2
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-agenttuning
+    source_id: source:feedback-interaction-agenttuning
+    primary_category: agentic-interactive-learning
+    version_reviewed: arXiv:2310.12823v2
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-ragen
+    source_id: source:feedback-interaction-ragen
+    primary_category: agentic-interactive-learning
+    version_reviewed: arXiv:2504.20073v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-swe-rl
+    source_id: source:feedback-interaction-swe-rl
+    primary_category: agentic-interactive-learning
+    version_reviewed: arXiv:2502.18449v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-maporl
+    source_id: source:feedback-interaction-maporl
+    primary_category: agentic-interactive-learning
+    version_reviewed: arXiv:2502.18439v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-llava
+    source_id: source:feedback-interaction-llava
+    primary_category: multimodal-embodied-learning
+    version_reviewed: arXiv:2304.08485v2
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-rlhf-v
+    source_id: source:feedback-interaction-rlhf-v
+    primary_category: multimodal-embodied-learning
+    version_reviewed: arXiv:2312.00849v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-rlaif-v
+    source_id: source:feedback-interaction-rlaif-v
+    primary_category: multimodal-embodied-learning
+    version_reviewed: arXiv:2405.17220v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-octo
+    source_id: source:feedback-interaction-octo
+    primary_category: multimodal-embodied-learning
+    version_reviewed: arXiv:2405.12213v2
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-vision-r1
+    source_id: source:feedback-interaction-vision-r1
+    primary_category: multimodal-embodied-learning
+    version_reviewed: arXiv:2503.06749v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-openvla
+    source_id: source:feedback-interaction-openvla
+    primary_category: multimodal-embodied-learning
+    version_reviewed: arXiv:2406.09246v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false
+  - record_id: paper:feedback-interaction-rt-2
+    source_id: source:feedback-interaction-rt-2
+    primary_category: multimodal-embodied-learning
+    version_reviewed: arXiv:2307.15818v1
+    disposition: include
+    duplicate_result: unique
+    evidence_state: confirmed_primary
+    publishable: false

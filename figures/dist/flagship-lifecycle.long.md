@@ -1,6 +1,6 @@
 # The LLM post-training lifecycle
 
-Snapshot: 2026-07-12
+Snapshot: 2026-07-13
 
 Status: schematic
 

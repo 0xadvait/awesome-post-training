@@ -6,6 +6,5 @@ coverage/
 *.log
 .DS_Store
 
-# Local-only review staging and execution notes
+# Local-only reader review staging
 imports/reader/inbox.json
-status.md

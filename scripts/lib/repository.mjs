@@ -61,7 +61,8 @@ const schemaNames = Object.freeze([
   "taxonomy.schema.json",
   "source.schema.json",
   "record.schema.json",
-  "repository.schema.json"
+  "repository.schema.json",
+  "work-submission.schema.json"
 ]);
 const sentinelValues = new Set(["not_disclosed", "not_applicable", "unverified"]);
 const sentinelArrayFields = Object.freeze([
@@ -171,6 +172,48 @@ function normalizeUrl(value) {
   return url.toString();
 }
 
+function parseArxivToken(value) {
+  if (typeof value !== "string") return null;
+  const token = value.trim().replace(/^arxiv\s*:\s*/i, "").replace(/\.pdf$/i, "");
+  const versionMatch = token.match(/(v[1-9]\d*)$/i);
+  const base = token.slice(0, versionMatch ? -versionMatch[1].length : undefined).trim().toLowerCase();
+  if (!base) return null;
+  return { base, version: versionMatch?.[1].toLowerCase() ?? "" };
+}
+
+function arxivUrlIdentity(value) {
+  try {
+    const url = new URL(value);
+    if (!/(?:^|\.)arxiv\.org$/i.test(url.hostname)) return null;
+    const match = decodeURIComponent(url.pathname).match(/^\/(?:abs|pdf)\/(.+)$/i);
+    return match ? parseArxivToken(match[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
+function arxivIdentity(source) {
+  const identifier = parseArxivToken(source.identifiers?.arxiv);
+  if (!identifier) return null;
+  const urlIdentity = arxivUrlIdentity(source.url);
+  const explicitVersion = typeof source.identifiers?.version === "string"
+    ? source.identifiers.version.trim().toLowerCase()
+    : "";
+  const versions = [...new Set([identifier.version, explicitVersion, urlIdentity?.version].filter(Boolean))];
+  return {
+    base: identifier.base,
+    version: explicitVersion || identifier.version || urlIdentity?.version || "",
+    urlBase: urlIdentity?.base ?? null,
+    urlVersion: urlIdentity?.version ?? "",
+    versions,
+    explicitVersion
+  };
+}
+
+function normalizedScholarlyTitle(value) {
+  return value.normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase("en");
+}
+
 function pointerExists(value, pointer) {
   if (pointer === "") return true;
   let current = value;
@@ -267,7 +310,8 @@ export async function createSchemaValidators(root = repositoryRoot) {
     taxonomy: ajv.getSchema("https://awesome-post-training.org/schemas/taxonomy.schema.json"),
     source: ajv.getSchema("https://awesome-post-training.org/schemas/source.schema.json"),
     record: ajv.getSchema("https://awesome-post-training.org/schemas/record.schema.json"),
-    repository: ajv.getSchema("https://awesome-post-training.org/schemas/repository.schema.json")
+    repository: ajv.getSchema("https://awesome-post-training.org/schemas/repository.schema.json"),
+    workSubmission: ajv.getSchema("https://awesome-post-training.org/schemas/work-submission.schema.json")
   };
 }
 
@@ -347,11 +391,24 @@ export function validateRepositoryDocument(document, { validator, taxonomy, proj
     ...duplicateIssues(document.sources.map(({ id }) => id), file, "/sources", "source ID"),
     ...duplicateIssues(document.records.map(({ id }) => id), file, "/records", "record ID")
   );
+  const paperTitles = new Map();
+  document.records.forEach((record, recordIndex) => {
+    if (record.type !== "paper") return;
+    const normalizedTitle = normalizedScholarlyTitle(record.name);
+    const firstPaper = paperTitles.get(normalizedTitle);
+    if (firstPaper) {
+      errors.push(issue(file, `/records/${recordIndex}/name`, "scholarlyTitle", `paper title '${record.name}' duplicates paper '${firstPaper.recordId}' at ${firstPaper.recordPath}/name`));
+    } else {
+      paperTitles.set(normalizedTitle, { recordId: record.id, recordPath: `/records/${recordIndex}` });
+    }
+  });
   if (document.taxonomy_version !== taxonomy.schema_version) {
     errors.push(issue(file, "/taxonomy_version", "taxonomyVersion", `must match taxonomy schema version '${taxonomy.schema_version}'`));
   }
   dateOrderIssue(errors, file, document.snapshot_date, "/snapshot_date", project.snapshot_date, "project snapshot date");
 
+  const arxivPaperSubjects = new Map();
+  const arxivVersionSubjects = new Map();
   document.sources.forEach((source, sourceIndex) => {
     const sourcePath = `/sources/${sourceIndex}`;
     dateOrderIssue(errors, file, source.dates.published, `${sourcePath}/dates/published`, source.last_verified, `${sourcePath}/last_verified`);
@@ -360,6 +417,38 @@ export function validateRepositoryDocument(document, { validator, taxonomy, proj
     source.primary_for.forEach((recordId, primaryIndex) => {
       if (!recordsById.has(recordId)) errors.push(issue(file, `${sourcePath}/primary_for/${primaryIndex}`, "reference", `unknown primary subject '${recordId}'`));
     });
+
+    const identity = arxivIdentity(source);
+    if (!identity) return;
+    if (identity.urlBase && identity.urlBase !== identity.base) {
+      errors.push(issue(file, `${sourcePath}/url`, "arxivIdentifierConsistency", `arXiv URL identifies '${identity.urlBase}' but identifiers.arxiv identifies '${identity.base}'`));
+    }
+    if ((identity.explicitVersion && !/^v[1-9]\d*$/.test(identity.explicitVersion)) || identity.versions.length > 1) {
+      errors.push(issue(file, `${sourcePath}/identifiers`, "arxivVersionConsistency", `arXiv versions disagree across identifiers and URL: ${identity.versions.join(", ") || identity.explicitVersion}`));
+    }
+    if (!identity.version) {
+      errors.push(issue(file, `${sourcePath}/identifiers`, "arxivVersionRequired", `arXiv source '${source.id}' must identify one immutable vN version`));
+    }
+    if (identity.urlBase && !identity.urlVersion) {
+      errors.push(issue(file, `${sourcePath}/url`, "arxivUrlVersionRequired", `arXiv source '${source.id}' URL must include an immutable vN suffix`));
+    }
+    for (const [primaryIndex, recordId] of source.primary_for.entries()) {
+      if (recordsById.get(recordId)?.type !== "paper") continue;
+      const firstSubject = arxivPaperSubjects.get(identity.base);
+      if (firstSubject && firstSubject.recordId !== recordId) {
+        errors.push(issue(file, `${sourcePath}/primary_for/${primaryIndex}`, "scholarlyIdentity", `arXiv work '${identity.base}' is already primary for paper '${firstSubject.recordId}' via ${firstSubject.sourcePath}`));
+      } else if (!firstSubject) {
+        arxivPaperSubjects.set(identity.base, { recordId, sourcePath });
+      }
+      if (!identity.version) continue;
+      const versionKey = `${identity.base}${identity.version}|${recordId}`;
+      const firstVersion = arxivVersionSubjects.get(versionKey);
+      if (firstVersion) {
+        errors.push(issue(file, `${sourcePath}/identifiers`, "sourceVersionIdentity", `arXiv version '${identity.base}${identity.version}' is already registered for paper '${recordId}' at ${firstVersion}`));
+      } else {
+        arxivVersionSubjects.set(versionKey, sourcePath);
+      }
+    }
   });
 
   const allClaimIds = [];
@@ -506,7 +595,10 @@ export function validateRepositoryDocument(document, { validator, taxonomy, proj
 
     record.failure_modes.forEach((failureMode, failureIndex) => {
       failureMode.evidence_claim_ids.forEach((claimId, claimIdIndex) => {
-        if (!localClaimIds.has(claimId)) errors.push(issue(file, `${recordPath}/failure_modes/${failureIndex}/evidence_claim_ids/${claimIdIndex}`, "reference", `unknown claim '${claimId}' in record '${record.id}'`));
+        const claim = localClaims.get(claimId);
+        const claimIdPath = `${recordPath}/failure_modes/${failureIndex}/evidence_claim_ids/${claimIdIndex}`;
+        if (!claim) errors.push(issue(file, claimIdPath, "reference", `unknown claim '${claimId}' in record '${record.id}'`));
+        else if (!claim.supports.some((value) => value === "/failure_modes" || value === `/failure_modes/${failureIndex}`)) errors.push(issue(file, claimIdPath, "failureModeSupport", `claim '${claimId}' must support '/failure_modes' or '/failure_modes/${failureIndex}'`));
       });
     });
   });

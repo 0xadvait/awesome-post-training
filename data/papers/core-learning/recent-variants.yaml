@@ -1,0 +1,385 @@
+records:
+  - id: paper:orpo
+    type: paper
+    name: "ORPO: Monolithic Preference Optimization without Reference Model"
+    aliases: [ORPO, Odds Ratio Preference Optimization]
+    dates: { first_known: 2024-03-12, updated: 2024-03-14 }
+    summary: ORPO combines supervised likelihood on chosen responses with an odds-ratio penalty on rejected responses in one offline, reference-free preference fine-tuning stage.
+    primary_category: off-policy-learning
+    categories: [off-policy-learning]
+    last_verified: &verified 2026-07-12
+    ingestion: &curated { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: [human_preference, model_generated]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: [human, ai_model]
+    verifier_types: [human_judgment, learned_model]
+    reward_granularity: [outcome]
+    optimization_units: [preference_pair]
+    environment: &static_environment { setting: static, environment_ids: [] }
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:orpo-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2403.07691v2
+        immutable_version: arXiv:2403.07691v2
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:orpo-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper specifies the objective, gradients, preference datasets, training settings, evaluations, release links, and study limitations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:orpo-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Public code and checkpoints are stated and configurations are detailed, but immutable revisions and a complete versioned artifact set are not verified here.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:orpo-recipe]
+    failure_modes:
+      - id: failure:orpo-scale-and-scope-gap
+        name: Scale and scope gap
+        description: The reported experiments stop at seven billion parameters and do not establish generalization across broader tasks or comparisons.
+        evidence_claim_ids: [claim:orpo-limitations]
+    claims:
+      - id: claim:orpo-recipe
+        statement: ORPO trains offline on fixed chosen-rejected pairs by combining chosen-response cross-entropy with a reference-free log odds-ratio preference penalty in one stage.
+        supports: &structured_supports
+          - /primary_category
+          - /categories
+          - /trajectory_provenance
+          - /learning/data_collection
+          - /learning/policy_relationship
+          - /feedback_sources
+          - /verifier_types
+          - /reward_granularity
+          - /optimization_units
+          - /environment/setting
+          - /environment/environment_ids
+          - /modalities
+          - /horizon
+          - /artifacts
+          - /disclosure/tier
+          - /reproducibility/tier
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The feedback vocabulary covers both human and AI-labeled preference corpora evaluated by the paper; the ORPO update itself remains offline and off-policy.
+        citations:
+          - source_id: source:arxiv-2403.07691
+            position: supports
+            locator: { type: pdf, page: 4, section: "4 Odds Ratio Preference Optimization", equation: "Equation 4" }
+          - source_id: source:arxiv-2403.07691
+            position: supports
+            locator: { type: pdf, page: 5, section: "5 Experimental Setup" }
+      - id: claim:orpo-limitations
+        statement: The paper limits evaluation to models no larger than seven billion parameters and leaves broader comparisons and task generalizability to future work.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This is an evaluation-scope limitation rather than an observed training collapse.
+        citations:
+          - source_id: source:arxiv-2403.07691
+            position: supports
+            locator: { type: pdf, page: 10, section: "Limitations" }
+    related_records: [paper:dpo]
+
+  - id: paper:dpo-vs-ppo
+    type: paper
+    name: "Is DPO Superior to PPO for LLM Alignment? A Comprehensive Study"
+    aliases: [DPO versus PPO]
+    dates: { first_known: 2024-04-16, updated: 2024-10-10 }
+    summary: This controlled study compares offline DPO against online PPO, analyzes DPO distribution shift, and identifies reward normalization and implementation choices affecting PPO.
+    primary_category: off-policy-learning
+    categories: [off-policy-learning, on-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [human_preference, model_generated]
+    learning: { data_collection: hybrid, policy_relationship: hybrid }
+    feedback_sources: [human, ai_model, learned_reward_model]
+    verifier_types: [human_judgment, learned_model, execution_based]
+    reward_granularity: [outcome]
+    optimization_units: [hybrid]
+    environment: *static_environment
+    modalities: [text, code]
+    horizon: single_step
+    artifacts:
+      - id: artifact:dpo-vs-ppo-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2404.10719v3
+        immutable_version: arXiv:2404.10719v3
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:dpo-vs-ppo-recipe]
+    disclosure:
+      tier: D3
+      rationale: The study states both objectives, testbeds, model and reward settings, ablations, implementation details, public code, results, and limitations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:dpo-vs-ppo-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Public code is stated and experimental detail is substantial, but immutable revisions and all model, data, and environment artifacts are not verified.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:dpo-vs-ppo-recipe]
+    failure_modes:
+      - id: failure:dpo-distribution-exploitation
+        name: Offline distribution exploitation
+        description: DPO can assign high probability to responses outside the preference dataset when the fixed data do not cover the policy's new outputs.
+        evidence_claim_ids: [claim:dpo-vs-ppo-distribution-failure]
+    claims:
+      - id: claim:dpo-vs-ppo-recipe
+        statement: The paper evaluates fixed-pair offline DPO and current-policy PPO as distinct learning regimes, with PPO using a learned reward model and DPO directly optimizing preference pairs.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Hybrid axes represent the comparative paper as a whole and do not relabel DPO as on-policy or PPO as offline.
+        citations:
+          - source_id: source:arxiv-2404.10719
+            position: supports
+            locator: { type: pdf, page: 2, section: "3 Preliminary" }
+          - source_id: source:arxiv-2404.10719
+            position: supports
+            locator: { type: pdf, page: 3, section: "3 Preliminary", equation: "Equations 3 and 4" }
+      - id: claim:dpo-vs-ppo-distribution-failure
+        statement: The analysis and controlled example show that DPO can exploit out-of-distribution responses and develop a biased action distribution under incomplete preference coverage.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The claim concerns the paper's theoretical construction and matched experiments, not every DPO dataset or configuration.
+        citations:
+          - source_id: source:arxiv-2404.10719
+            position: supports
+            locator: { type: pdf, page: 4, section: "4 Understanding the Limitation of DPO" }
+          - source_id: source:arxiv-2404.10719
+            position: supports
+            locator: { type: pdf, page: 5, section: "4 Understanding the Limitation of DPO", figure: "Figure 2" }
+    related_records: [paper:dpo, paper:ppo]
+
+  - id: paper:simpo
+    type: paper
+    name: "SimPO: Simple Preference Optimization with a Reference-Free Reward"
+    aliases: [SimPO]
+    dates: { first_known: 2024-05-23, updated: 2024-11-01 }
+    summary: SimPO trains offline on chosen-rejected pairs with a length-normalized average log-probability reward and a target margin, without a reference model.
+    primary_category: off-policy-learning
+    categories: [off-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [human_preference, model_generated]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: [human, ai_model]
+    verifier_types: [human_judgment, learned_model]
+    reward_granularity: [outcome]
+    optimization_units: [preference_pair]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:simpo-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2405.14734v3
+        immutable_version: arXiv:2405.14734v3
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:simpo-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper gives the objective, length normalization and margin ablations, datasets, training search, evaluations, code and model links, and additional analyses.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:simpo-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Detailed configurations and stated public artifacts support partial replication, but immutable code and complete model-data-evaluation versions are not verified here.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:simpo-recipe]
+    failure_modes:
+      - id: failure:simpo-length-normalization-dependence
+        name: Length normalization dependence
+        description: Removing sequence-length normalization creates reward-length correlation, longer low-quality outputs, and degraded preference performance.
+        evidence_claim_ids: [claim:simpo-length-dependence]
+    claims:
+      - id: claim:simpo-recipe
+        statement: SimPO updates a policy offline from fixed preference pairs using average sequence log probability as a reference-free reward and a target margin between chosen and rejected responses.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Human and AI feedback reflect the evaluated preference datasets; the algorithm's optimization relationship is off-policy because none of the pairs are sampled by the updating policy.
+        citations:
+          - source_id: source:arxiv-2405.14734
+            position: supports
+            locator: { type: pdf, page: 3, section: "3 SimPO", equation: "Equation 6" }
+          - source_id: source:arxiv-2405.14734
+            position: supports
+            locator: { type: pdf, page: 5, section: "4 Experimental Setup" }
+      - id: claim:simpo-length-dependence
+        statement: The SimPO ablation without length normalization develops a strong positive reward-length correlation and generates longer, lower-quality responses.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The released SimPO objective includes length normalization; this failure mode records the dependence demonstrated by removing that component.
+        citations:
+          - source_id: source:arxiv-2405.14734
+            position: supports
+            locator: { type: pdf, page: 7, section: "4.2 Length Normalization Prevents Length Exploitation", figure: "Figure 2" }
+          - source_id: source:arxiv-2405.14734
+            position: supports
+            locator: { type: pdf, page: 8, section: "4.2 Length Normalization Prevents Length Exploitation" }
+    related_records: [paper:dpo]
+
+  - id: paper:reinforce-plus-plus
+    type: paper
+    name: "REINFORCE++: Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization"
+    aliases: [REINFORCE++, REINFORCE Plus Plus]
+    dates: { first_known: 2025-01-04, updated: 2025-11-10 }
+    summary: REINFORCE++ removes the critic and normalizes current-policy sequence advantages across a global batch, with a baseline variant for group-sampled reasoning and agent tasks.
+    primary_category: on-policy-learning
+    categories: [on-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [model_generated]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: [learned_reward_model, programmatic_rule]
+    verifier_types: [learned_model, rule_based]
+    reward_granularity: [trajectory, outcome]
+    optimization_units: [group]
+    environment: *static_environment
+    modalities: [text, action]
+    horizon: variable
+    artifacts:
+      - id: artifact:reinforce-plus-plus-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2501.03262v9
+        immutable_version: arXiv:2501.03262v9
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:reinforce-plus-plus-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper provides algorithms, a bias proof, reward and KL choices, multiple task settings, ablations, best-practice guidance, and evaluations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:reinforce-plus-plus-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Algorithm and experiment details support substantial reimplementation, while complete immutable code, model, data, and environment artifacts are not bound here.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:reinforce-plus-plus-recipe]
+    failure_modes:
+      - id: failure:reinforce-plus-plus-variant-selection
+        name: Variant and reward-shape sensitivity
+        description: The baseline-free variant can be destabilized by many void samples and works best with symmetric rewards, requiring task-dependent variant selection.
+        evidence_claim_ids: [claim:reinforce-plus-plus-selection]
+    claims:
+      - id: claim:reinforce-plus-plus-recipe
+        statement: REINFORCE++ samples responses from the current policy, computes sequence rewards, normalizes advantages across the global batch, and applies a critic-free clipped policy update with a reverse-KL loss.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: The paper evaluates learned rewards and rule-based reasoning rewards; group is used as the broad optimization unit even though the general-domain variant can use one sample per prompt.
+        citations:
+          - source_id: source:arxiv-2501.03262
+            position: supports
+            locator: { type: pdf, page: 3, section: "3 Method" }
+          - source_id: source:arxiv-2501.03262
+            position: supports
+            locator: { type: pdf, page: 4, figure: "Algorithm 1 REINFORCE++ when k = 1", equation: "Equation 8" }
+      - id: claim:reinforce-plus-plus-selection
+        statement: The authors recommend the baseline variant when void samples are common and state that baseline-free REINFORCE++ performs best with symmetric rewards.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This is task-dependent best-practice evidence from the primary paper, not a claim that either variant is globally inferior.
+        citations:
+          - source_id: source:arxiv-2501.03262
+            position: supports
+            locator: { type: pdf, page: 7, section: "5.1 General Principle" }
+    related_records: [paper:rloo, paper:deepseekmath]
+
+  - id: paper:dapo
+    type: paper
+    name: "DAPO: An Open-Source LLM Reinforcement Learning System at Scale"
+    aliases: [DAPO, Decoupled Clip and Dynamic Sampling Policy Optimization]
+    dates: { first_known: 2025-03-18, updated: 2025-05-20 }
+    summary: DAPO samples groups of current-policy mathematical solutions and combines asymmetric clipping, dynamic sampling, token-level loss, and overlong reward shaping.
+    primary_category: on-policy-learning
+    categories: [data-trajectory-construction, on-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [model_generated, curated_existing_data]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: [programmatic_rule]
+    verifier_types: [rule_based]
+    reward_granularity: [outcome]
+    optimization_units: [group, token]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:dapo-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2503.14476v2
+        immutable_version: arXiv:2503.14476v2
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:dapo-recipe]
+    disclosure:
+      tier: D3
+      rationale: DAPO discloses its group objective, four training techniques, reward rule, data and settings, ablations, monitoring curves, code and dataset statements, and observations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:dapo-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Stated open code and data plus detailed algorithms support replication, but immutable repository revisions and all end-to-end artifact classes are not verified in this lane.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:dapo-recipe]
+    failure_modes:
+      - id: failure:dapo-truncation-reward-noise
+        name: Truncation reward noise
+        description: Hardly penalizing every truncated sample can punish otherwise sound reasoning solely because it exceeds the maximum generation length.
+        evidence_claim_ids: [claim:dapo-truncation-noise]
+    claims:
+      - id: claim:dapo-recipe
+        statement: DAPO draws groups of answers from the current policy, applies rule-based correctness rewards, dynamically retains informative prompt groups, and updates tokens with decoupled clipping and group-relative advantages.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Outcome reward and token optimization are coded independently because correctness is assigned to a complete answer while the DAPO loss averages token-level policy gradients.
+        citations:
+          - source_id: source:arxiv-2503.14476
+            position: supports
+            locator: { type: pdf, page: 4, section: "2.4 Rule-based Reward Modeling", equation: "Equation 7" }
+          - source_id: source:arxiv-2503.14476
+            position: supports
+            locator: { type: pdf, page: 4, section: "3 DAPO", equation: "Equations 8 and 9" }
+          - source_id: source:arxiv-2503.14476
+            position: supports
+            locator: { type: pdf, page: 7, figure: "Algorithm 1 DAPO" }
+      - id: claim:dapo-truncation-noise
+        statement: The paper reports that assigning a punitive reward to every truncated sample introduces noise because a sound reasoning process can be penalized only for excessive length.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: DAPO introduces filtering and soft overlong punishment to mitigate this identified failure mode.
+        citations:
+          - source_id: source:arxiv-2503.14476
+            position: supports
+            locator: { type: pdf, page: 7, section: "3.4 Overlong Reward Shaping", figure: "Figure 5" }
+    related_records: [paper:ppo, paper:deepseekmath]

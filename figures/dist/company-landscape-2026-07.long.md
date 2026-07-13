@@ -1,6 +1,6 @@
 # Organization evidence landscape, July 2026
 
-Snapshot: 2026-07-12
+Snapshot: 2026-07-13
 
 Status: data
 

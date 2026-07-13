@@ -1,0 +1,563 @@
+records:
+  - id: paper:feedback-interaction-llava
+    type: paper
+    name: "Visual Instruction Tuning"
+    aliases: []
+    dates: { first_known: 2023-04-17, updated: null }
+    summary: "Two-stage visual instruction tuning that aligns a frozen vision encoder to an LLM and then fine-tunes on synthetic image-language instructions."
+    primary_category: multimodal-embodied-learning
+    categories: ["multimodal-embodied-learning", "data-trajectory-construction", "off-policy-learning"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["model_generated", "curated_existing_data"]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: ["ai_model"]
+    verifier_types: ["none"]
+    reward_granularity: ["not_applicable"]
+    optimization_units: ["sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text", "image", "multimodal"]
+    horizon: variable
+    artifacts:
+      - id: artifact:feedback-interaction-llava-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/haotian-liu/LLaVA
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-llava-assessment]
+      - id: artifact:feedback-interaction-llava-data-2
+        kind: data
+        availability: announced
+        url: https://github.com/haotian-liu/LLaVA
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-llava-assessment]
+      - id: artifact:feedback-interaction-llava-weights-3
+        kind: weights
+        availability: announced
+        url: https://github.com/haotian-liu/LLaVA
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-llava-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes multimodal data, optimization, and evaluation, but not every disclosure domain is comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-llava-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 3 paper-announced artifact references recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-llava-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-llava
+        name: "Visual grounding errors"
+        description: "A qualitative example changes visible scene details across responses, illustrating that instruction tuning does not guarantee faithful image grounding."
+        evidence_claim_ids: [claim:feedback-interaction-llava-technical]
+    claims:
+      - id: claim:feedback-interaction-llava-technical
+        statement: "LLaVA uses language-only GPT-4 to generate image-grounded instruction data, then fine-tunes the projection and language model on image-language conversations."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-llava
+            position: supports
+            locator: { type: pdf, page: 5, quote: "We develop a Chatbot by fine-tuning on the 158K language-image instruction-following data." }
+          - source_id: source:feedback-interaction-llava
+            position: supports
+            locator: { type: pdf, page: 6, quote: "The image depicts a man standing on top of a yellow SUV." }
+      - id: claim:feedback-interaction-llava-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 3 paper-announced artifact references recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-llava
+            position: supports
+            locator: { type: pdf, page: 5, quote: "We develop a Chatbot by fine-tuning on the 158K language-image instruction-following data." }
+  - id: paper:feedback-interaction-rlhf-v
+    type: paper
+    name: "RLHF-V: Towards Trustworthy MLLMs via Behavior Alignment from Fine-grained Correctional Human Feedback"
+    aliases: []
+    dates: { first_known: 2023-12-01, updated: null }
+    summary: "Multimodal preference post-training from human segment-level hallucination corrections using dense direct preference optimization."
+    primary_category: multimodal-embodied-learning
+    categories: ["multimodal-embodied-learning", "rewards-verifiers-credit-assignment", "off-policy-learning", "safety-reliability"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["human_preference", "curated_existing_data"]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: ["human"]
+    verifier_types: ["human_judgment"]
+    reward_granularity: ["span"]
+    optimization_units: ["preference_pair", "sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text", "image", "multimodal"]
+    horizon: single_step
+    artifacts:
+      - id: artifact:feedback-interaction-rlhf-v-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/RLHF-V/RLHF-V
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-rlhf-v-assessment]
+      - id: artifact:feedback-interaction-rlhf-v-data-2
+        kind: data
+        availability: announced
+        url: https://github.com/RLHF-V/RLHF-V
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-rlhf-v-assessment]
+      - id: artifact:feedback-interaction-rlhf-v-weights-3
+        kind: weights
+        availability: announced
+        url: https://github.com/RLHF-V/RLHF-V
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-rlhf-v-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes multimodal data, optimization, and evaluation, but not every disclosure domain is comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-rlhf-v-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 3 paper-announced artifact references recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-rlhf-v-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-rlhf-v
+        name: "Coarse credit misallocation"
+        description: "Response-level rankings can assign sparse preference credit to spurious textual bias and drive reward hacking or behavioral degeneration."
+        evidence_claim_ids: [claim:feedback-interaction-rlhf-v-technical]
+    claims:
+      - id: claim:feedback-interaction-rlhf-v-technical
+        statement: "RLHF-V converts human corrections of hallucinated response segments into dense preference pairs and weights corrected spans more strongly in direct preference optimization."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-rlhf-v
+            position: supports
+            locator: { type: pdf, page: 2, quote: "we ask human annotators to directly correct the hallucinated segments from model responses." }
+          - source_id: source:feedback-interaction-rlhf-v
+            position: supports
+            locator: { type: pdf, page: 2, quote: "misallocation of credit to the non-robust bias correlated with the data usually leads to reward hacking." }
+      - id: claim:feedback-interaction-rlhf-v-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 3 paper-announced artifact references recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-rlhf-v
+            position: supports
+            locator: { type: pdf, page: 2, quote: "we ask human annotators to directly correct the hallucinated segments from model responses." }
+  - id: paper:feedback-interaction-rlaif-v
+    type: paper
+    name: "RLAIF-V: Aligning MLLMs through Open-Source AI Feedback for Super GPT-4V Trustworthiness"
+    aliases: []
+    dates: { first_known: 2024-05-27, updated: null }
+    summary: "Iterative multimodal preference alignment using open-source model feedback on atomic visual claims and refreshed DPO comparison pairs."
+    primary_category: multimodal-embodied-learning
+    categories: ["multimodal-embodied-learning", "rewards-verifiers-credit-assignment", "off-policy-learning", "safety-reliability"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["model_generated"]
+    learning: { data_collection: hybrid, policy_relationship: off_policy }
+    feedback_sources: ["ai_model", "self_feedback"]
+    verifier_types: ["learned_model", "self_verification"]
+    reward_granularity: ["span", "trajectory"]
+    optimization_units: ["preference_pair", "sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text", "image", "multimodal"]
+    horizon: single_step
+    artifacts:
+      - id: artifact:feedback-interaction-rlaif-v-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/RLHF-V/RLAIF-V
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-rlaif-v-assessment]
+      - id: artifact:feedback-interaction-rlaif-v-data-2
+        kind: data
+        availability: announced
+        url: https://github.com/RLHF-V/RLAIF-V
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-rlaif-v-assessment]
+      - id: artifact:feedback-interaction-rlaif-v-weights-3
+        kind: weights
+        availability: announced
+        url: https://github.com/RLHF-V/RLAIF-V
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-rlaif-v-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes multimodal data, optimization, and evaluation, but not every disclosure domain is comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-rlaif-v-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 3 paper-announced artifact references recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-rlaif-v-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-rlaif-v
+        name: "Static preference distribution shift"
+        description: "Naive DPO holds preference data fixed while the model distribution changes, which can make feedback stale and alignment suboptimal."
+        evidence_claim_ids: [claim:feedback-interaction-rlaif-v-technical]
+    claims:
+      - id: claim:feedback-interaction-rlaif-v-technical
+        statement: "RLAIF-V splits generated multimodal responses into atomic claims, scores each with an open-source labeler model, and refreshes DPO pairs over iterations."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-rlaif-v
+            position: supports
+            locator: { type: pdf, page: 3, quote: "Each response is split into atomic claims and assigned with trustworthiness scores separately." }
+          - source_id: source:feedback-interaction-rlaif-v
+            position: supports
+            locator: { type: pdf, page: 4, quote: "the preference data is static during training process while model output distribution is constantly shifting." }
+      - id: claim:feedback-interaction-rlaif-v-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 3 paper-announced artifact references recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-rlaif-v
+            position: supports
+            locator: { type: pdf, page: 3, quote: "Each response is split into atomic claims and assigned with trustworthiness scores separately." }
+  - id: paper:feedback-interaction-octo
+    type: paper
+    name: "Octo: An Open-Source Generalist Robot Policy"
+    aliases: []
+    dates: { first_known: 2024-05-20, updated: null }
+    summary: "Generalist robot policy trained on 800,000 demonstrations and designed for downstream fine-tuning across sensors, action spaces, and embodiments."
+    primary_category: multimodal-embodied-learning
+    categories: ["multimodal-embodied-learning", "data-trajectory-construction", "off-policy-learning"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["human_demonstration", "real_world_observation"]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: ["none"]
+    verifier_types: ["none"]
+    reward_granularity: ["not_applicable"]
+    optimization_units: ["trajectory", "sequence"]
+    environment: { setting: real_world, environment_ids: [] }
+    modalities: ["text", "image", "sensor", "action", "multimodal"]
+    horizon: long_horizon
+    artifacts:
+      - id: artifact:feedback-interaction-octo-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/octo-models/octo
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-octo-assessment]
+      - id: artifact:feedback-interaction-octo-data-2
+        kind: data
+        availability: announced
+        url: https://github.com/google-deepmind/open_x_embodiment
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-octo-assessment]
+      - id: artifact:feedback-interaction-octo-weights-3
+        kind: weights
+        availability: announced
+        url: https://github.com/octo-models/octo
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-octo-assessment]
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes multimodal data, optimization, and evaluation, but not every disclosure domain is comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-octo-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 3 paper-announced artifact references recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-octo-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-octo
+        name: "Robot-interface adaptation boundary"
+        description: "New observation types, action spaces, and morphologies require adapters plus target-domain fine-tuning rather than direct zero-shot control."
+        evidence_claim_ids: [claim:feedback-interaction-octo-technical]
+    claims:
+      - id: claim:feedback-interaction-octo-technical
+        statement: "Octo trains a transformer policy on heterogeneous real-world robot demonstrations and predicts multimodal action chunks conditioned on camera, proprioceptive, language, or goal-image inputs."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-octo
+            position: supports
+            locator: { type: pdf, page: 3, quote: "We train Octo on a mixture of 25 datasets from the Open X-Embodiment Dataset." }
+          - source_id: source:feedback-interaction-octo
+            position: supports
+            locator: { type: pdf, page: 2, quote: "adapted to new robot setups with new sensory inputs, action spaces, or morphologies." }
+      - id: claim:feedback-interaction-octo-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 3 paper-announced artifact references recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-octo
+            position: supports
+            locator: { type: pdf, page: 3, quote: "We train Octo on a mixture of 25 datasets from the Open X-Embodiment Dataset." }
+  - id: paper:feedback-interaction-vision-r1
+    type: paper
+    name: "Vision-R1: Incentivizing Reasoning Capability in Multimodal Large Language Models"
+    aliases: []
+    dates: { first_known: 2025-03-10, updated: null }
+    summary: "Multimodal reasoning post-training with cold-start visual chain-of-thought data, GRPO, binary format-and-result rewards, and staged length control."
+    primary_category: multimodal-embodied-learning
+    categories: ["multimodal-embodied-learning", "rewards-verifiers-credit-assignment", "on-policy-learning"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["model_generated", "synthetic_programmatic", "curated_existing_data"]
+    learning: { data_collection: hybrid, policy_relationship: on_policy }
+    feedback_sources: ["programmatic_rule"]
+    verifier_types: ["rule_based"]
+    reward_granularity: ["outcome"]
+    optimization_units: ["group", "sequence"]
+    environment: { setting: static, environment_ids: [] }
+    modalities: ["text", "image", "multimodal"]
+    horizon: multi_step
+    artifacts: []
+    disclosure:
+      tier: D3
+      rationale: "The paper materially describes multimodal data, optimization, and evaluation, but not every disclosure domain is comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-vision-r1-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides substantial technical procedure, but no separately versioned implementation artifact was verified in this lane."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-vision-r1-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-vision-r1
+        name: "Overthinking"
+        description: "Cold-start multimodal reasoning concentrated correct solutions in shorter chains, creating an optimization problem when GRPO encouraged longer reasoning."
+        evidence_claim_ids: [claim:feedback-interaction-vision-r1-technical]
+    claims:
+      - id: claim:feedback-interaction-vision-r1-technical
+        statement: "Vision-R1 applies GRPO to multimodal math samples with a binary reward requiring both the prescribed reasoning format and a correct final result."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-vision-r1
+            position: supports
+            locator: { type: pdf, page: 6, quote: "we employ the hard formatting result reward function as the reward mechanism for GRPO." }
+          - source_id: source:feedback-interaction-vision-r1
+            position: supports
+            locator: { type: pdf, page: 2, quote: "we observe an overthinking phenomenon in the cold-start initialized MLLM." }
+      - id: claim:feedback-interaction-vision-r1-assessment
+        statement: "Corpus assessment records D3 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while no separately versioned implementation artifact was verified in this lane; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-vision-r1
+            position: supports
+            locator: { type: pdf, page: 6, quote: "we employ the hard formatting result reward function as the reward mechanism for GRPO." }
+  - id: paper:feedback-interaction-openvla
+    type: paper
+    name: "OpenVLA: An Open-Source Vision-Language-Action Model"
+    aliases: []
+    dates: { first_known: 2024-06-13, updated: null }
+    summary: "Open 7B vision-language-action policy trained on 970,000 real-world robot demonstrations with low-rank downstream adaptation support."
+    primary_category: multimodal-embodied-learning
+    categories: ["multimodal-embodied-learning", "data-trajectory-construction", "off-policy-learning"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["human_demonstration", "real_world_observation"]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: ["none"]
+    verifier_types: ["none"]
+    reward_granularity: ["not_applicable"]
+    optimization_units: ["trajectory", "sequence"]
+    environment: { setting: real_world, environment_ids: [] }
+    modalities: ["text", "image", "sensor", "action", "multimodal"]
+    horizon: long_horizon
+    artifacts:
+      - id: artifact:feedback-interaction-openvla-code-1
+        kind: code
+        availability: announced
+        url: https://github.com/openvla/openvla
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-openvla-assessment]
+      - id: artifact:feedback-interaction-openvla-weights-2
+        kind: weights
+        availability: announced
+        url: https://github.com/openvla/openvla
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-openvla-assessment]
+      - id: artifact:feedback-interaction-openvla-documentation-3
+        kind: documentation
+        availability: announced
+        url: https://github.com/openvla/openvla
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: 2026-07-12
+        supporting_claim_ids: [claim:feedback-interaction-openvla-assessment]
+    disclosure:
+      tier: D2
+      rationale: "The paper materially describes multimodal data, optimization, and evaluation, but not every disclosure domain is comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-openvla-assessment]
+    reproducibility:
+      tier: R2
+      rationale: "The paper provides a technical procedure; 3 paper-announced artifact references recorded without an independently verified immutable revision or license."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-openvla-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-openvla
+        name: "New-setting adaptation requirement"
+        description: "The paper frames fine-tuning as necessary for strong performance when robot setups and tasks differ from the training distribution."
+        evidence_claim_ids: [claim:feedback-interaction-openvla-technical]
+    claims:
+      - id: claim:feedback-interaction-openvla-technical
+        statement: "OpenVLA combines pretrained visual and language components with 970,000 real-world robot demonstrations and supports downstream fine-tuning and quantized serving."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-openvla
+            position: supports
+            locator: { type: pdf, page: 1, quote: "we introduce OpenVLA, a 7B-parameter open-source VLA trained on a diverse collection of 970k real-world robot demonstrations." }
+          - source_id: source:feedback-interaction-openvla
+            position: supports
+            locator: { type: pdf, page: 1, quote: "we can effectively fine-tune OpenVLA for new settings." }
+      - id: claim:feedback-interaction-openvla-assessment
+        statement: "Corpus assessment records D2 disclosure and R2 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while 3 paper-announced artifact references recorded without an independently verified immutable revision or license; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-openvla
+            position: supports
+            locator: { type: pdf, page: 1, quote: "we introduce OpenVLA, a 7B-parameter open-source VLA trained on a diverse collection of 970k real-world robot demonstrations." }
+  - id: paper:feedback-interaction-rt-2
+    type: paper
+    name: "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control"
+    aliases: []
+    dates: { first_known: 2023-07-28, updated: null }
+    summary: "Vision-language-action co-fine-tuning that represents robot actions as text tokens and mixes robot trajectories with web vision-language tasks."
+    primary_category: multimodal-embodied-learning
+    categories: ["multimodal-embodied-learning", "data-trajectory-construction", "off-policy-learning"]
+    last_verified: 2026-07-12
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: ["human_demonstration", "real_world_observation", "curated_existing_data"]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: ["none"]
+    verifier_types: ["none"]
+    reward_granularity: ["not_applicable"]
+    optimization_units: ["trajectory", "sequence"]
+    environment: { setting: real_world, environment_ids: [] }
+    modalities: ["text", "image", "sensor", "action", "multimodal"]
+    horizon: long_horizon
+    artifacts: []
+    disclosure:
+      tier: D2
+      rationale: "The paper materially describes multimodal data, optimization, and evaluation, but not every disclosure domain is comprehensive."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-rt-2-assessment]
+    reproducibility:
+      tier: R1
+      rationale: "The paper provides a technical procedure; no separately versioned implementation artifact verified in this lane."
+      assessment_date: 2026-07-12
+      supporting_claim_ids: [claim:feedback-interaction-rt-2-assessment]
+    failure_modes:
+      - id: failure:feedback-interaction-rt-2
+        name: "Robot-data dependence"
+        description: "Internet-scale vision-language knowledge is not used alone; embodied control still depends on co-fine-tuning with robot trajectory data."
+        evidence_claim_ids: [claim:feedback-interaction-rt-2-technical]
+    claims:
+      - id: claim:feedback-interaction-rt-2-technical
+        statement: "RT-2 co-fine-tunes a vision-language model on robot trajectories and web vision-language tasks after expressing robot actions as ordinary text tokens."
+        supports: ["/primary_category", "/categories", "/trajectory_provenance", "/learning/data_collection", "/learning/policy_relationship", "/feedback_sources", "/verifier_types", "/reward_granularity", "/optimization_units", "/environment/setting", "/environment/environment_ids", "/modalities", "/horizon", "/failure_modes/0"]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The claim is limited to the configuration and failure directly described in this immutable paper version; independent acceptance is pending."
+        citations:
+          - source_id: source:feedback-interaction-rt-2
+            position: supports
+            locator: { type: pdf, page: 1, quote: "we express the actions as text tokens and incorporate them directly into the training set." }
+          - source_id: source:feedback-interaction-rt-2
+            position: supports
+            locator: { type: pdf, page: 1, quote: "co-fine-tune state-of-the-art vision-language models on both robotic trajectory data and Internet-scale vision-language tasks." }
+      - id: claim:feedback-interaction-rt-2-assessment
+        statement: "Corpus assessment records D2 disclosure and R1 reproducibility for this reviewed paper version."
+        supports: ["/artifacts", "/disclosure/tier", "/reproducibility/tier"]
+        evidence_state: inferred
+        publishable: false
+        verification_date: 2026-07-12
+        qualification: "The tier assessment is inferred because the inspected paper gives material method detail while no separately versioned implementation artifact verified in this lane; it is not a factual claim by the authors."
+        citations:
+          - source_id: source:feedback-interaction-rt-2
+            position: supports
+            locator: { type: pdf, page: 1, quote: "we express the actions as text tokens and incorporate them directly into the training set." }

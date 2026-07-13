@@ -5,8 +5,8 @@ Copyright 2026 Awesome LLM Post-Training contributors.
 Repository-authored content, curated data, documentation, diagrams, and paper
 source are licensed under CC BY 4.0 as described in `LICENSE`.
 
-Repository-authored code, tests, schemas, scripts, and future continuous
-integration configuration are licensed under Apache 2.0 as described in
+Repository-authored code, tests, schemas, scripts, and continuous integration
+configuration are licensed under Apache 2.0 as described in
 `LICENSE-CODE`.
 
 These licenses do not apply to third-party papers, datasets, code, model
