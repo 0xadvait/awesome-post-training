@@ -10,6 +10,7 @@
   "scripts": {
     "test": "node --test",
     "validate": "node scripts/validate-data.mjs",
+    "build:site": "node scripts/build-vercel-site.mjs",
     "render": "node ecosystem/render.mjs && node scripts/render-awesome-readme.mjs",
     "render:check": "node ecosystem/render.mjs --check && node scripts/render-awesome-readme.mjs --check",
     "test:public": "node --test tests/ecosystem-map.test.mjs tests/public-readme.test.mjs"

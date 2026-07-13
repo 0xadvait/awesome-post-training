@@ -3,6 +3,8 @@ node_modules/
 .codex-*.md
 .core-*.md
 coverage/
+.vercel/
+.vercel-build/
 *.log
 .DS_Store
 
