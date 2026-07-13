@@ -274,7 +274,11 @@ function findExecutable(command, env = process.env) {
 }
 
 export function conversionBinaries(env = process.env) {
-  return { rsvg: findExecutable("rsvg-convert", env), magick: findExecutable("magick", env), qpdf: findExecutable("qpdf", env) };
+  return {
+    rsvg: findExecutable("rsvg-convert", env),
+    magick: findExecutable("magick", env) ?? findExecutable("convert", env),
+    qpdf: findExecutable("qpdf", env)
+  };
 }
 
 export function assertConversionBinaries(env = process.env) {

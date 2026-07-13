@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -8,6 +8,7 @@ import {
   assertConversionBinaries,
   auditSvgFile,
   auditSvgSource,
+  conversionBinaries,
   loadAcceptedCanonical,
   renderFigures,
   renderSvg,
@@ -74,6 +75,19 @@ test("repository README limit and dangling ARIA references fail", () => {
 
 test("missing system converters fail clearly without fake artifacts", () => {
   assert.throws(() => assertConversionBinaries({ PATH: "" }), /artifacts were not faked/);
+});
+
+test("ImageMagick 6 convert is accepted when the ImageMagick 7 magick command is absent", async (t) => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), "figure-binaries-"));
+  t.after(() => rm(temporary, { recursive: true, force: true }));
+  for (const name of ["rsvg-convert", "convert", "qpdf"]) {
+    const executable = path.join(temporary, name);
+    await writeFile(executable, "#!/bin/sh\nexit 0\n");
+    await chmod(executable, 0o755);
+  }
+  const binaries = conversionBinaries({ PATH: temporary });
+  assert.equal(binaries.magick, path.join(temporary, "convert"));
+  assert.deepEqual(Object.values(binaries).map(Boolean), [true, true, true]);
 });
 
 test("rendering is deterministic and --check detects staleness", async (t) => {
