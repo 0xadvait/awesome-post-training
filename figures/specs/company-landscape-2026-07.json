@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "id": "company-landscape-2026-07",
+  "title": "Organization evidence landscape, July 2026",
+  "figure_status": "data",
+  "snapshot_date": "canonical",
+  "width": 960,
+  "height": 600,
+  "max_readme_width": 960,
+  "accessibility": {
+    "alt_text": "A dated evidence map of organizations with accepted canonical post-training records. In the current zero-state corpus, no accepted organization records are available, so the figure contains an explicit empty-state panel and no company claims.",
+    "long_description": "This data-driven figure is generated only from accepted organization records in the canonical repository snapshot. Organizations are grouped by their primary post-training taxonomy category; each generated organization card reports its disclosure tier and carries the exact claim identifiers that support displayed details. At the current snapshot the accepted canonical organization corpus is empty. The figure therefore shows a clearly labeled zero state rather than inferred or placeholder company information. This is an evidence map, not a ranking or leaderboard."
+  },
+  "boxes": [
+    { "id": "zero-state", "label": "No accepted organization records\nin the canonical snapshot", "x": 180, "y": 210, "width": 600, "height": 150, "status": "data", "source_claim_ids": [] }
+  ],
+  "edges": [],
+  "data_binding": {
+    "record_type": "organization",
+    "accepted_evidence_states": ["confirmed_primary", "reported_secondary", "inferred", "conflicting", "not_disclosed"],
+    "empty_box_id": "zero-state"
+  }
+}

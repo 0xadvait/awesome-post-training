@@ -1,0 +1,55 @@
+name: Evidence correction
+description: Report stale, conflicting, incorrect, retracted, or weakly located evidence.
+title: "Evidence correction: "
+labels: [evidence-correction]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record and claim IDs
+      description: Identify the record and every affected claim.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem type
+      options:
+        - Incorrect claim or field
+        - Broken or inexact locator
+        - Source is not primary for this subject
+        - New conflicting evidence
+        - New version or correction
+        - Retraction or withdrawal
+        - Stale artifact or license
+        - Disclosure or reproducibility score
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current representation
+      description: Quote the repository value and explain why it needs review.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Correcting evidence
+      description: Give source identity, version, HTTPS URL, exact locator, and relevant date.
+    validations:
+      required: true
+  - type: textarea
+    id: resolution
+    attributes:
+      label: Proposed resolution
+      description: Describe the correction, evidence promotion or demotion, conflict treatment, or staleness action.
+    validations:
+      required: true
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: Conflict disclosure
+      description: State relevant relationships or state that no conflict is known.
+    validations:
+      required: true

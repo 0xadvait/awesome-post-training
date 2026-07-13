@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "id": "flagship-lifecycle",
+  "title": "The LLM post-training lifecycle",
+  "figure_status": "schematic",
+  "snapshot_date": "canonical",
+  "width": 960,
+  "height": 600,
+  "max_readme_width": 960,
+  "accessibility": {
+    "alt_text": "A six-stage schematic of LLM post-training: construct data and trajectories, collect feedback, produce rewards and verification, optimize the policy, evaluate behavior, and deploy with monitoring. Arrows connect the stages in order, and an observation loop returns from deployment to data construction.",
+    "long_description": "This schematic presents post-training as a continuously observed lifecycle rather than a single optimization step. Data and trajectory construction feeds feedback collection. Feedback is converted into rewards, verification, and credit assignment. Those signals drive policy optimization. The resulting policy is evaluated for capability, safety, and reliability before deployment. Deployment and monitoring produce observations that feed the next round of data and trajectory construction. The diagram is conceptual and makes no empirical claim about a particular model or organization."
+  },
+  "boxes": [
+    { "id": "data", "label": "Data and trajectory\nconstruction", "x": 70, "y": 160, "width": 230, "height": 96, "status": "schematic", "source_claim_ids": [] },
+    { "id": "feedback", "label": "Feedback\ncollection", "x": 365, "y": 70, "width": 230, "height": 96, "status": "schematic", "source_claim_ids": [] },
+    { "id": "signals", "label": "Rewards, verifiers,\nand credit assignment", "x": 660, "y": 160, "width": 230, "height": 96, "status": "schematic", "source_claim_ids": [] },
+    { "id": "optimize", "label": "Policy\noptimization", "x": 660, "y": 350, "width": 230, "height": 96, "status": "schematic", "source_claim_ids": [] },
+    { "id": "evaluate", "label": "Capability, safety,\nand reliability evaluation", "x": 365, "y": 440, "width": 230, "height": 96, "status": "schematic", "source_claim_ids": [] },
+    { "id": "deploy", "label": "Deployment, monitoring,\nand observation", "x": 70, "y": 350, "width": 230, "height": 96, "status": "schematic", "source_claim_ids": [] }
+  ],
+  "edges": [
+    { "id": "data-feedback", "from": "data", "to": "feedback", "label": "curate and sample", "label_x": 260, "label_y": 112, "source_claim_ids": [] },
+    { "id": "feedback-signals", "from": "feedback", "to": "signals", "label": "judge and verify", "label_x": 700, "label_y": 112, "source_claim_ids": [] },
+    { "id": "signals-optimize", "from": "signals", "to": "optimize", "label": "assign learning signal", "label_x": 650, "label_y": 302, "source_claim_ids": [] },
+    { "id": "optimize-evaluate", "from": "optimize", "to": "evaluate", "label": "test the updated policy", "label_x": 700, "label_y": 505, "source_claim_ids": [] },
+    { "id": "evaluate-deploy", "from": "evaluate", "to": "deploy", "label": "gate release", "label_x": 260, "label_y": 505, "source_claim_ids": [] },
+    { "id": "deploy-data", "from": "deploy", "to": "data", "label": "observe and iterate", "label_x": 310, "label_y": 302, "source_claim_ids": [] }
+  ]
+}

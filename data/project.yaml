@@ -1,0 +1,44 @@
+schema_version: 1.0.0
+name: Awesome LLM Post-Training
+slug: awesome-post-training
+snapshot_date: 2026-07-12
+first_release: 2026.07.0
+repository: https://github.com/0xadvait/awesome-post-training
+licenses:
+  content: CC-BY-4.0
+  code: Apache-2.0
+evidence_states:
+  - id: confirmed_primary
+    definition: Directly supported by a claim-relevant exact citation from a source that is primary for the record subject.
+  - id: reported_secondary
+    definition: Supported by an exact secondary citation and not yet confirmed by a source primary for the record subject.
+  - id: inferred
+    definition: An explicitly qualified analytical inference from located evidence rather than a direct source statement.
+  - id: conflicting
+    definition: At least two located sources take explicitly distinct positions that cannot yet be reconciled.
+  - id: not_disclosed
+    definition: A checked first-party or subject-primary source omits or withholds the relevant information.
+  - id: unverified
+    definition: Imported or recorded but not evaluated against the evidence policy and therefore not publishable.
+reproducibility_tiers:
+  - id: R0
+    definition: No usable implementation, data, or sufficiently detailed procedure is disclosed.
+  - id: R1
+    definition: High-level procedure is described, but critical implementation details are missing.
+  - id: R2
+    definition: Substantial implementation detail or partial artifacts are available, but full reproduction is blocked.
+  - id: R3
+    definition: Code and major artifacts are available with enough detail for a serious reproduction attempt.
+  - id: R4
+    definition: End-to-end artifacts, instructions, and evaluation details support independent reproduction.
+disclosure_tiers:
+  - id: D0
+    definition: Relevant technical details are not disclosed.
+  - id: D1
+    definition: Only a high-level description is public.
+  - id: D2
+    definition: Material design details are public, with important omissions.
+  - id: D3
+    definition: Most design and evaluation details are public.
+  - id: D4
+    definition: Comprehensive design, data, optimization, and evaluation details are public.

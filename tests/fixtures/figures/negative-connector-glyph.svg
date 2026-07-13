@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-labelledby="title desc" data-max-readme-width="400">
+  <title id="title">Negative connector collision</title><desc id="desc">A line crosses rendered glyphs.</desc>
+  <g data-semantic-id="label" role="group" aria-label="Crossed label"><g class="audit-text" data-audit-id="label"><text x="100" y="130" font-size="40">CROSSED</text></g></g>
+  <g data-semantic-id="edge" role="group" aria-label="Crossing edge"><line class="audit-connector" data-audit-id="edge" x1="40" y1="115" x2="360" y2="115" stroke="black" stroke-width="4"/></g>
+</svg>

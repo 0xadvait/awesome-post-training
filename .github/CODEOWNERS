@@ -1,0 +1,13 @@
+# Default review owner
+* @0xadvait
+
+# Evidence, methodology, and governance require maintainer review
+/data/ @0xadvait
+/schemas/ @0xadvait
+/review/ @0xadvait
+/docs/methodology/ @0xadvait
+/docs/governance/ @0xadvait
+/CONTRIBUTING.md @0xadvait
+/.github/CODEOWNERS @0xadvait
+/.github/PULL_REQUEST_TEMPLATE.md @0xadvait
+/.github/ISSUE_TEMPLATE/ @0xadvait

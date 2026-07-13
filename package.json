@@ -1,0 +1,19 @@
+{
+  "name": "awesome-post-training",
+  "version": "2026.7.0",
+  "private": true,
+  "description": "Schema-first, evidence-backed data about LLM post-training.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate-data.mjs"
+  },
+  "license": "SEE LICENSE IN LICENSE-CODE",
+  "dependencies": {
+    "ajv": "8.17.1",
+    "yaml": "2.8.2"
+  }
+}

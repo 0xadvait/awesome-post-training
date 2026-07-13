@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-post-training.org/schemas/repository.schema.json",
+  "title": "Post-training repository document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_date", "taxonomy_version", "sources", "records"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "snapshot_date": { "type": "string", "format": "date" },
+    "taxonomy_version": { "const": "1.0.0" },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "https://awesome-post-training.org/schemas/source.schema.json" }
+    },
+    "records": {
+      "type": "array",
+      "items": { "$ref": "https://awesome-post-training.org/schemas/record.schema.json" }
+    }
+  }
+}
+

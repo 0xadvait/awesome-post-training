@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-post-training.org/schemas/reader-import.schema.json",
+  "title": "Read-only reader import review inbox",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "inbox_kind",
+    "generated_from_manifest_at",
+    "import_policy",
+    "provenance",
+    "counts",
+    "citation_candidates",
+    "arxiv_papers",
+    "research_leads"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "inbox_kind": { "const": "reader_import_review_inbox" },
+    "generated_from_manifest_at": { "type": "string", "minLength": 1 },
+    "import_policy": { "$ref": "#/$defs/importPolicy" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "counts": { "$ref": "#/$defs/counts" },
+    "citation_candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/citationCandidate" }
+    },
+    "arxiv_papers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/arxivPaper" }
+    },
+    "research_leads": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/researchLead" }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "url": { "type": "string", "pattern": "^https?://", "minLength": 9 },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_state", "publishable"],
+      "properties": {
+        "evidence_state": { "const": "unverified" },
+        "publishable": { "const": false }
+      }
+    },
+    "identifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arxiv": { "type": "string", "pattern": "^(?:[a-z-]+(?:\\.[a-z]{2})?/\\d{7}|\\d{4}\\.\\d{4,5})$" },
+        "arxiv_version": { "type": "string", "pattern": "^v[0-9]+$" },
+        "doi": { "type": "string", "pattern": "^10\\." },
+        "github": { "type": "string", "pattern": "^[^/]+/[^/]+$" }
+      }
+    },
+    "htmlLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "line", "column", "context"],
+      "properties": {
+        "file": { "type": "string", "pattern": "\\.html$" },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 1 },
+        "context": { "type": "string", "minLength": 1 }
+      }
+    },
+    "htmlOccurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["original_url", "original_version", "locator"],
+      "properties": {
+        "original_url": { "$ref": "#/$defs/url" },
+        "original_version": { "type": ["string", "null"] },
+        "locator": { "$ref": "#/$defs/htmlLocator" }
+      }
+    },
+    "citationCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "normalized_url", "original_urls", "normalized_identifiers", "review", "occurrences"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^reader-citation:[a-f0-9]{24}$" },
+        "normalized_url": { "$ref": "#/$defs/url" },
+        "original_urls": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/url" }
+        },
+        "normalized_identifiers": { "$ref": "#/$defs/identifiers" },
+        "review": { "$ref": "#/$defs/review" },
+        "occurrences": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/htmlOccurrence" }
+        }
+      }
+    },
+    "manifestLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "line", "context"],
+      "properties": {
+        "file": { "type": "string", "pattern": "\\.html$" },
+        "line": { "type": "integer", "minimum": 1 },
+        "context": { "type": "string", "minLength": 1 }
+      }
+    },
+    "manifestMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "valid_pdf", "bytes", "sha256", "local_path", "cited_in"],
+      "properties": {
+        "status": { "type": "string", "minLength": 1 },
+        "valid_pdf": { "const": true },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "local_path": { "type": "string", "pattern": "^papers/arxiv/.+\\.pdf$" },
+        "cited_in": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/manifestLocator" }
+        }
+      }
+    },
+    "pdfVerification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handling", "reader_path", "observed_bytes", "observed_sha256", "checksum_verified"],
+      "properties": {
+        "handling": { "const": "checksum_only_not_copied" },
+        "reader_path": { "type": "string", "pattern": "^papers/arxiv/.+\\.pdf$" },
+        "observed_bytes": { "type": "integer", "minimum": 1 },
+        "observed_sha256": { "$ref": "#/$defs/sha256" },
+        "checksum_verified": { "const": true }
+      }
+    },
+    "arxivPaper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "arxiv_id",
+        "original_arxiv_url",
+        "original_pdf_url",
+        "normalized_identifiers",
+        "title",
+        "authors",
+        "published",
+        "updated",
+        "manifest",
+        "pdf_verification",
+        "review",
+        "reader_occurrences"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^reader-arxiv:" },
+        "arxiv_id": { "type": "string", "minLength": 1 },
+        "original_arxiv_url": { "$ref": "#/$defs/url" },
+        "original_pdf_url": { "$ref": "#/$defs/url" },
+        "normalized_identifiers": { "$ref": "#/$defs/identifiers" },
+        "title": { "type": "string", "minLength": 1 },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "published": { "type": "string", "minLength": 1 },
+        "updated": { "type": "string", "minLength": 1 },
+        "manifest": { "$ref": "#/$defs/manifestMetadata" },
+        "pdf_verification": { "$ref": "#/$defs/pdfVerification" },
+        "review": { "$ref": "#/$defs/review" },
+        "reader_occurrences": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/htmlOccurrence" }
+        }
+      }
+    },
+    "researchLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "line_start", "line_end", "context"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^research/.+\\.md$" },
+        "line_start": { "type": "integer", "minimum": 1 },
+        "line_end": { "type": "integer", "minimum": 1 },
+        "context": { "type": "string", "minLength": 1 }
+      }
+    },
+    "bibliographicLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "line", "context"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^research/.+\\.md$" },
+        "line": { "type": "integer", "minimum": 1 },
+        "context": { "type": "string", "minLength": 1 }
+      }
+    },
+    "bibliographicSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["original_url", "normalized_url", "normalized_identifiers", "locator"],
+      "properties": {
+        "original_url": { "$ref": "#/$defs/url" },
+        "normalized_url": { "$ref": "#/$defs/url" },
+        "normalized_identifiers": { "$ref": "#/$defs/identifiers" },
+        "locator": { "$ref": "#/$defs/bibliographicLocator" }
+      }
+    },
+    "researchLead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "qualifications", "review", "locator", "bibliographic_sources"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^reader-lead:[a-f0-9]{24}$" },
+        "text": { "type": "string", "minLength": 1 },
+        "qualifications": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["confirmed", "reported", "rumor", "disputed", "unverified", "caveat", "flag", "spa_blocked", "thin_recipe", "unqualified_lead"]
+          }
+        },
+        "review": { "$ref": "#/$defs/review" },
+        "locator": { "$ref": "#/$defs/researchLocator" },
+        "bibliographic_sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/bibliographicSource" }
+        }
+      }
+    },
+    "inputFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "role", "bytes", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["reader_html", "research_note", "paper_manifest", "validated_pdf"] },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "sourceProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository_path", "head_commit", "worktree_dirty", "worktree_status", "input_selection", "reader_access"],
+      "properties": {
+        "repository_path": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
+        "head_commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "worktree_dirty": { "type": "boolean" },
+        "worktree_status": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "input_selection": { "const": "current filesystem contents" },
+        "reader_access": { "const": "read_only" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["importer", "importer_version", "source", "manifest", "input_files"],
+      "properties": {
+        "importer": { "const": "scripts/import-reader.mjs" },
+        "importer_version": { "const": "1.0.0" },
+        "source": { "$ref": "#/$defs/sourceProvenance" },
+        "manifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "generated_at", "source_files", "paper_count", "downloaded_count", "failures"],
+          "properties": {
+            "path": { "const": "papers/manifest.json" },
+            "generated_at": { "type": "string", "minLength": 1 },
+            "source_files": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "paper_count": { "type": "integer", "minimum": 1 },
+            "downloaded_count": { "type": "integer", "minimum": 1 },
+            "failures": { "type": "array", "maxItems": 0 }
+          }
+        },
+        "input_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/inputFile" }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["html_files", "external_citation_occurrences", "external_citation_candidates", "live_arxiv_ids", "manifest_papers", "validated_pdfs", "research_leads", "input_files"],
+      "properties": {
+        "html_files": { "type": "integer", "minimum": 1 },
+        "external_citation_occurrences": { "type": "integer", "minimum": 1 },
+        "external_citation_candidates": { "type": "integer", "minimum": 1 },
+        "live_arxiv_ids": { "type": "integer", "minimum": 1 },
+        "manifest_papers": { "type": "integer", "minimum": 1 },
+        "validated_pdfs": { "type": "integer", "minimum": 1 },
+        "research_leads": { "type": "integer", "minimum": 1 },
+        "input_files": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "importPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["destination", "canonical_acceptance", "evidence_state", "publishable", "network_access", "pdf_handling", "research_note_handling"],
+      "properties": {
+        "destination": { "const": "separate_review_inbox" },
+        "canonical_acceptance": { "const": "prohibited" },
+        "evidence_state": { "const": "unverified" },
+        "publishable": { "const": false },
+        "network_access": { "const": "disabled" },
+        "pdf_handling": { "const": "checksum_only_not_copied" },
+        "research_note_handling": { "const": "leads_only" }
+      }
+    }
+  }
+}

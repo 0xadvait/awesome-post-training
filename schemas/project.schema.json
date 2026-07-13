@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-post-training.org/schemas/project.schema.json",
+  "title": "Project metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "slug",
+    "snapshot_date",
+    "first_release",
+    "repository",
+    "licenses",
+    "evidence_states",
+    "reproducibility_tiers",
+    "disclosure_tiers"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "name": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "snapshot_date": { "$ref": "#/$defs/date" },
+    "first_release": { "type": "string", "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]+$" },
+    "repository": { "type": "string", "pattern": "^https://", "format": "uri" },
+    "licenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content", "code"],
+      "properties": {
+        "content": { "const": "CC-BY-4.0" },
+        "code": { "const": "Apache-2.0" }
+      }
+    },
+    "evidence_states": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/definition" }
+    },
+    "reproducibility_tiers": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/definition" }
+    },
+    "disclosure_tiers": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/definition" }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "format": "date" },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "definition"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "definition": { "type": "string", "minLength": 20 }
+      }
+    }
+  }
+}

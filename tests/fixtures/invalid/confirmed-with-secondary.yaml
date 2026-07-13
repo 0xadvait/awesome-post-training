@@ -1,0 +1,73 @@
+schema_version: 1.0.0
+snapshot_date: 2026-07-12
+taxonomy_version: 1.0.0
+sources:
+  - id: source:secondary-only
+    type: source
+    name: Secondary-only fixture source
+    source_kind: analysis
+    primary_for: []
+    dates: { published: 2026-06-01, updated: null }
+    summary: A secondary source that cannot confirm a primary evidence claim for this record.
+    url: https://example.org/secondary-only
+    last_verified: 2026-07-10
+records:
+  - id: method:invalid-confirmation
+    type: method
+    name: Invalid confirmation method
+    aliases: []
+    dates: { first_known: 2026-06-01, updated: null }
+    summary: This record is structurally valid but violates subject-relative primary confirmation.
+    primary_category: on-policy-learning
+    categories: [on-policy-learning]
+    last_verified: 2026-07-10
+    ingestion: { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: [model_generated]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: [ai_model]
+    verifier_types: [learned_model]
+    reward_granularity: [outcome]
+    optimization_units: [sequence]
+    environment: { setting: none, environment_ids: [] }
+    modalities: [text]
+    horizon: single_step
+    artifacts: []
+    disclosure:
+      tier: D1
+      rationale: Only a high-level fixture description is represented in this record.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:invalid-primary]
+    reproducibility:
+      tier: R1
+      rationale: Critical implementation details are intentionally absent from this fixture.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:invalid-primary]
+    failure_modes: []
+    claims:
+      - id: claim:invalid-primary
+        statement: This claim incorrectly presents secondary reporting as primary confirmation.
+        supports:
+          - /primary_category
+          - /categories
+          - /trajectory_provenance
+          - /learning/data_collection
+          - /learning/policy_relationship
+          - /feedback_sources
+          - /verifier_types
+          - /reward_granularity
+          - /optimization_units
+          - /environment/setting
+          - /environment/environment_ids
+          - /modalities
+          - /horizon
+          - /artifacts
+          - /disclosure/tier
+          - /reproducibility/tier
+        evidence_state: confirmed_primary
+        publishable: true
+        verification_date: 2026-07-10
+        qualification: This qualification cannot turn secondary reporting into primary confirmation.
+        citations:
+          - source_id: source:secondary-only
+            position: supports
+            locator: { type: html, heading: Method report, quote: The method is described by an external analyst. }

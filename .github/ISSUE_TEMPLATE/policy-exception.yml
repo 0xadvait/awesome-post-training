@@ -1,0 +1,47 @@
+name: Policy question or exception
+description: Request a documented interpretation or human escalation for governance policy.
+title: "Governance review: "
+labels: [governance]
+body:
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Escalation reason
+      options:
+        - Reviewer disagreement
+        - Reviewer conflict
+        - Three-cycle limit
+        - Integrity concern
+        - Legal, privacy, or security concern
+        - Identity or version ambiguity
+        - Policy exception
+    validations:
+      required: true
+  - type: input
+    id: decisions
+    attributes:
+      label: Related record and decision IDs
+      description: List the governed record and all issued decision IDs, or state that the question is policy-wide.
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: Facts and prior attempts
+      description: Describe the evidence, reviewer positions, revision cycles, and unresolved findings.
+    validations:
+      required: true
+  - type: textarea
+    id: action
+    attributes:
+      label: Requested human action
+      description: State the precise acceptance, rejection, interpretation, or policy change requested.
+    validations:
+      required: true
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: Conflict disclosure
+      description: State relevant relationships or state that no conflict is known.
+    validations:
+      required: true

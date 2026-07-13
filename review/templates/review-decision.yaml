@@ -1,0 +1,89 @@
+schema_version: 1.0.0
+decision_id: review:sample-record-cycle-1
+record_id: method:sample-review-record
+record_digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+record_last_verified: 2026-07-13
+reviewed_at: 2026-07-13
+cycle: 1
+outcome: revise
+supersedes_decision_id: null
+producer:
+  id: sample-producer
+  conflict_disclosure: No conflict is known.
+reviewers:
+  - id: sample-evidence-reviewer
+    role: evidence
+    conflict_status: none
+    conflict_disclosure: No conflict is known.
+    approved: false
+  - id: sample-methods-reviewer
+    role: methods
+    conflict_status: none
+    conflict_disclosure: No conflict is known.
+    approved: false
+search:
+  searched_at: 2026-07-13
+  coverage_start: 2025-01-01
+  coverage_end: 2026-07-13
+  sources: [arXiv, official project site]
+  queries:
+    - family: named_entity
+      database: arXiv
+      query: '"Sample Review Record"'
+      filters: Submitted between 2025-01-01 and 2026-07-13.
+      result_count: 1
+  results_before_deduplication: 1
+  results_after_deduplication: 1
+  candidate_disposition: include
+  inclusion_criteria_met: [post_training_scope, material_contribution, exact_public_evidence, resolvable_identity, taxonomy_fit, safe_to_publish]
+  exclusion_reasons: []
+  duplicate_check:
+    identifiers_checked: [arXiv:2607.00001]
+    titles_checked: true
+    result: unique
+    related_record_ids: []
+version:
+  work_identity: arXiv:2607.00001
+  version_reviewed: v1
+  latest_version_checked: true
+  identifiers: [arXiv:2607.00001v1]
+  relationship: new_work
+  notes: The first public version is the latest version on the review date.
+evidence:
+  exact_locator_check: fail
+  subject_primary_check: pass
+  conflicts_check: not_applicable
+  staleness_check: pass
+  events: []
+scores:
+  disclosure:
+    recorded: D2
+    assessed: D2
+    rationale: Two technical domains are described, while critical evaluation details remain absent.
+  reproducibility:
+    recorded: R1
+    assessed: R1
+    rationale: A high-level procedure is public, but executable artifacts are not available.
+checks:
+  schema_valid: true
+  scope_included: true
+  duplicate_resolved: true
+  field_support_complete: false
+  scores_justified: true
+  conflicts_handled: true
+  staleness_clear: true
+  disclosures_complete: true
+findings:
+  - id: finding:sample-exact-locator
+    severity: blocking
+    status: open
+    code: exact_locator
+    path: /claims/0/citations/0/locator
+    message: Replace the broad section reference with a page and exact paragraph locator.
+producer_response: []
+human_escalation:
+  required: false
+  reason_code: null
+  summary: null
+  owner: null
+  requested_action: null

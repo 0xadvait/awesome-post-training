@@ -1,0 +1,68 @@
+name: Evidence candidate
+description: Propose a source-backed record or material evidence update.
+title: "Evidence candidate: "
+labels: [evidence-candidate]
+body:
+  - type: markdown
+    attributes:
+      value: Read CONTRIBUTING.md and the search, evidence, and scoring methodology before submitting.
+  - type: dropdown
+    id: record_type
+    attributes:
+      label: Record type
+      options: [paper, method, model, organization, benchmark, framework, environment]
+    validations:
+      required: true
+  - type: input
+    id: identity
+    attributes:
+      label: Stable identity
+      description: Give the title or name plus a DOI, arXiv base ID, immutable repository URL, or official URL.
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: Material contribution
+      description: State which structured knowledge this candidate adds or changes.
+    validations:
+      required: true
+  - type: textarea
+    id: search
+    attributes:
+      label: Search and duplicate check
+      description: Give search date, databases, exact queries, filters, counts, identifiers checked, and related records considered.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary evidence and exact locators
+      description: List HTTPS sources and exact pages, sections, lines at immutable revisions, fragments with quotes, timestamps, or dataset keys.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version reviewed
+      description: Identify the arXiv, venue, artifact, or release version and whether it is the latest public version.
+    validations:
+      required: true
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: Conflict disclosure
+      description: State relevant authorship, employment, funding, financial, collaboration, or personal relationships. State that no conflict is known when none applies.
+    validations:
+      required: true
+  - type: checkboxes
+    id: attestations
+    attributes:
+      label: Attestations
+      options:
+        - label: The candidate concerns LLM post-training or a directly reusable component.
+          required: true
+        - label: At least one material claim has a public source with an exact locator.
+          required: true
+        - label: I searched existing records and disclosed likely duplicates or related work.
+          required: true

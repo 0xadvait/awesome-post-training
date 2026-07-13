@@ -1,0 +1,11 @@
+node_modules/
+.agent-logs/
+.codex-*.md
+.core-*.md
+coverage/
+*.log
+.DS_Store
+
+# Local-only review staging and execution notes
+imports/reader/inbox.json
+status.md

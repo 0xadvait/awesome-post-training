@@ -1,0 +1,391 @@
+schema_version: 1.0.0
+snapshot_date: 2026-07-12
+taxonomy_version: 1.0.0
+sources:
+  - id: source:primary-paper
+    type: source
+    name: Example primary technical report
+    source_kind: paper
+    primary_for:
+      - environment:example-lab
+      - method:example-optimization
+      - paper:example-import
+    dates: { published: 2026-06-01, updated: null }
+    summary: A primary technical report used only to exercise the hardened evidence contract.
+    url: https://example.org/primary-report.pdf
+    authors: [Example Research Group]
+    identifiers: { report: example-2026 }
+    last_verified: 2026-07-10
+  - id: source:secondary-analysis
+    type: source
+    name: Example secondary analysis
+    source_kind: analysis
+    primary_for: []
+    dates: { published: 2026-06-15, updated: null }
+    summary: A secondary analysis used to exercise secondary, inferred, and conflicting evidence.
+    url: https://example.org/secondary-analysis
+    last_verified: 2026-07-10
+  - id: source:official-docs
+    type: source
+    name: Example official documentation
+    source_kind: official_documentation
+    primary_for: [benchmark:example-evaluation]
+    dates: { published: 2026-06-05, updated: 2026-06-20 }
+    summary: First-party documentation checked for an intentionally absent benchmark disclosure.
+    url: https://example.org/docs/evaluation
+    last_verified: 2026-07-10
+  - id: source:official-repository
+    type: source
+    name: Example official source repository
+    source_kind: official_repository
+    primary_for: [framework:example-runner]
+    dates: { published: 2026-06-02, updated: 2026-06-22 }
+    summary: An official source repository with immutable line-addressed fixture evidence.
+    url: https://example.org/repository
+    last_verified: 2026-07-10
+records:
+  - id: environment:example-lab
+    type: environment
+    name: Example interactive lab
+    aliases: []
+    dates: &record_dates { first_known: 2026-06-01, updated: null }
+    summary: A deterministic interactive environment used to validate references and evidence coverage.
+    primary_category: agentic-interactive-learning
+    categories: [agentic-interactive-learning]
+    last_verified: 2026-07-10
+    ingestion: &curated { mode: curated, verification_status: confirmed_primary }
+    trajectory_provenance: &not_applicable [not_applicable]
+    learning: { data_collection: not_applicable, policy_relationship: not_applicable }
+    feedback_sources: *not_applicable
+    verifier_types: *not_applicable
+    reward_granularity: *not_applicable
+    optimization_units: *not_applicable
+    environment: &no_environment { setting: none, environment_ids: [] }
+    modalities: [text]
+    horizon: not_applicable
+    artifacts: []
+    disclosure:
+      tier: D3
+      rationale: Most fixture design details are represented directly in the checked primary report.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:environment-contract]
+    reproducibility:
+      tier: R3
+      rationale: The fixture provides enough detail for a serious independent validation attempt.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:environment-contract]
+    failure_modes: []
+    claims:
+      - id: claim:environment-contract
+        statement: The example lab exposes the structured fields represented by this environment record.
+        supports: &all_supports
+          - /primary_category
+          - /categories
+          - /trajectory_provenance
+          - /learning/data_collection
+          - /learning/policy_relationship
+          - /feedback_sources
+          - /verifier_types
+          - /reward_granularity
+          - /optimization_units
+          - /environment/setting
+          - /environment/environment_ids
+          - /modalities
+          - /horizon
+          - /artifacts
+          - /disclosure/tier
+          - /reproducibility/tier
+        evidence_state: confirmed_primary
+        publishable: true
+        verification_date: 2026-07-10
+        qualification: This synthetic primary citation supports only the fixture contract fields.
+        citations:
+          - source_id: source:primary-paper
+            position: supports
+            locator: { type: pdf, page: 2, section: Environment specification }
+  - id: method:example-optimization
+    type: method
+    name: Example optimization method
+    aliases: [Example optimizer]
+    dates: *record_dates
+    summary: A fixture method that exercises online collection and an on-policy relationship independently.
+    primary_category: on-policy-learning
+    categories: [on-policy-learning, rewards-verifiers-credit-assignment]
+    last_verified: 2026-07-10
+    ingestion: *curated
+    trajectory_provenance: [model_generated, environment_interaction]
+    learning: { data_collection: online, policy_relationship: on_policy }
+    feedback_sources: [environment, programmatic_rule]
+    verifier_types: [execution_based]
+    reward_granularity: [trajectory]
+    optimization_units: [group]
+    environment: { setting: interactive, environment_ids: [environment:example-lab] }
+    modalities: [text]
+    horizon: multi_step
+    artifacts: []
+    disclosure:
+      tier: D3
+      rationale: The checked report describes most design and evaluation details for this method.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:method-contract]
+    reproducibility:
+      tier: R3
+      rationale: The checked report provides enough detail for a serious independent reproduction attempt.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:method-contract]
+    failure_modes:
+      - id: failure:example-reward-hacking
+        name: Example reward hacking
+        description: The policy can satisfy the fixture verifier without satisfying the intended task.
+        evidence_claim_ids: [claim:method-conflict]
+    claims:
+      - id: claim:method-contract
+        statement: The method record captures online and on-policy learning as two independent dimensions.
+        supports: *all_supports
+        evidence_state: confirmed_primary
+        publishable: true
+        verification_date: 2026-07-10
+        qualification: The primary report directly states the synthetic method configuration represented here.
+        citations:
+          - source_id: source:primary-paper
+            position: supports
+            locator: { type: pdf, page: 4, paragraph: paragraph 2 }
+      - id: claim:method-conflict
+        statement: The primary report and secondary analysis disagree about the severity of reward hacking.
+        supports: [/failure_modes/0]
+        evidence_state: conflicting
+        publishable: true
+        verification_date: 2026-07-10
+        qualification: The two sources report materially different positions on the observed failure severity.
+        citations:
+          - source_id: source:primary-paper
+            position: supports
+            locator: { type: pdf, page: 8, table: Table 2 reward-ablation row }
+          - source_id: source:secondary-analysis
+            position: contradicts
+            locator: { type: html, heading: Reward analysis, quote: The reported failure is severe in repeated trials. }
+    related_records: [environment:example-lab]
+  - id: paper:example-import
+    type: paper
+    name: Example imported paper
+    aliases: []
+    dates: *record_dates
+    summary: An imported bibliographic candidate that remains explicitly unverified and nonpublishable.
+    primary_category: data-trajectory-construction
+    categories: [data-trajectory-construction]
+    last_verified: 2026-07-10
+    ingestion: { mode: imported, verification_status: unverified, imported_from: reader bibliography }
+    trajectory_provenance: [unverified]
+    learning: { data_collection: unverified, policy_relationship: unverified }
+    feedback_sources: [unverified]
+    verifier_types: [unverified]
+    reward_granularity: [unverified]
+    optimization_units: [unverified]
+    environment: { setting: unverified, environment_ids: [] }
+    modalities: [unverified]
+    horizon: unverified
+    artifacts: []
+    disclosure:
+      tier: D0
+      rationale: The imported candidate has not yet been checked for technical disclosure details.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:paper-imported]
+    reproducibility:
+      tier: R0
+      rationale: The imported candidate has not yet been checked for reproducibility artifacts.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:paper-imported]
+    failure_modes: []
+    claims:
+      - id: claim:paper-imported
+        statement: The candidate may describe a technique for constructing post-training trajectories.
+        supports: [/disclosure/tier, /reproducibility/tier]
+        evidence_state: unverified
+        publishable: false
+        verification_date: 2026-07-10
+        qualification: This bibliographic claim is provisional pending a complete evidence-policy review.
+        citations:
+          - source_id: source:primary-paper
+            position: context
+            locator: { type: pdf, page: 1, section: Abstract }
+  - id: model:example-model
+    type: model
+    name: Example model
+    aliases: []
+    dates: *record_dates
+    summary: A synthetic model record exercising online collection with an off-policy relationship.
+    primary_category: consolidation-capability-preservation
+    categories: [consolidation-capability-preservation]
+    last_verified: 2026-07-10
+    ingestion: { mode: curated, verification_status: reported_secondary }
+    trajectory_provenance: [curated_existing_data]
+    learning: { data_collection: online, policy_relationship: off_policy }
+    feedback_sources: [ai_model]
+    verifier_types: [learned_model]
+    reward_granularity: [outcome]
+    optimization_units: [sequence]
+    environment: *no_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts: []
+    disclosure:
+      tier: D2
+      rationale: The secondary report describes material design details while leaving important omissions.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:model-secondary]
+    reproducibility:
+      tier: R1
+      rationale: The secondary report describes a high-level procedure without critical implementation details.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:model-secondary]
+    failure_modes: []
+    claims:
+      - id: claim:model-secondary
+        statement: Secondary reporting describes the complete set of structured model fields recorded here.
+        supports: *all_supports
+        evidence_state: reported_secondary
+        publishable: true
+        verification_date: 2026-07-10
+        qualification: The claim is publishable as attributed secondary reporting, not primary confirmation.
+        citations:
+          - source_id: source:secondary-analysis
+            position: supports
+            locator: { type: html, fragment: "#model-recipe", quote: The model uses a fixed external training corpus. }
+  - id: organization:example-research
+    type: organization
+    name: Example Research
+    aliases: [Example Research Group]
+    dates: *record_dates
+    summary: A synthetic organization record exercising offline collection with an on-policy relationship.
+    primary_category: systems-infrastructure
+    categories: [systems-infrastructure]
+    last_verified: 2026-07-10
+    ingestion: { mode: curated, verification_status: inferred }
+    trajectory_provenance: [human_demonstration]
+    learning: { data_collection: offline, policy_relationship: on_policy }
+    feedback_sources: [human]
+    verifier_types: [human_judgment]
+    reward_granularity: [turn]
+    optimization_units: [sequence]
+    environment: *no_environment
+    modalities: [text]
+    horizon: variable
+    artifacts: []
+    disclosure:
+      tier: D2
+      rationale: The cited analysis permits a qualified assessment with material remaining omissions.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:organization-inference]
+    reproducibility:
+      tier: R1
+      rationale: The cited analysis supports only a high-level understanding of the described procedure.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:organization-inference]
+    failure_modes: []
+    claims:
+      - id: claim:organization-inference
+        statement: The analysis suggests the structured organization fields represented in this fixture.
+        supports: *all_supports
+        evidence_state: inferred
+        publishable: true
+        verification_date: 2026-07-10
+        qualification: We infer these fields because the cited analysis describes the associated procedure indirectly.
+        citations:
+          - source_id: source:secondary-analysis
+            position: supports
+            locator: { type: html, heading: Organization profile, quote: The research group follows the described training procedure. }
+  - id: benchmark:example-evaluation
+    type: benchmark
+    name: Example evaluation
+    aliases: []
+    dates: *record_dates
+    summary: A synthetic benchmark exercising offline collection and an off-policy relationship.
+    primary_category: safety-reliability
+    categories: [safety-reliability]
+    last_verified: 2026-07-10
+    ingestion: { mode: curated, verification_status: not_disclosed }
+    trajectory_provenance: [not_disclosed]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: [not_disclosed]
+    verifier_types: [not_disclosed]
+    reward_granularity: [not_disclosed]
+    optimization_units: [not_disclosed]
+    environment: { setting: not_disclosed, environment_ids: [] }
+    modalities: [not_disclosed]
+    horizon: not_disclosed
+    artifacts: []
+    disclosure:
+      tier: D0
+      rationale: Checked official documentation does not disclose the evidence-sensitive benchmark details.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:benchmark-not-disclosed]
+    reproducibility:
+      tier: R0
+      rationale: Checked official documentation does not provide artifacts sufficient for reproduction.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:benchmark-not-disclosed]
+    failure_modes: []
+    claims:
+      - id: claim:benchmark-not-disclosed
+        statement: The official benchmark documentation omits the evidence-sensitive structured details.
+        supports: *all_supports
+        evidence_state: not_disclosed
+        publishable: true
+        verification_date: 2026-07-10
+        qualification: We checked the complete official documentation and the relevant details were absent.
+        citations:
+          - source_id: source:official-docs
+            position: context
+            locator: { type: html, heading: Evaluation overview, quote: Results are presented without implementation details. }
+  - id: framework:example-runner
+    type: framework
+    name: Example runner
+    aliases: []
+    dates: *record_dates
+    summary: A synthetic framework record exercising the consistently spelled hybrid learning values.
+    primary_category: systems-infrastructure
+    categories: [systems-infrastructure]
+    last_verified: 2026-07-10
+    ingestion: *curated
+    trajectory_provenance: [model_generated]
+    learning: { data_collection: hybrid, policy_relationship: hybrid }
+    feedback_sources: [programmatic_rule]
+    verifier_types: [execution_based]
+    reward_granularity: [hybrid]
+    optimization_units: [hybrid]
+    environment: *no_environment
+    modalities: [text, code]
+    horizon: variable
+    artifacts:
+      - id: artifact:example-framework-code
+        kind: code
+        availability: available
+        url: https://example.org/repository/tree/4f3c2b1
+        immutable_version: 4f3c2b1a99
+        license_status: open
+        license: Apache-2.0
+        last_verified: 2026-07-10
+        supporting_claim_ids: [claim:framework-contract]
+    disclosure:
+      tier: D3
+      rationale: The immutable source repository describes most material framework design details.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:framework-contract]
+    reproducibility:
+      tier: R3
+      rationale: Versioned code supports a serious reproduction attempt but not complete end-to-end R4.
+      assessment_date: 2026-07-10
+      supporting_claim_ids: [claim:framework-contract]
+    failure_modes: []
+    claims:
+      - id: claim:framework-contract
+        statement: The immutable repository supports the structured framework fields and code artifact.
+        supports: *all_supports
+        evidence_state: confirmed_primary
+        publishable: true
+        verification_date: 2026-07-10
+        qualification: The repository citation identifies an immutable revision, path, and exact line range.
+        citations:
+          - source_id: source:official-repository
+            position: supports
+            locator: { type: repository, revision: 4f3c2b1a99, path: src/runner.js, line_start: 10, line_end: 42 }

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-labelledby="title desc" data-max-readme-width="400">
+  <title id="title">Negative clipping</title><desc id="desc">A rectangle extends beyond the viewBox.</desc>
+  <g data-semantic-id="outside" role="group" aria-label="Outside rectangle"><rect x="350" y="80" width="100" height="80"/><g class="audit-text" data-audit-id="label"><text x="100" y="100">Label</text></g></g>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "id": "positive",
+  "title": "Positive collision fixture",
+  "figure_status": "schematic",
+  "snapshot_date": "2026-07-12",
+  "width": 600,
+  "height": 360,
+  "max_readme_width": 600,
+  "accessibility": {
+    "alt_text": "Two separated labelled boxes connected by an arrow whose route does not touch either label.",
+    "long_description": "This positive visual-audit fixture contains two well-separated semantic boxes. A horizontal connector runs only between their boundaries, leaving the rendered labels untouched. It is expected to pass every structural and raster collision check."
+  },
+  "boxes": [
+    { "id": "left", "label": "Left stage", "x": 40, "y": 150, "width": 180, "height": 80, "status": "schematic", "source_claim_ids": [] },
+    { "id": "right", "label": "Right stage", "x": 380, "y": 150, "width": 180, "height": 80, "status": "schematic", "source_claim_ids": [] }
+  ],
+  "edges": [
+    { "id": "left-right", "from": "left", "to": "right", "source_claim_ids": [] }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-post-training.org/schemas/source.schema.json",
+  "title": "Evidence source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "name",
+    "source_kind",
+    "primary_for",
+    "dates",
+    "summary",
+    "url",
+    "last_verified"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^source:[a-z0-9]+(?:[._-][a-z0-9]+)*$" },
+    "type": { "const": "source" },
+    "name": { "type": "string", "minLength": 1 },
+    "source_kind": {
+      "enum": [
+        "paper",
+        "official_documentation",
+        "official_repository",
+        "official_announcement",
+        "dataset",
+        "model_card",
+        "benchmark_report",
+        "regulatory_filing",
+        "media",
+        "journalism",
+        "analysis",
+        "other"
+      ]
+    },
+    "primary_for": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/recordId" }
+    },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["published"],
+      "properties": {
+        "published": { "type": ["string", "null"], "format": "date" },
+        "updated": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "summary": { "type": "string", "minLength": 20 },
+    "url": { "type": "string", "pattern": "^https://", "format": "uri" },
+    "authors": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "identifiers": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_-]*$" }
+    },
+    "last_verified": { "type": "string", "format": "date" }
+  },
+  "$defs": {
+    "recordId": {
+      "type": "string",
+      "pattern": "^(paper|method|model|organization|benchmark|framework|environment):[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    }
+  }
+}

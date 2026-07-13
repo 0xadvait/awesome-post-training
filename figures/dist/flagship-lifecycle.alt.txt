@@ -1,0 +1,1 @@
+A six-stage schematic of LLM post-training: construct data and trajectories, collect feedback, produce rewards and verification, optimize the policy, evaluate behavior, and deploy with monitoring. Arrows connect the stages in order, and an observation loop returns from deployment to data construction.

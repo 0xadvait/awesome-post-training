@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-post-training.org/schemas/record.schema.json",
+  "title": "Post-training knowledge record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "name",
+    "aliases",
+    "dates",
+    "summary",
+    "primary_category",
+    "categories",
+    "last_verified",
+    "ingestion",
+    "trajectory_provenance",
+    "learning",
+    "feedback_sources",
+    "verifier_types",
+    "reward_granularity",
+    "optimization_units",
+    "environment",
+    "modalities",
+    "horizon",
+    "artifacts",
+    "disclosure",
+    "reproducibility",
+    "failure_modes",
+    "claims"
+  ],
+  "properties": {
+    "id": { "$ref": "#/$defs/recordId" },
+    "type": { "$ref": "#/$defs/recordType" },
+    "name": { "type": "string", "minLength": 1 },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first_known"],
+      "properties": {
+        "first_known": { "type": ["string", "null"], "format": "date" },
+        "updated": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "summary": { "type": "string", "minLength": 40 },
+    "primary_category": { "$ref": "#/$defs/categoryId" },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/categoryId" }
+    },
+    "last_verified": { "$ref": "#/$defs/date" },
+    "ingestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "verification_status"],
+      "properties": {
+        "mode": { "enum": ["curated", "imported"] },
+        "verification_status": { "$ref": "#/$defs/evidenceState" },
+        "imported_from": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "imported" } }, "required": ["mode"] },
+          "then": {
+            "required": ["imported_from"],
+            "properties": {
+              "verification_status": { "const": "unverified" },
+              "imported_from": { "type": "string", "minLength": 1 }
+            }
+          },
+          "else": {
+            "properties": {
+              "verification_status": {
+                "enum": ["confirmed_primary", "reported_secondary", "inferred", "conflicting", "not_disclosed"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "trajectory_provenance": { "$ref": "#/$defs/trajectoryProvenance" },
+    "learning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data_collection", "policy_relationship"],
+      "properties": {
+        "data_collection": { "enum": ["online", "offline", "hybrid", "not_disclosed", "not_applicable", "unverified"] },
+        "policy_relationship": { "enum": ["on_policy", "off_policy", "hybrid", "not_disclosed", "not_applicable", "unverified"] }
+      }
+    },
+    "feedback_sources": {
+      "type": "array",
+      "$ref": "#/$defs/sentinelArray",
+      "items": {
+        "enum": ["human", "ai_model", "environment", "tool", "programmatic_rule", "learned_reward_model", "self_feedback", "none", "not_disclosed", "not_applicable", "unverified"]
+      }
+    },
+    "verifier_types": {
+      "type": "array",
+      "$ref": "#/$defs/sentinelArray",
+      "items": {
+        "enum": ["human_judgment", "learned_model", "rule_based", "execution_based", "formal", "environment_signal", "self_verification", "none", "not_disclosed", "not_applicable", "unverified"]
+      }
+    },
+    "reward_granularity": {
+      "type": "array",
+      "$ref": "#/$defs/sentinelArray",
+      "items": { "enum": ["token", "span", "step", "turn", "trajectory", "outcome", "hybrid", "not_disclosed", "not_applicable", "unverified"] }
+    },
+    "optimization_units": {
+      "type": "array",
+      "$ref": "#/$defs/sentinelArray",
+      "items": { "enum": ["token", "sequence", "preference_pair", "group", "step", "turn", "trajectory", "episode", "parameter", "hybrid", "not_disclosed", "not_applicable", "unverified"] }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["setting", "environment_ids"],
+      "properties": {
+        "setting": { "enum": ["none", "static", "simulated", "interactive", "real_world", "hybrid", "not_disclosed", "not_applicable", "unverified"] },
+        "environment_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^environment:[a-z0-9]+(?:[._-][a-z0-9]+)*$" }
+        }
+      }
+    },
+    "modalities": {
+      "type": "array",
+      "$ref": "#/$defs/sentinelArray",
+      "items": { "enum": ["text", "code", "image", "audio", "video", "sensor", "action", "multimodal", "not_disclosed", "not_applicable", "unverified"] }
+    },
+    "horizon": { "enum": ["single_step", "multi_step", "long_horizon", "continual", "variable", "not_disclosed", "not_applicable", "unverified"] },
+    "artifacts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "disclosure": { "$ref": "#/$defs/disclosure" },
+    "reproducibility": { "$ref": "#/$defs/reproducibility" },
+    "failure_modes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/failureMode" }
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "related_records": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/recordId" }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "paper" } }, "required": ["type"] }, "then": { "properties": { "id": { "type": "string", "pattern": "^paper:" } } } },
+    { "if": { "properties": { "type": { "const": "method" } }, "required": ["type"] }, "then": { "properties": { "id": { "type": "string", "pattern": "^method:" } } } },
+    { "if": { "properties": { "type": { "const": "model" } }, "required": ["type"] }, "then": { "properties": { "id": { "type": "string", "pattern": "^model:" } } } },
+    { "if": { "properties": { "type": { "const": "organization" } }, "required": ["type"] }, "then": { "properties": { "id": { "type": "string", "pattern": "^organization:" } } } },
+    { "if": { "properties": { "type": { "const": "benchmark" } }, "required": ["type"] }, "then": { "properties": { "id": { "type": "string", "pattern": "^benchmark:" } } } },
+    { "if": { "properties": { "type": { "const": "framework" } }, "required": ["type"] }, "then": { "properties": { "id": { "type": "string", "pattern": "^framework:" } } } },
+    { "if": { "properties": { "type": { "const": "environment" } }, "required": ["type"] }, "then": { "properties": { "id": { "type": "string", "pattern": "^environment:" } } } }
+  ],
+  "$defs": {
+    "date": { "type": "string", "format": "date" },
+    "recordType": { "enum": ["paper", "method", "model", "organization", "benchmark", "framework", "environment"] },
+    "recordId": { "type": "string", "pattern": "^(paper|method|model|organization|benchmark|framework|environment):[a-z0-9]+(?:[._-][a-z0-9]+)*$" },
+    "categoryId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "claimId": { "type": "string", "pattern": "^claim:[a-z0-9]+(?:[._-][a-z0-9]+)*$" },
+    "evidenceState": { "enum": ["confirmed_primary", "reported_secondary", "inferred", "conflicting", "not_disclosed", "unverified"] },
+    "sentinelArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "trajectoryProvenance": {
+      "type": "array",
+      "$ref": "#/$defs/sentinelArray",
+      "items": { "enum": ["human_demonstration", "human_preference", "model_generated", "synthetic_programmatic", "environment_interaction", "real_world_observation", "curated_existing_data", "not_disclosed", "not_applicable", "unverified"] }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "availability", "url", "immutable_version", "license_status", "license", "last_verified", "supporting_claim_ids"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^artifact:[a-z0-9]+(?:[._-][a-z0-9]+)*$" },
+        "kind": { "enum": ["code", "data", "weights", "configuration", "environment", "evaluation", "documentation"] },
+        "availability": { "enum": ["available", "restricted", "commercial", "announced", "unavailable", "not_disclosed", "unverified"] },
+        "url": { "type": ["string", "null"], "pattern": "^https://", "format": "uri" },
+        "immutable_version": { "type": ["string", "null"], "minLength": 1 },
+        "license_status": { "enum": ["open", "restricted", "proprietary", "unknown", "not_applicable", "unverified"] },
+        "license": { "type": ["string", "null"], "minLength": 1 },
+        "last_verified": { "$ref": "#/$defs/date" },
+        "supporting_claim_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/claimId" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "availability": { "enum": ["available", "restricted", "commercial", "announced"] } }, "required": ["availability"] },
+          "then": { "properties": { "url": { "type": "string", "pattern": "^https://", "format": "uri" } } }
+        },
+        {
+          "if": { "properties": { "availability": { "enum": ["unavailable", "not_disclosed", "unverified"] } }, "required": ["availability"] },
+          "then": { "properties": { "url": { "type": "null" } } }
+        }
+      ]
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "rationale", "assessment_date", "supporting_claim_ids"],
+      "properties": {
+        "tier": { "enum": ["D0", "D1", "D2", "D3", "D4"] },
+        "rationale": { "type": "string", "minLength": 20 },
+        "assessment_date": { "$ref": "#/$defs/date" },
+        "supporting_claim_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/claimId" }
+        }
+      }
+    },
+    "reproducibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tier", "rationale", "assessment_date", "supporting_claim_ids"],
+      "properties": {
+        "tier": { "enum": ["R0", "R1", "R2", "R3", "R4"] },
+        "rationale": { "type": "string", "minLength": 20 },
+        "assessment_date": { "$ref": "#/$defs/date" },
+        "supporting_claim_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/claimId" }
+        }
+      }
+    },
+    "failureMode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "evidence_claim_ids"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^failure:[a-z0-9]+(?:[._-][a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 3 },
+        "description": { "type": "string", "minLength": 20 },
+        "evidence_claim_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/claimId" }
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "supports", "evidence_state", "publishable", "verification_date", "qualification", "citations"],
+      "properties": {
+        "id": { "$ref": "#/$defs/claimId" },
+        "statement": { "type": "string", "minLength": 20 },
+        "supports": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^(?:/(?:[^~/]|~0|~1)*)+$" }
+        },
+        "evidence_state": { "$ref": "#/$defs/evidenceState" },
+        "publishable": { "type": "boolean" },
+        "verification_date": { "$ref": "#/$defs/date" },
+        "qualification": { "type": "string", "minLength": 20 },
+        "citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/citation" }
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "position", "locator"],
+      "properties": {
+        "source_id": { "type": "string", "pattern": "^source:[a-z0-9]+(?:[._-][a-z0-9]+)*$" },
+        "position": { "enum": ["supports", "contradicts", "context"] },
+        "locator": { "$ref": "#/$defs/locator" }
+      }
+    },
+    "locator": {
+      "oneOf": [
+        { "$ref": "#/$defs/pdfLocator" },
+        { "$ref": "#/$defs/repositoryLocator" },
+        { "$ref": "#/$defs/htmlLocator" },
+        { "$ref": "#/$defs/mediaLocator" },
+        { "$ref": "#/$defs/datasetLocator" }
+      ]
+    },
+    "pdfLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "page"],
+      "properties": {
+        "type": { "const": "pdf" },
+        "page": { "type": "integer", "minimum": 1 },
+        "section": { "type": "string", "minLength": 1 },
+        "figure": { "type": "string", "minLength": 1 },
+        "table": { "type": "string", "minLength": 1 },
+        "equation": { "type": "string", "minLength": 1 },
+        "paragraph": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 8 }
+      },
+      "anyOf": [
+        { "required": ["section"] },
+        { "required": ["figure"] },
+        { "required": ["table"] },
+        { "required": ["equation"] },
+        { "required": ["paragraph"] },
+        { "required": ["quote"] }
+      ]
+    },
+    "repositoryLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "revision", "path", "line_start", "line_end"],
+      "properties": {
+        "type": { "const": "repository" },
+        "revision": { "type": "string", "minLength": 7 },
+        "path": { "type": "string", "minLength": 1 },
+        "line_start": { "type": "integer", "minimum": 1 },
+        "line_end": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "htmlLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "quote"],
+      "properties": {
+        "type": { "const": "html" },
+        "heading": { "type": "string", "minLength": 1 },
+        "fragment": { "type": "string", "pattern": "^#[A-Za-z0-9._~!$&'()*+,;=:@/?%-]+$" },
+        "quote": { "type": "string", "minLength": 8 }
+      },
+      "anyOf": [{ "required": ["heading"] }, { "required": ["fragment"] }]
+    },
+    "mediaLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "timestamp_start"],
+      "properties": {
+        "type": { "const": "media" },
+        "timestamp_start": { "type": "string", "pattern": "^(?:[0-9]+:)?[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,3})?$" },
+        "timestamp_end": { "type": "string", "pattern": "^(?:[0-9]+:)?[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,3})?$" },
+        "quote": { "type": "string", "minLength": 8 }
+      }
+    },
+    "datasetLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "version", "key"],
+      "properties": {
+        "type": { "const": "dataset" },
+        "version": { "type": "string", "minLength": 1 },
+        "key": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

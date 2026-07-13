@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-labelledby="title desc" data-max-readme-width="400">
+  <title id="title">Negative text overlap</title><desc id="desc">Two text labels overlap.</desc>
+  <g data-semantic-id="one" role="group" aria-label="First"><g class="audit-text" data-audit-id="one"><text x="100" y="120" font-size="32">OVERLAP</text></g></g>
+  <g data-semantic-id="two" role="group" aria-label="Second"><g class="audit-text" data-audit-id="two"><text x="100" y="120" font-size="32">OVERLAP</text></g></g>
+</svg>

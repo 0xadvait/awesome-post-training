@@ -1,0 +1,13 @@
+id: method:governance-fixture
+type: method
+last_verified: 2026-07-13
+ingestion:
+  mode: curated
+  verification_status: confirmed_primary
+claims:
+  - id: claim:governance-fixture
+    publishable: true
+disclosure:
+  tier: D2
+reproducibility:
+  tier: R1

@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-07-12T00:00:00.000Z",
+  "sourceFiles": [
+    "chapter-01.html",
+    "index.html"
+  ],
+  "paperCount": 2,
+  "downloadedCount": 2,
+  "failures": [],
+  "papers": [
+    {
+      "id": "2401.00001",
+      "title": "Fixture Paper One",
+      "authors": ["Ada Example"],
+      "published": "2024-01-01T00:00:00Z",
+      "updated": "2024-01-02T00:00:00Z",
+      "arxivUrl": "https://arxiv.org/abs/2401.00001",
+      "pdfUrl": "https://arxiv.org/pdf/2401.00001",
+      "localPath": "papers/arxiv/2401.00001.pdf",
+      "validPdf": true,
+      "bytes": 27,
+      "sha256": "ac3d1656476c67a40e75f0a4c8338fa0dc645ec1940bf9a4c7100a572a01377b",
+      "status": "cached",
+      "citedIn": [
+        {
+          "file": "index.html",
+          "line": 4,
+          "context": "Versioned paper citation"
+        }
+      ]
+    },
+    {
+      "id": "2401.00002",
+      "title": "Fixture Paper Two",
+      "authors": ["Grace Example"],
+      "published": "2024-02-01T00:00:00Z",
+      "updated": "2024-02-01T00:00:00Z",
+      "arxivUrl": "https://arxiv.org/abs/2401.00002",
+      "pdfUrl": "https://arxiv.org/pdf/2401.00002",
+      "localPath": "papers/arxiv/2401.00002.pdf",
+      "validPdf": true,
+      "bytes": 27,
+      "sha256": "ecb3d84bc4c7bc2e43665da1954b34d73ed77a71a0d274df1e860ce2f047109b",
+      "status": "cached",
+      "citedIn": [
+        {
+          "file": "chapter-01.html",
+          "line": 5,
+          "context": "Second paper citation"
+        }
+      ]
+    }
+  ]
+}
