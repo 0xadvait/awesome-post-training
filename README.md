@@ -8,6 +8,18 @@ A schema-first, evidence-backed resource map of modern LLM post-training methods
 
 This is the structured resources repository. It contains evidence records, review governance, deterministic generated references, figures, and the survey source. It is separate from the visual **Post-Training: a visual field guide to RL for language models** reader. The reader will be linked here only after its production deployment is verified.
 
+## Visual maps
+
+[![A calendar timeline of post-training releases from 2017 to 2026](figures/reader/decade-of-post-training-2017-2026.png)](figures/reader/decade-of-post-training-2017-2026.png)
+
+*A decade of post-training. Circles are dated releases; diamonds are disclosed aggregate era markers with illustrative horizontal positions.*
+
+[![A conceptual triangle mapping post-training methods to data, reward signal, and compute](figures/reader/three-currencies-of-post-training.png)](figures/reader/three-currencies-of-post-training.png)
+
+*The three currencies of post-training. This is a conceptual map, not a quantitative plot.*
+
+See the [reader visual maps collection](figures/reader/README.md) for long-form descriptions, provenance, dimensions, and checksums.
+
 The release corpus will include:
 
 - at least 60 deeply coded primary-source works across the ten-category taxonomy;
