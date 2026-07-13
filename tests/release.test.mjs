@@ -87,6 +87,9 @@ test("workflow YAML parses and all actions use full commit pins", async () => {
 test("workflows cover every requested gate", async () => {
   const validate = await readFile(path.join(repositoryRoot, ".github/workflows/validate.yml"), "utf8");
   for (const command of ["npm ci", "npm test", "npm run validate", "check-generated.mjs", "render-figures.mjs --check", "visual-audit-figures.mjs", "check-content.mjs", "latexmk"]) assert.match(validate, new RegExp(command.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  const figureToolsStep = validate.indexOf("- name: Install figure audit tools");
+  const unitTestsStep = validate.indexOf("- name: Unit and integration tests");
+  assert.ok(figureToolsStep >= 0 && figureToolsStep < unitTestsStep, "figure converters must be installed before tests use them");
   const weekly = await readFile(path.join(repositoryRoot, ".github/workflows/weekly-audit.yml"), "utf8");
   for (const value of ["arXiv", "DOI", "official URLs", "weekly-network-audit", "gh issue"]) assert.ok(weekly.includes(value));
   const release = await readFile(path.join(repositoryRoot, ".github/workflows/release.yml"), "utf8");
