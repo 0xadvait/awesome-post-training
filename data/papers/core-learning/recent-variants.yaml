@@ -383,3 +383,165 @@ records:
             position: supports
             locator: { type: pdf, page: 7, section: "3.4 Overlong Reward Shaping", figure: "Figure 5" }
     related_records: [paper:ppo, paper:deepseekmath]
+
+  - id: paper:longmab-po
+    type: paper
+    name: "Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization"
+    aliases: [LongMab-PO, LongMab]
+    dates: { first_known: 2025-08-19, updated: 2026-04-09 }
+    summary: LongMab-PO treats long-context chunks as multi-armed bandit arms with UCB-guided rollouts to sample informative chunks and generate diverse responses for offline long-context DPO training (ACL 2026 Main, Oral).
+    primary_category: off-policy-learning
+    categories: [data-trajectory-construction, off-policy-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [model_generated]
+    learning: { data_collection: offline, policy_relationship: off_policy }
+    feedback_sources: [programmatic_rule]
+    verifier_types: [rule_based]
+    reward_granularity: [outcome]
+    optimization_units: [preference_pair]
+    environment: *static_environment
+    modalities: [text]
+    horizon: single_step
+    artifacts:
+      - id: artifact:longmab-po-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2508.13993v2
+        immutable_version: arXiv:2508.13993v2
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:longmab-po-recipe]
+      - id: artifact:longmab-po-code
+        kind: code
+        availability: announced
+        url: https://github.com/NEUIR/LongMab-PO
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:longmab-po-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper details the UCB-guided bandit chunk sampling algorithm, reward scoring, DPO objective, benchmark setup, ablations, prompt templates, and study limitations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:longmab-po-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Detailed algorithms, prompt templates, and an announced official code repository support replication, while immutable repository revisions are not pinned in this record.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:longmab-po-recipe]
+    failure_modes:
+      - id: failure:longmab-po-rollout-overhead-and-scale
+        name: Rollout overhead and scale scope
+        description: UCB-guided multi-step chunk sampling incurs computational overhead on extremely long contexts, and experiments are conducted on 7B to 14B models with 8K to 16K synthetic training contexts.
+        evidence_claim_ids: [claim:longmab-po-limitations]
+    claims:
+      - id: claim:longmab-po-recipe
+        statement: LongMab-PO models context chunks as multi-armed bandit arms, uses UCB rollouts scored by SubEM and F1 reward feedback to sample candidate responses, and trains the policy offline with DPO on constructed preference pairs.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Candidate responses are sampled iteratively during offline preference-data construction, and policy optimization uses fixed DPO preference pairs rather than online policy gradients.
+        citations:
+          - source_id: source:arxiv-2508.13993
+            position: supports
+            locator: { type: pdf, page: 3, section: "3.1 Optimizing Long-Context LLMs via Multi-Armed Bandit-Guided Sampling", equation: "Equations 2 and 4" }
+          - source_id: source:arxiv-2508.13993
+            position: supports
+            locator: { type: pdf, page: 4, section: "3.2 Adaptive Chunk Prioritization through Multi-Armed Bandit Rollouts", figure: "Figure 2", equation: "Equations 6 and 7" }
+      - id: claim:longmab-po-limitations
+        statement: The paper notes that UCB-guided sampling efficiency on extremely long contexts needs further optimization and that experiments cover 7B to 14B models and 8K to 16K synthetic instruction contexts.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This records computational and evaluation-scale bounds stated in the primary paper rather than an optimization failure.
+        citations:
+          - source_id: source:arxiv-2508.13993
+            position: supports
+            locator: { type: pdf, page: 9, section: "Limitation" }
+    related_records: [paper:dpo]
+
+  - id: paper:toolmaster
+    type: paper
+    name: "Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction"
+    aliases: [ToolMaster]
+    dates: { first_known: 2026-01-19, updated: null }
+    summary: ToolMaster shifts tool learning from static trajectory imitation to a trial-and-execution paradigm where LLMs explore tools and self-correct via environment interaction, using SFT followed by GRPO.
+    primary_category: on-policy-learning
+    categories: [data-trajectory-construction, on-policy-learning, agentic-interactive-learning]
+    last_verified: *verified
+    ingestion: *curated
+    trajectory_provenance: [model_generated, environment_interaction]
+    learning: { data_collection: hybrid, policy_relationship: hybrid }
+    feedback_sources: [environment, tool, programmatic_rule, ai_model]
+    verifier_types: [rule_based, learned_model, execution_based]
+    reward_granularity: [outcome]
+    optimization_units: [group, trajectory]
+    environment: { setting: interactive, environment_ids: [] }
+    modalities: [text, action]
+    horizon: multi_step
+    artifacts:
+      - id: artifact:toolmaster-paper
+        kind: documentation
+        availability: available
+        url: https://arxiv.org/pdf/2601.12762v1
+        immutable_version: arXiv:2601.12762v1
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:toolmaster-recipe]
+      - id: artifact:toolmaster-code
+        kind: code
+        availability: announced
+        url: https://github.com/NEUIR/ToolMaster
+        immutable_version: null
+        license_status: unknown
+        license: null
+        last_verified: *verified
+        supporting_claim_ids: [claim:toolmaster-recipe]
+    disclosure:
+      tier: D3
+      rationale: The paper specifies the trial-and-execution paradigm, teacher trajectory synthesis and filtering, SFT and GRPO objectives, composite rewards, benchmarks, ablations, prompt templates, and limitations.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:toolmaster-recipe]
+    reproducibility:
+      tier: R2
+      rationale: Methodology, prompt templates, and an announced official code repository support replication, while immutable repository revisions are not pinned in this record.
+      assessment_date: *verified
+      supporting_claim_ids: [claim:toolmaster-recipe]
+    failure_modes:
+      - id: failure:toolmaster-trial-latency-and-side-effects
+        name: Trial-phase latency and side-effect risk
+        description: Additional proactive tool-trial steps increase inference latency from external tool calls, and autonomous exploration poses safety risks for tools with side effects without sandboxing.
+        evidence_claim_ids: [claim:toolmaster-limitations]
+    claims:
+      - id: claim:toolmaster-recipe
+        statement: ToolMaster first performs SFT on filtered teacher-synthesized trial-and-execution trajectories with self-correction, then applies GRPO with format and LLM-judged answer correctness rewards through interactive tool environments.
+        supports: *structured_supports
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: Learning is coded as hybrid because offline SFT on teacher-synthesized trajectories precedes online on-policy GRPO rollouts with interactive environment feedback.
+        citations:
+          - source_id: source:arxiv-2601.12762
+            position: supports
+            locator: { type: pdf, page: 3, section: "3.1 Optimizing LLM Tool Exploration Capability via Environment Interaction", equation: "Equations 5 and 6" }
+          - source_id: source:arxiv-2601.12762
+            position: supports
+            locator: { type: pdf, page: 4, section: "3.2 Prompting LLMs to Synthesize Tool Trial Trajectories for SFT", figure: "Figure 2" }
+      - id: claim:toolmaster-limitations
+        statement: The paper reports that proactive trial steps add external tool-response latency at inference time and that autonomous exploration can compromise safety when tools cause side effects without sandboxing.
+        supports: [/failure_modes/0]
+        evidence_state: confirmed_primary
+        publishable: false
+        verification_date: *verified
+        qualification: This records deployment latency and side-effect constraints disclosed in the primary paper.
+        citations:
+          - source_id: source:arxiv-2601.12762
+            position: supports
+            locator: { type: pdf, page: 9, section: "Limitations" }
+    related_records: [paper:deepseekmath]

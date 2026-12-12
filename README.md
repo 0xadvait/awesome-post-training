@@ -5,7 +5,7 @@
 <p><strong>Papers, methods, model recipes, systems, and the evidence behind modern language-model post-training.</strong></p>
 
 [![Edition](https://img.shields.io/badge/edition-July%202026-EC4A1F)](status.md)
-[![Working papers](https://img.shields.io/badge/working%20papers-44-222222)](#papers)
+[![Working papers](https://img.shields.io/badge/working%20papers-46-222222)](#papers)
 [![Frontier labs](https://img.shields.io/badge/frontier%20labs-11-222222)](#july-2026-ecosystem-map)
 [![Visual reader](https://img.shields.io/badge/visual%20reader-live-2E7D32)](https://awesome-post-training-reader.vercel.app)
 [![Contributions](https://img.shields.io/badge/contributions-welcome-5C6AC4)](CONTRIBUTING.md)
@@ -75,7 +75,7 @@ A new literature review, **LLM Post-Training in 2026: Methods, Systems, and an E
 
 ## Papers
 
-The working corpus contains **44 source-linked papers** across 7 populated taxonomy lanes. Canonical shards contain one paper record per scholarly work; cross-cutting mechanisms remain attached through structured categories and claims rather than duplicate list entries. Entries are sorted newest first within each mechanism.
+The working corpus contains **46 source-linked papers** across 7 populated taxonomy lanes. Canonical shards contain one paper record per scholarly work; cross-cutting mechanisms remain attached through structured categories and claims rather than duplicate list entries. Entries are sorted newest first within each mechanism.
 
 ### 01. Data and trajectory construction <sub>7 papers</sub>
 
@@ -89,20 +89,22 @@ Demonstrations, synthetic data, preference collection, rollout filtering, and tr
 - **[Sequence-Level Knowledge Distillation](https://arxiv.org/pdf/1606.07947v4)** (2016): Sequence-level knowledge distillation trains a student on fixed teacher beam-search outputs, optionally interpolated toward reference sequences, using an offline sequence objective.
 - **[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning](https://arxiv.org/pdf/1011.0686v3)** (2010): DAgger iteratively samples trajectories under a learner and expert mixture, labels visited states with expert actions, aggregates those data, and retrains a policy.
 
-### 02. Off-policy learning <sub>5 papers</sub>
+### 02. Off-policy learning <sub>6 papers</sub>
 
 Supervised fine-tuning, direct preference objectives, distillation, and other updates over fixed data.
 
+- **[Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization](https://arxiv.org/pdf/2508.13993v2)** (2025): LongMab-PO treats long-context chunks as multi-armed bandit arms with UCB-guided rollouts to sample informative chunks and generate diverse responses for offline long-context DPO training (ACL 2026 Main, Oral). [code](https://github.com/NEUIR/LongMab-PO)
 - **[SimPO: Simple Preference Optimization with a Reference-Free Reward](https://arxiv.org/pdf/2405.14734v3)** (2024): SimPO trains offline on chosen-rejected pairs with a length-normalized average log-probability reward and a target margin, without a reference model.
 - **[Is DPO Superior to PPO for LLM Alignment? A Comprehensive Study](https://arxiv.org/pdf/2404.10719v3)** (2024): This controlled study compares offline DPO against online PPO, analyzes DPO distribution shift, and identifies reward normalization and implementation choices affecting PPO.
 - **[ORPO: Monolithic Preference Optimization without Reference Model](https://arxiv.org/pdf/2403.07691v2)** (2024): ORPO combines supervised likelihood on chosen responses with an odds-ratio penalty on rejected responses in one offline, reference-free preference fine-tuning stage.
 - **[KTO: Model Alignment as Prospect Theoretic Optimization](https://arxiv.org/pdf/2402.01306v4)** (2024): KTO aligns a language model offline from individually labeled desirable and undesirable responses using a reference-relative utility objective rather than paired preferences.
 - **[Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/pdf/2305.18290v3)** (2023): DPO optimizes a language policy directly from fixed chosen-rejected response pairs with a reference-policy log-ratio classification loss and no online sampling during fine-tuning.
 
-### 03. On-policy learning <sub>8 papers</sub>
+### 03. On-policy learning <sub>9 papers</sub>
 
 PPO, GRPO-family methods, online preference optimization, and learning from current-policy rollouts.
 
+- **[Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction](https://arxiv.org/pdf/2601.12762v1)** (2026): ToolMaster shifts tool learning from static trajectory imitation to a trial-and-execution paradigm where LLMs explore tools and self-correct via environment interaction, using SFT followed by GRPO. [code](https://github.com/NEUIR/ToolMaster)
 - **[DAPO: An Open-Source LLM Reinforcement Learning System at Scale](https://arxiv.org/pdf/2503.14476v2)** (2025): DAPO samples groups of current-policy mathematical solutions and combines asymmetric clipping, dynamic sampling, token-level loss, and overlong reward shaping.
 - **[REINFORCE++: Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization](https://arxiv.org/pdf/2501.03262v9)** (2025): REINFORCE++ removes the critic and normalizes current-policy sequence advantages across a global batch, with a baseline variant for group-sampled reasoning and agent tasks.
 - **[Back to Basics: Revisiting REINFORCE Style Optimization for Learning from Human Feedback in LLMs](https://arxiv.org/pdf/2402.14740v2)** (2024): The work formulates each completion as one action and evaluates REINFORCE variants, including a leave-one-out baseline built from multiple current-policy samples per prompt.
@@ -190,6 +192,8 @@ These repositories are attached to the working systems records, not scraped from
 
 - **[swe-rl](https://github.com/facebookresearch/swe-rl)**: implementation associated with [SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution](https://arxiv.org/pdf/2502.18449v1).
 - **[LLaVA](https://github.com/haotian-liu/LLaVA)**: implementation associated with [Visual Instruction Tuning](https://arxiv.org/pdf/2304.08485v2).
+- **[LongMab-PO](https://github.com/NEUIR/LongMab-PO)**: implementation associated with [Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization](https://arxiv.org/pdf/2508.13993v2).
+- **[ToolMaster](https://github.com/NEUIR/ToolMaster)**: implementation associated with [Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction](https://arxiv.org/pdf/2601.12762v1).
 - **[octo](https://github.com/octo-models/octo)**: implementation associated with [Octo: An Open-Source Generalist Robot Policy](https://arxiv.org/pdf/2405.12213v2).
 - **[ToolBench](https://github.com/OpenBMB/ToolBench)**: implementation associated with [ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs](https://arxiv.org/pdf/2307.16789v2).
 - **[openvla](https://github.com/openvla/openvla)**: implementation associated with [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/pdf/2406.09246v1).

@@ -199,3 +199,23 @@ sources:
     url: https://arxiv.org/pdf/2503.14476v2
     identifiers: { arxiv: "2503.14476", version: v2, sha256: f01e4fd347530cadd68e5c36b1998532a6d1adb272c817e73b927453c26e9d79 }
     last_verified: *verified
+  - id: source:arxiv-2508.13993
+    type: *source_type
+    name: "Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization"
+    source_kind: *paper_kind
+    primary_for: [paper:longmab-po]
+    dates: { published: 2025-08-19, updated: 2026-04-09 }
+    summary: Version 2 of the primary LongMab-PO paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2508.13993v2
+    identifiers: { arxiv: "2508.13993", version: v2, sha256: 6afe332a0bd2e04f2d8880221fbdd56c1606c1061eab2539344b9ed0f52d9eef }
+    last_verified: *verified
+  - id: source:arxiv-2601.12762
+    type: *source_type
+    name: "Teaching LLMs to Learn Tool Trialing and Execution through Environment Interaction"
+    source_kind: *paper_kind
+    primary_for: [paper:toolmaster]
+    dates: { published: 2026-01-19, updated: null }
+    summary: Version 1 of the primary ToolMaster paper, checked against the local PDF by cryptographic digest.
+    url: https://arxiv.org/pdf/2601.12762v1
+    identifiers: { arxiv: "2601.12762", version: v1, sha256: ecc7b397944e4c20bfcd20fc3e0a20704adb38a7a93809c524ecbe58d25b9368 }
+    last_verified: *verified
